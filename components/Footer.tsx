@@ -1,120 +1,130 @@
 import Link from "next/link";
-import { company, services } from "@/lib/content";
+import Image from "next/image";
+import { allServiceLinks, company } from "@/lib/content";
+import Icon from "./ui/Icon";
+
+const explore = [
+  ["About Us", "/about"],
+  ["Health Plans", "/plans"],
+  ["All Services", "/services"],
+  ["Privacy Policy", "/privacy-policy"],
+  ["Terms & Conditions", "/terms-and-conditions"],
+  ["Cancellation & Refund Policy", "/cancellation-and-refund-policy"],
+];
 
 export default function Footer() {
-  const year = 2026;
   return (
-    <footer className="grain relative overflow-hidden bg-ink text-ivory">
-      <div className="container-x pt-24 pb-10">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="display text-4xl md:text-5xl">
-              Care that keeps
-              <br />
-              <em className="text-gold">up with you.</em>
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+    <footer className="bg-brand-900 text-white/80">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Link href="/" className="inline-flex items-center gap-3">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
+              <Image src="/media/logo-mark.png" alt="" width={32} height={39} />
+            </span>
+            <span>
+              <span className="block text-xl font-extrabold tracking-[0.12em] text-white">RESTORE</span>
+              <span className="block text-xs font-semibold text-gold">Your Partner in Better Health</span>
+            </span>
+          </Link>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed">
+            Healthcare technology for modern India — built for individuals, families and enterprises across the country.
+          </p>
+          <div className="mt-6 flex gap-2">
+            {(
+              [
+                ["instagram", company.social.instagram, "Instagram"],
+                ["facebook", company.social.facebook, "Facebook"],
+                ["linkedin", company.social.linkedin, "LinkedIn"],
+              ] as const
+            ).map(([icon, href, label]) => (
               <a
-                href={company.whatsapp}
+                key={icon}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-gold px-5 py-3 text-sm font-medium text-ink transition-colors hover:bg-gold-soft"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-brand-900"
               >
-                Message on WhatsApp
+                <Icon name={icon} className="h-4 w-4" />
               </a>
-              <a
-                href={company.phoneHref}
-                className="rounded-full border border-ivory/20 px-5 py-3 text-sm transition-colors hover:border-ivory/60"
-              >
+            ))}
+            <a
+              href={`mailto:${company.support}`}
+              aria-label="Email support"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-gold hover:text-brand-900"
+            >
+              <Icon name="mail" className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="md:col-span-2">
+          <h2 className="eyebrow mb-5 text-gold">Explore</h2>
+          <ul className="space-y-3 text-sm">
+            {explore.map(([l, h]) => (
+              <li key={h}>
+                <Link href={h} className="hover:text-white">
+                  {l}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h2 className="eyebrow mb-5 text-gold">Our Services</h2>
+          <ul className="space-y-3 text-sm">
+            {allServiceLinks.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="hover:text-white">
+                  {s.nav}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h2 className="eyebrow mb-5 text-gold">Contact</h2>
+          <ul className="space-y-4 text-sm">
+            <li>
+              <a href={`mailto:${company.helpline}`} className="flex gap-3 break-all hover:text-white">
+                <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                {company.helpline}
+              </a>
+            </li>
+            <li>
+              <a href={company.phoneHref} className="flex gap-3 hover:text-white">
+                <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 {company.phone}
               </a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
-            <div>
-              <p className="eyebrow mb-5 text-ivory/40">Services</p>
-              <ul className="space-y-3 text-sm text-ivory/75">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={s.href} className="link-u hover:text-ivory">
-                      {s.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow mb-5 text-ivory/40">Company</p>
-              <ul className="space-y-3 text-sm text-ivory/75">
-                {[
-                  ["About", "/about"],
-                  ["Plans", "/plans"],
-                  ["Credentials", "/credentials"],
-                  ["Contact", "/contact"],
-                ].map(([l, h]) => (
-                  <li key={h}>
-                    <Link href={h} className="link-u hover:text-ivory">
-                      {l}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="col-span-2 sm:col-span-1">
-              <p className="eyebrow mb-5 text-ivory/40">Reach us</p>
-              <address className="space-y-3 text-sm not-italic text-ivory/75">
-                <a href={`mailto:${company.helpline}`} className="link-u block break-all hover:text-ivory">
-                  {company.helpline}
-                </a>
-                <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="block hover:text-ivory">
-                  {company.address.map((l) => (
-                    <span key={l} className="block">
-                      {l}
-                    </span>
-                  ))}
-                </a>
-                <span className="flex gap-4 pt-2">
-                  <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" className="link-u hover:text-ivory">
-                    LinkedIn
-                  </a>
-                  <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" className="link-u hover:text-ivory">
-                    Instagram
-                  </a>
-                  <a href={company.social.facebook} target="_blank" rel="noopener noreferrer" className="link-u hover:text-ivory">
-                    Facebook
-                  </a>
-                </span>
-              </address>
-            </div>
-          </div>
+            </li>
+            <li>
+              <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white">
+                <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <span>{company.address.join(", ")}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={company.complaint}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 font-semibold text-white hover:border-gold hover:text-gold"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" /> Raise a Complaint
+              </a>
+            </li>
+          </ul>
         </div>
+      </div>
 
-        <div
-          aria-hidden
-          className="display pointer-events-none mt-20 select-none text-center text-[22vw] leading-[0.75] tracking-[0.04em] text-transparent [-webkit-text-stroke:1px_rgb(228_204_142/0.35)]"
-        >
-          RESTORE
-        </div>
-
-        <div className="mt-10 flex flex-col gap-4 border-t border-ivory/10 pt-6 text-xs text-ivory/45 md:flex-row md:items-center md:justify-between">
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
+          <p>© 2026 {company.name}. All rights reserved.</p>
           <p>
-            © {year} {company.legal}
+            {company.legal.toUpperCase()} · GSTIN {company.gstin} · CIN {company.cin}
           </p>
-          <p className="font-mono">
-            GSTIN {company.gstin} · CIN {company.cin}
-          </p>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-ivory">
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-ivory">
-              Terms
-            </Link>
-            <Link href="/refund-policy" className="hover:text-ivory">
-              Refunds
-            </Link>
-          </div>
         </div>
       </div>
     </footer>

@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { company, plans, services } from "@/lib/content";
+import { company, plans, allServiceLinks, inr } from "@/lib/content";
+import Icon from "./ui/Icon";
 
-const topics = ["General question", ...plans.map((p) => `Plan: ${p.name}`), ...services.map((s) => `Service: ${s.name}`)];
+const topics = [
+  "General enquiry",
+  ...plans.map((p) => `Plan: ${p.name} (${p.cover}, ${inr(p.price)})`),
+  ...allServiceLinks.filter((s) => s.slug !== "contact-us").map((s) => `Service: ${s.nav}`),
+];
 
 type Errors = Partial<Record<"name" | "phone" | "email" | "message", string>>;
 
 /**
- * No backend: the form composes the enquiry and hands it to the visitor's
- * email app (to the helpline) or WhatsApp — whichever they choose.
+ * As on the existing site, submitting connects the visitor to the healthcare
+ * team by email (opens their mail app, addressed to the helpline). WhatsApp is
+ * offered as an alternative.
  */
 export default function ContactForm() {
   const topicRef = useRef<HTMLSelectElement>(null);
@@ -18,21 +24,21 @@ export default function ContactForm() {
 
   useEffect(() => {
     const plan = new URLSearchParams(window.location.search).get("plan");
-    // pre-select the plan when arriving from an "Enquire" button
-    if (plan && topicRef.current && topics.includes(`Plan: ${plan}`)) topicRef.current.value = `Plan: ${plan}`;
+    const match = plan && topics.find((t) => t.startsWith(`Plan: ${plan}`));
+    if (match && topicRef.current) topicRef.current.value = match;
   }, []);
 
   function compose(form: HTMLFormElement) {
     const d = new FormData(form);
     const v = (k: string) => String(d.get(k) ?? "").trim();
-    const topic = v("topic");
     const e: Errors = {};
-    if (!v("name")) e.name = "Please tell us your name.";
-    if (!/^[+\d][\d\s-]{8,}$/.test(v("phone"))) e.phone = "Enter a valid phone number.";
-    if (v("email") && !/^\S+@\S+\.\S+$/.test(v("email"))) e.email = "That email doesn't look right.";
-    if (!v("message")) e.message = "Add a short message so we can help.";
+    if (!v("name")) e.name = "Please enter your full name.";
+    if (!/^[+\d][\d\s-]{8,}$/.test(v("phone"))) e.phone = "Please enter a valid phone number.";
+    if (v("email") && !/^\S+@\S+\.\S+$/.test(v("email"))) e.email = "Please enter a valid email address.";
+    if (!v("message")) e.message = "Please tell us how we can help.";
     setErrors(e);
     if (Object.keys(e).length) return null;
+    const topic = v("topic");
     return {
       subject: `${topic} — ${v("name")}`,
       body: `Name: ${v("name")}\nPhone: ${v("phone")}\nEmail: ${v("email") || "—"}\nTopic: ${topic}\n\n${v("message")}`,
@@ -56,80 +62,74 @@ export default function ContactForm() {
     setSent("whatsapp");
   }
 
-  const field =
-    "peer w-full rounded-none border-0 border-b border-ink/20 bg-transparent px-0 pt-6 pb-3 text-lg outline-none transition-colors placeholder:text-transparent focus:border-ink focus:ring-0";
-  const label =
-    "pointer-events-none absolute top-6 left-0 origin-left text-stone transition-all duration-300 peer-focus:top-0 peer-focus:scale-75 peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:scale-75";
+  const input =
+    "w-full rounded-xl border border-line bg-bg px-4 py-3 text-[0.95rem] text-fg outline-none transition-colors placeholder:text-muted/70 focus:border-brand focus:bg-surface aria-[invalid=true]:border-red-500";
+  const label = "mb-1.5 block text-sm font-semibold text-fg";
+  const err = (k: keyof Errors) =>
+    errors[k] && (
+      <p id={`${k}-err`} className="mt-1.5 text-sm text-red-600">
+        {errors[k]}
+      </p>
+    );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-8">
+    <form onSubmit={onSubmit} noValidate className="space-y-5">
       <div>
-        <p className="eyebrow mb-4 text-stone">I&apos;m asking about</p>
-        <select
-          ref={topicRef}
-          name="topic"
-          defaultValue={topics[0]}
-          className="w-full rounded-full border border-ink/20 bg-paper px-5 py-3 text-sm outline-none focus:border-ink"
-          aria-label="Topic"
-        >
+        <label htmlFor="topic" className={label}>
+          I&apos;m interested in
+        </label>
+        <select id="topic" name="topic" ref={topicRef} defaultValue={topics[0]} className={input}>
           {topics.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
       </div>
-
-      <div className="grid gap-8 sm:grid-cols-2">
-        {(
-          [
-            ["name", "Full name", "text", "name"],
-            ["phone", "Phone number", "tel", "tel"],
-          ] as const
-        ).map(([n, l, t, ac]) => (
-          <div key={n} className="relative">
-            <input id={n} name={n} type={t} autoComplete={ac} placeholder={l} className={field} aria-invalid={!!errors[n]} aria-describedby={errors[n] ? `${n}-err` : undefined} />
-            <label htmlFor={n} className={label}>
-              {l}
-            </label>
-            {errors[n] && (
-              <p id={`${n}-err`} className="mt-2 text-sm text-red-700">
-                {errors[n]}
-              </p>
-            )}
-          </div>
-        ))}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="name" className={label}>
+            Full name <span className="text-red-600">*</span>
+          </label>
+          <input id="name" name="name" autoComplete="name" placeholder="Your full name" className={input} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-err" : undefined} />
+          {err("name")}
+        </div>
+        <div>
+          <label htmlFor="phone" className={label}>
+            Phone number <span className="text-red-600">*</span>
+          </label>
+          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" className={input} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} />
+          {err("phone")}
+        </div>
       </div>
-
-      <div className="relative">
-        <input id="email" name="email" type="email" autoComplete="email" placeholder="Email (optional)" className={field} aria-invalid={!!errors.email} />
+      <div>
         <label htmlFor="email" className={label}>
-          Email (optional)
+          Email address
         </label>
-        {errors.email && <p className="mt-2 text-sm text-red-700">{errors.email}</p>}
+        <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" className={input} aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-err" : undefined} />
+        {err("email")}
       </div>
-
-      <div className="relative">
-        <textarea id="message" name="message" rows={4} placeholder="How can we help?" className={`${field} resize-none`} aria-invalid={!!errors.message} />
+      <div>
         <label htmlFor="message" className={label}>
-          How can we help?
+          Your message <span className="text-red-600">*</span>
         </label>
-        {errors.message && <p className="mt-2 text-sm text-red-700">{errors.message}</p>}
+        <textarea id="message" name="message" rows={4} placeholder="Tell us how we can help…" className={`${input} resize-none`} aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-err" : undefined} />
+        {err("message")}
       </div>
 
-      <div className="flex flex-wrap gap-3 pt-2">
-        <button type="submit" className="rounded-full bg-ink px-7 py-4 text-sm font-medium text-ivory transition-colors hover:bg-pine">
-          Send by email
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <button type="submit" className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-600">
+          <Icon name="mail" className="h-4 w-4" /> Submit Message
         </button>
         <button
           type="button"
           onClick={onWhatsApp}
-          className="rounded-full border border-ink/20 px-7 py-4 text-sm font-medium transition-colors hover:border-ink"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25d366] py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1fbd5a]"
         >
-          Send on WhatsApp
+          <Icon name="whatsapp" className="h-4 w-4" /> Send on WhatsApp
         </button>
       </div>
 
-      <p role="status" className="min-h-6 text-sm text-moss">
-        {sent === "email" && "Your email app should open with the message ready — just press send."}
+      <p role="status" className="min-h-5 text-sm font-medium text-brand dark:text-gold">
+        {sent === "email" && "Your email app has opened with the message ready — just press send."}
         {sent === "whatsapp" && "WhatsApp opened in a new tab with your message ready."}
       </p>
     </form>

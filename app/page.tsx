@@ -1,231 +1,248 @@
+import Image from "next/image";
 import Link from "next/link";
 import HeroCanvas from "@/components/three/HeroCanvas";
-import ServiceIndex from "@/components/home/ServiceIndex";
-import Button, { Arrow } from "@/components/ui/Button";
-import { AfterIntro, Counter, Lines, Reveal, ScrubText } from "@/components/ui/motion";
+import Carousel from "@/components/ui/Carousel";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 import {
-  ClosingCTA,
-  CredentialCards,
+  BeforeAfter,
+  CTABanner,
   FAQ,
-  MembershipList,
-  PartnerMarquee,
+  Highlights,
+  Partners,
   PlanCards,
-  SectionLabel,
-} from "@/components/blocks";
-import { shifts, stats } from "@/lib/content";
+  SectionHeading,
+  ServiceCards,
+  ServiceTiles,
+  StatsBar,
+  Steps,
+  WhyChoose,
+} from "@/components/sections";
+
+function PhotoSlide({
+  src,
+  alt,
+  eyebrow,
+  title,
+  body,
+  cta,
+  href,
+}: {
+  src: string;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  cta: string;
+  href: string;
+}) {
+  return (
+    <div className="relative h-full w-full">
+      <Image src={src} alt={alt} fill sizes="(min-width:1024px) 66vw, 100vw" className="object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-900/90 via-brand-900/55 to-transparent" />
+      <div className="relative flex h-full max-w-lg flex-col justify-center p-7 text-white md:p-12">
+        <p className="text-xs font-bold tracking-[0.16em] text-gold uppercase">{eyebrow}</p>
+        <h2 className="mt-3 text-3xl leading-tight font-extrabold md:text-[2.6rem]">{title}</h2>
+        <p className="mt-3 text-white/85 md:text-lg">{body}</p>
+        <div className="mt-6">
+          <Button href={href} variant="gold">
+            {cta}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PromoCard({ src, title, body, href }: { src: string; title: string; body: string; href: string }) {
+  return (
+    <Link href={href} className="group relative block h-full min-h-44 overflow-hidden rounded-[1.25rem]">
+      <Image src={src} alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/30 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
+        <div>
+          <h3 className="text-lg font-extrabold">{title}</h3>
+          <p className="text-sm text-white/80">{body}</p>
+        </div>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur transition-colors group-hover:bg-gold group-hover:text-brand-900">
+          <Icon name="arrow-up-right" className="h-4 w-4" />
+        </span>
+      </div>
+    </Link>
+  );
+}
 
 export default function Home() {
   return (
     <>
-      {/* ---------------- Hero ---------------- */}
-      <section className="grain relative isolate min-h-[100svh] overflow-hidden bg-ink text-ivory">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_72%_42%,#1b4430_0%,#10301f_38%,#0a1d15_75%)]"
-        />
-        <HeroCanvas layout="side" />
-
-        <div className="container-x pointer-events-none relative z-10 flex min-h-[100svh] flex-col pt-32 pb-8 md:pt-36">
-          <AfterIntro className="pointer-events-auto">
-            <p className="eyebrow flex items-center gap-3 text-gold">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf" />
-              </span>
-              Healthcare membership · India
-            </p>
-          </AfterIntro>
-
-          <div className="mt-auto">
-            <Lines as="h1" className="display text-[clamp(4.6rem,15vw,15rem)] leading-[0.86]">
-              Care,
-              <br />
-              <em className="text-gold-soft">restored.</em>
-            </Lines>
-
-            <div className="mt-10 grid items-end gap-10 md:grid-cols-12">
-              <AfterIntro delay={250} className="pointer-events-auto md:col-span-5">
-                <p className="max-w-md text-lg leading-relaxed text-ivory/75">
-                  Doctors on call, diagnostics at home, medicines at your door and cover when life
-                  turns — one annual membership for you and the people you love.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Button href="/plans" variant="gold">
-                    View membership plans
-                  </Button>
-                  <Button href="/contact" variant="ghost-light">
-                    Talk to an advisor
-                  </Button>
-                </div>
-              </AfterIntro>
-            </div>
-          </div>
-
-          <AfterIntro delay={650} className="mt-10 flex items-center justify-between text-ivory/45">
-            <span className="eyebrow">Scroll to explore</span>
-            <span className="relative h-10 w-px overflow-hidden bg-ivory/15">
-              <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_2s_ease-in-out_infinite] bg-gold" />
-            </span>
-            <span className="eyebrow">Noida · Est. 2026</span>
-          </AfterIntro>
-        </div>
-      </section>
-
-      {/* ---------------- Manifesto + numbers ---------------- */}
-      <section className="bg-paper py-28 md:py-44">
-        <div className="container-x">
-          <SectionLabel n="01">Why we exist</SectionLabel>
-          <ScrubText className="display mt-10 max-w-6xl text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[1.08]">
-            Nobody wakes up wanting healthcare. They want to feel well, and to know the people they
-            love are looked after. So we take care of everything in between — the doctor, the tests,
-            the medicine and the money — and give you back the calm.
-          </ScrubText>
-
-          <dl className="mt-24 grid grid-cols-2 border-t border-line md:grid-cols-4">
-            {stats.map((s, i) => (
-              <Reveal
-                key={s.label}
-                delay={i * 90}
-                className={`py-8 pr-6 md:py-10 ${i > 0 ? "md:border-l md:border-line md:pl-8" : ""} ${
-                  i % 2 === 1 ? "border-l border-line pl-6 md:pl-8" : ""
-                } ${i > 1 ? "border-t border-line md:border-t-0" : ""}`}
-              >
-                <dt className="display text-[clamp(3.4rem,6vw,5.5rem)] leading-none">
-                  <Counter value={s.value} suffix={s.suffix} />
-                </dt>
-                <dd className="mt-3 max-w-[12rem] text-sm text-stone">{s.label}</dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ---------------- Services ---------------- */}
-      <section className="bg-paper pb-28 md:pb-44">
-        <div className="container-x">
-          <div className="mb-14 flex flex-col justify-between gap-8 md:mb-20 md:flex-row md:items-end">
-            <div>
-              <SectionLabel n="02">What&apos;s inside</SectionLabel>
-              <Lines className="display mt-8 text-[clamp(3rem,7vw,6.5rem)]">
-                Five services.
-                <br />
-                <em className="text-moss">One membership.</em>
-              </Lines>
-            </div>
-            <Reveal className="max-w-sm">
-              <p className="leading-relaxed text-stone">
-                Each one works on its own. Together they cover the whole journey — from the first
-                symptom to the last day of recovery.
-              </p>
-              <Link href="/services" className="link-u mt-5 inline-flex items-center gap-2 text-sm font-medium">
-                All services <Arrow />
-              </Link>
-            </Reveal>
-          </div>
-          <ServiceIndex />
-        </div>
-      </section>
-
-      {/* ---------------- Shifts ---------------- */}
-      <section className="grain relative overflow-hidden bg-forest py-28 text-ivory md:py-44">
-        <div className="container-x">
-          <div className="grid gap-14 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <SectionLabel n="03" light>
-                The difference
-              </SectionLabel>
-              <Lines className="display mt-8 text-[clamp(3rem,6vw,5.6rem)]">
-                What changes
-                <br />
-                <em className="text-gold-soft">when you join.</em>
-              </Lines>
-            </div>
-            <ol className="md:col-span-7">
-              {shifts.map((s, i) => (
-                <Reveal as="li" key={s.to} delay={i * 90} className="group border-b border-ivory/10 py-8 first:border-t">
-                  <div className="grid grid-cols-12 items-baseline gap-4">
-                    <span className="eyebrow col-span-2 text-ivory/35 md:col-span-1">0{i + 1}</span>
-                    <div className="col-span-10 md:col-span-11">
-                      <p className="relative inline-block text-ivory/45">
-                        {s.from}
-                        <span className="absolute top-1/2 left-0 h-px w-full origin-left bg-ivory/45" />
-                      </p>
-                      <p className="display mt-2 flex items-center gap-4 text-4xl md:text-5xl">
-                        <Arrow className="h-5 w-5 shrink-0 text-gold" />
-                        {s.to}
-                      </p>
-                    </div>
+      {/* ---------- Hero ---------- */}
+      <section className="pt-5 pb-10 md:pt-6">
+        <div className="container-x grid gap-4 lg:grid-cols-12">
+          <Carousel label="Highlights" className="h-[30rem] overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-lift)] md:h-[32rem] lg:col-span-8" interval={7000}>
+            {/* Slide 1 — 3D brand slide */}
+            <div className="relative h-full w-full overflow-hidden bg-brand-900">
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_80%_at_80%_40%,#1b6a40_0%,#0e3a22_45%,#0a2b19_80%)]" />
+              <HeroCanvas layout="side" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-900/85 via-brand-900/40 to-transparent md:via-transparent" />
+              <div className="pointer-events-none relative flex h-full max-w-xl flex-col justify-center p-7 text-white md:p-12">
+                <div className="pointer-events-auto">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.14em] text-gold uppercase backdrop-blur">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold" /> New · Health technology that never fails
+                  </span>
+                  <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold md:text-[3.4rem]">
+                    Healthier today.
+                    <br />
+                    <span className="text-gold">Stronger tomorrow.</span>
+                  </h1>
+                  <p className="mt-4 max-w-md text-white/80 md:text-lg">
+                    Expert doctors, home diagnostics, medicines and financial cover — personalised support for you and your family.
+                  </p>
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <Button href="/plans" variant="gold">
+                      Explore health plans
+                    </Button>
+                    <Button href="/services/contact-us" variant="ghost-white" icon="none">
+                      Talk to our team
+                    </Button>
                   </div>
-                </Reveal>
-              ))}
-            </ol>
+                </div>
+              </div>
+            </div>
+
+            <PhotoSlide
+              src="/media/photos/hero-family.webp"
+              alt="A father with his two young children"
+              eyebrow="Family floater plans"
+              title="One membership for the whole family"
+              body="Cover two adults and two children under a single plan, with a health profile for each member."
+              cta="View family plans"
+              href="/plans"
+            />
+            <PhotoSlide
+              src="/media/photos/hero-doctor.webp"
+              alt="A doctor in a white coat with a stethoscope"
+              eyebrow="24/7 virtual access"
+              title="Specialist support, any time"
+              body="Video consultations with verified doctors across 20+ specialties — with your e‑prescription in minutes."
+              cta="Consult a doctor"
+              href="/services/online-doctor-consultation"
+            />
+          </Carousel>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+            <PromoCard src="/media/photos/diag-2.webp" title="Blood tests at home" body="NABL labs · reports in 24 hours" href="/services/blood-test" />
+            <PromoCard src="/media/photos/pharma-1.webp" title="Medicines delivered" body="Genuine, pharmacist-verified" href="/services/online-medicine" />
           </div>
+        </div>
+
+        <div className="container-x mt-6">
+          <ServiceTiles />
         </div>
       </section>
 
-      {/* ---------------- Plans ---------------- */}
-      <section className="bg-ivory py-28 md:py-44">
+      {/* ---------- Trust ---------- */}
+      <section className="pb-16">
+        <div className="container-x space-y-4">
+          <Highlights />
+          <StatsBar />
+        </div>
+      </section>
+
+      {/* ---------- Services ---------- */}
+      <section className="bg-surface py-16 md:py-20">
         <div className="container-x">
-          <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <SectionLabel n="04">Membership</SectionLabel>
-              <Lines className="display mt-8 text-[clamp(3rem,7vw,6.5rem)]">
-                Priced plainly.
-                <br />
-                <em className="text-moss">Renewed yearly.</em>
-              </Lines>
-            </div>
-            <Reveal className="max-w-sm leading-relaxed text-stone">
-              One annual fee, no surprise add‑ons. Pick the cover that fits your household and
-              upgrade whenever life changes.
-            </Reveal>
-          </div>
+          <SectionHeading
+            eyebrow="Our services"
+            icon="heart"
+            title="Healthcare, all in one journey."
+            lede="RESTORE is designed around your complete healthcare journey — not a set of disconnected services."
+            action={
+              <Button href="/services/contact-us" variant="outline" size="md" icon="none">
+                Contact us ↗
+              </Button>
+            }
+          />
+          <ServiceCards />
+        </div>
+      </section>
+
+      {/* ---------- Plans ---------- */}
+      <section className="py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading
+            center
+            eyebrow="Annual membership plans"
+            icon="award"
+            title="Comprehensive health & wellness plans"
+            lede="Choose a package to see its complete health, wellness and protection benefits."
+          />
           <PlanCards />
-
-          <div className="mt-24 grid gap-12 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <Reveal>
-                <h3 className="display text-4xl">Built into every plan</h3>
-                <p className="mt-4 max-w-xs text-sm leading-relaxed text-stone">
-                  The platform behind your membership, included at every tier.
-                </p>
-              </Reveal>
-            </div>
-            <div className="md:col-span-8">
-              <MembershipList />
-            </div>
-          </div>
         </div>
       </section>
 
-      <PartnerMarquee />
-
-      {/* ---------------- Credentials ---------------- */}
-      <section className="bg-ink py-28 text-ivory md:py-40">
+      {/* ---------- Before / after ---------- */}
+      <section className="bg-surface py-16 md:py-20">
         <div className="container-x">
-          <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <SectionLabel n="05" light>
-                Credentials
-              </SectionLabel>
-              <Lines className="display mt-8 text-[clamp(2.8rem,6vw,5.5rem)]">
-                Registered, recognised,
-                <br />
-                <em className="text-gold-soft">and accountable.</em>
-              </Lines>
-            </div>
-            <Reveal>
-              <Link href="/credentials" className="link-u inline-flex items-center gap-2 text-sm text-ivory/80">
-                See the documents <Arrow />
-              </Link>
-            </Reveal>
-          </div>
-          <CredentialCards dark />
+          <SectionHeading
+            center
+            eyebrow="Before & after RESTORE"
+            icon="activity"
+            title="Healthcare is hard. It shouldn't be."
+            lede="You don't wake up wanting healthcare — you wake up wanting peace of mind. Here's the gap between how care usually feels and how RESTORE changes it."
+          />
+          <BeforeAfter />
         </div>
       </section>
 
-      <FAQ />
-      <ClosingCTA />
+      {/* ---------- Why choose + compare ---------- */}
+      <section className="py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading
+            center
+            eyebrow="Clear advantage"
+            icon="shield"
+            title="Why people choose Restore Health Services"
+            lede="A smarter, simpler approach to healthcare — more value, better support and a seamless digital experience."
+          />
+          <WhyChoose />
+        </div>
+      </section>
+
+      {/* ---------- How it works ---------- */}
+      <section className="bg-surface py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow="Simple process" icon="clock" title="How RESTORE works" />
+          <Steps />
+        </div>
+      </section>
+
+      {/* ---------- Partners ---------- */}
+      <section className="py-16 md:py-20">
+        <div className="container-x">
+          <SectionHeading
+            center
+            eyebrow="A connected care network"
+            icon="users"
+            title="Our partner companies"
+            lede="Bringing healthcare services together through a trusted network of partners."
+          />
+        </div>
+        <Partners />
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section className="bg-surface py-16 md:py-20">
+        <div className="container-x">
+          <FAQ />
+        </div>
+      </section>
+
+      {/* ---------- CTA ---------- */}
+      <section className="py-16 md:py-20">
+        <div className="container-x">
+          <CTABanner />
+        </div>
+      </section>
     </>
   );
 }

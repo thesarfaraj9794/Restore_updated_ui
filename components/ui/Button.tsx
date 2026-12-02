@@ -1,49 +1,52 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Icon from "./Icon";
 
-type Variant = "gold" | "ink" | "ghost-light" | "ghost-dark";
+type Variant = "primary" | "gold" | "outline" | "white" | "ghost-white" | "whatsapp";
+type Size = "md" | "lg";
 
 const styles: Record<Variant, string> = {
-  gold: "bg-gold text-ink hover:bg-gold-soft",
-  ink: "bg-ink text-ivory hover:bg-pine",
-  "ghost-light": "border border-ivory/25 text-ivory hover:border-ivory/60 hover:bg-ivory/5",
-  "ghost-dark": "border border-ink/20 text-ink hover:border-ink/60 hover:bg-ink/[0.03]",
+  primary: "bg-brand text-white hover:bg-brand-600 shadow-sm",
+  gold: "bg-gold text-brand-900 hover:bg-[#e6b745] shadow-sm",
+  outline: "border border-line bg-surface text-fg hover:border-brand hover:text-brand",
+  white: "bg-white text-brand-900 hover:bg-white/90",
+  "ghost-white": "border border-white/30 text-white hover:bg-white/10",
+  whatsapp: "bg-[#25d366] text-white hover:bg-[#1fbd5a] shadow-sm",
 };
 
-export function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className={`h-3.5 w-3.5 ${className}`} fill="none" aria-hidden>
-      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+const sizes: Record<Size, string> = {
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-6 py-3.5 text-[0.95rem]",
+};
 
 export default function Button({
   href,
   children,
-  variant = "gold",
+  variant = "primary",
+  size = "lg",
   className = "",
-  external = false,
+  icon = "arrow",
 }: {
   href: string;
   children: ReactNode;
   variant?: Variant;
+  size?: Size;
   className?: string;
-  external?: boolean;
+  icon?: "arrow" | "whatsapp" | "phone" | "none";
 }) {
-  const cls = `group inline-flex items-center gap-3 rounded-full px-6 py-3.5 text-sm font-medium tracking-tight transition-colors duration-300 ${styles[variant]} ${className}`;
+  const cls = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 active:scale-[0.98] ${styles[variant]} ${sizes[size]} ${className}`;
   const inner = (
     <>
+      {icon === "whatsapp" && <Icon name="whatsapp" className="h-4.5 w-4.5" />}
+      {icon === "phone" && <Icon name="phone" className="h-4 w-4" />}
       <span>{children}</span>
-      <span className="relative flex h-4 w-4 items-center justify-center overflow-hidden">
-        <Arrow className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-5" />
-        <Arrow className="absolute -translate-x-5 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0" />
-      </span>
+      {icon === "arrow" && <Icon name="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.2} />}
     </>
   );
-  if (external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
+  const external = href.startsWith("http");
+  if (external || href.startsWith("tel:") || href.startsWith("mailto:")) {
     return (
-      <a href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {inner}
       </a>
     );

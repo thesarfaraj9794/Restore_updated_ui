@@ -1,17 +1,12 @@
 import type { NextConfig } from "next";
 
-// Old URLs from the previous site → new structure (keeps search rankings & shared links alive)
+// Convenience / interim URLs → canonical pages (original site URLs are kept as-is)
 const legacy: [string, string][] = [
-  ["/services/online-doctor-consultation", "/services/consultation"],
-  ["/services/blood-test", "/services/diagnostics"],
-  ["/services/online-medicine", "/services/pharmacy"],
-  ["/services/hospicase", "/services/hospicash"],
-  ["/services/personal-accident-covered", "/services/accident-cover"],
-  ["/services/certificate", "/credentials"],
-  ["/services/contact-us", "/contact"],
-  ["/cancellation-and-refund-policy", "/refund-policy"],
-  ["/privacy-policy", "/privacy"],
-  ["/terms-and-conditions", "/terms"],
+  ["/contact", "/services/contact-us"],
+  ["/credentials", "/services/certificate"],
+  ["/refund-policy", "/cancellation-and-refund-policy"],
+  ["/privacy", "/privacy-policy"],
+  ["/terms", "/terms-and-conditions"],
 ];
 
 const nextConfig: NextConfig = {

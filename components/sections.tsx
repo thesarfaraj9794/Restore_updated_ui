@@ -1,0 +1,589 @@
+import Link from "next/link";
+import Image from "next/image";
+import {
+  allServiceLinks,
+  beforeAfter,
+  company,
+  comparison,
+  faqs as allFaqs,
+  highlights,
+  howItWorks,
+  inr,
+  partners,
+  planPerks,
+  plans,
+  stats,
+  whyChoose,
+  type Avail,
+  type IconName,
+} from "@/lib/content";
+import Icon from "./ui/Icon";
+import Button from "./ui/Button";
+import { Counter, Reveal } from "./ui/motion";
+
+/* ------------------------------------------------------------------ */
+/*  Primitives                                                          */
+/* ------------------------------------------------------------------ */
+
+export function Eyebrow({ children, icon = "spark" }: { children: React.ReactNode; icon?: IconName }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.14em] text-gold-600 uppercase dark:text-gold">
+      <Icon name={icon} className="h-3.5 w-3.5" />
+      {children}
+    </span>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  lede,
+  action,
+  center = false,
+  icon,
+}: {
+  eyebrow?: string;
+  title: React.ReactNode;
+  lede?: string;
+  action?: React.ReactNode;
+  center?: boolean;
+  icon?: IconName;
+}) {
+  return (
+    <div className={`mb-10 flex flex-col gap-5 md:mb-12 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
+      <Reveal className={center ? "max-w-3xl" : "max-w-2xl"}>
+        {eyebrow && <Eyebrow icon={icon}>{eyebrow}</Eyebrow>}
+        <h2 className="mt-4 text-3xl font-extrabold text-fg md:text-[2.6rem] md:leading-[1.1]">{title}</h2>
+        {lede && <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">{lede}</p>}
+      </Reveal>
+      {action && <Reveal className="shrink-0">{action}</Reveal>}
+    </div>
+  );
+}
+
+export function IconBadge({ name, className = "" }: { name: IconName; className?: string }) {
+  return (
+    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand dark:bg-brand/25 dark:text-gold ${className}`}>
+      <Icon name={name} className="h-5 w-5" />
+    </span>
+  );
+}
+
+export function RatingBadge() {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-fg shadow-sm">
+      <span className="flex text-gold">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <Icon key={i} name="star" className="h-3.5 w-3.5 fill-current" strokeWidth={1} />
+        ))}
+      </span>
+      4.9 / 5 Rated Service
+    </span>
+  );
+}
+
+export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="text-sm text-muted">
+      <ol className="flex flex-wrap items-center gap-1.5">
+        {items.map((it, i) => (
+          <li key={it.label} className="flex items-center gap-1.5">
+            {i > 0 && <Icon name="chevron-right" className="h-3.5 w-3.5" />}
+            {it.href ? (
+              <Link href={it.href} className="hover:text-brand dark:hover:text-gold">
+                {it.label}
+              </Link>
+            ) : (
+              <span className="font-semibold text-fg" aria-current="page">
+                {it.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Highlights + stats                                                  */
+/* ------------------------------------------------------------------ */
+
+export function Highlights() {
+  return (
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {highlights.map((h, i) => (
+        <Reveal key={h.title} delay={i * 60} className="card flex flex-col gap-3 p-4 md:p-5">
+          <div className="flex items-start justify-between gap-2">
+            <IconBadge name={h.icon} />
+            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.62rem] font-bold tracking-wide text-gold-600 uppercase dark:text-gold">{h.chip}</span>
+          </div>
+          <div>
+            <h3 className="font-bold text-fg">{h.title}</h3>
+            <p className="mt-1 text-sm text-muted">{h.body}</p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function StatsBar() {
+  return (
+    <div className="card grid grid-cols-2 divide-line p-2 md:grid-cols-4 md:divide-x">
+      {stats.map((s) => (
+        <div key={s.label} className="flex items-center gap-3 p-4">
+          <IconBadge name={s.icon} />
+          <div>
+            <p className="text-2xl font-extrabold text-fg">
+              <Counter value={s.value} suffix={s.suffix} />
+            </p>
+            <p className="text-xs font-medium text-muted">{s.label}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Services                                                            */
+/* ------------------------------------------------------------------ */
+
+export function ServiceTiles() {
+  const tiles: { label: string; sub: string; href: string; icon: IconName }[] = [
+    { label: "Blood Test", sub: "Home collection", href: "/services/blood-test", icon: "flask" },
+    { label: "Doctors", sub: "Consult 24/7", href: "/services/online-doctor-consultation", icon: "video" },
+    { label: "Medicines", sub: "Doorstep delivery", href: "/services/online-medicine", icon: "pill" },
+    { label: "Hospicash", sub: "Daily cash", href: "/services/hospicase", icon: "wallet" },
+    { label: "Accident Cover", sub: "Cashless care", href: "/services/personal-accident-covered", icon: "shield" },
+    { label: "Health Plans", sub: "From ₹10,000/yr", href: "/plans", icon: "heart" },
+    { label: "Certificates", sub: "Verified", href: "/services/certificate", icon: "award" },
+    { label: "Talk to Us", sub: "Get help", href: "/services/contact-us", icon: "headset" },
+  ];
+  return (
+    <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
+      {tiles.map((t, i) => (
+        <Reveal key={t.href} delay={i * 40}>
+          <Link
+            href={t.href}
+            className="group card flex h-full flex-col items-center gap-2 px-1.5 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-lift)] sm:px-2"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-white dark:text-gold">
+              <Icon name={t.icon} className="h-5.5 w-5.5" />
+            </span>
+            <span className="text-[0.8rem] leading-tight font-bold text-fg sm:text-sm">{t.label}</span>
+            <span className="hidden text-xs text-muted sm:block">{t.sub}</span>
+          </Link>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function ServiceCards({ exclude }: { exclude?: string }) {
+  const list = allServiceLinks.filter((s) => s.slug !== exclude);
+  return (
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {list.map((s, i) => (
+        <Reveal key={s.href} delay={(i % 4) * 70}>
+          <Link
+            href={s.href}
+            className="group card flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
+                src={s.cover}
+                alt=""
+                fill
+                sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand shadow-md">
+                <Icon name={s.icon} className="h-5 w-5" />
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <h3 className="flex items-start justify-between gap-2 text-[1.05rem] leading-snug font-bold text-fg group-hover:text-brand dark:group-hover:text-gold">
+                {s.title}
+                <Icon name="arrow-up-right" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-gold-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{s.short}</p>
+            </div>
+          </Link>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Plans                                                               */
+/* ------------------------------------------------------------------ */
+
+export function PlanCards() {
+  return (
+    <>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {plans.map((p, i) => (
+          <Reveal
+            key={p.name + p.price}
+            delay={i * 70}
+            className={`relative flex flex-col rounded-[1.25rem] p-6 transition-transform duration-300 hover:-translate-y-1 ${
+              p.featured
+                ? "bg-brand text-white shadow-[var(--shadow-lift)] ring-2 ring-gold"
+                : "card"
+            }`}
+          >
+            {p.featured && (
+              <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold tracking-wide text-brand-900 uppercase">
+                Most complete
+              </span>
+            )}
+            <div className="flex items-center justify-between">
+              <span className={`text-xs font-bold tracking-wider uppercase ${p.featured ? "text-gold" : "text-gold-600 dark:text-gold"}`}>{p.type}</span>
+              <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.featured ? "bg-white/15" : "bg-brand/10 text-brand dark:text-gold"}`}>{p.cover}</span>
+            </div>
+            <h3 className={`mt-4 text-2xl font-extrabold ${p.featured ? "" : "text-fg"}`}>{p.name}</h3>
+            <p className={`min-h-10 text-sm ${p.featured ? "text-white/75" : "text-muted"}`}>Family coverage: {p.who}</p>
+            <p className="mt-4 text-3xl font-extrabold tabular-nums">{inr(p.price)}</p>
+            <p className={`text-xs ${p.featured ? "text-white/70" : "text-muted"}`}>+ GST (5%) · per year</p>
+            <ul className={`mt-5 space-y-2 border-t pt-5 text-sm ${p.featured ? "border-white/15" : "border-line"}`}>
+              {planPerks.map((perk) => (
+                <li key={perk} className="flex items-center gap-2">
+                  <Icon name="check" className={`h-4 w-4 shrink-0 ${p.featured ? "text-gold" : "text-leaf"}`} strokeWidth={2.5} />
+                  <span className={p.featured ? "text-white/90" : "text-fg/85"}>{perk}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-6">
+              <a
+                href={`${company.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in the ${p.name} plan (${p.cover}, ${inr(p.price)} + GST).`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-colors ${
+                  p.featured ? "bg-gold text-brand-900 hover:bg-[#e6b745]" : "bg-brand text-white hover:bg-brand-600"
+                }`}
+              >
+                Get this plan <Icon name="arrow" className="h-4 w-4" />
+              </a>
+              <Link
+                href="/cancellation-and-refund-policy"
+                className={`mt-3 block text-center text-[0.7rem] leading-snug underline-offset-2 hover:underline ${p.featured ? "text-white/60" : "text-muted"}`}
+              >
+                Once issued, the plan cannot be cancelled or refunded.
+              </Link>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+      <p className="mt-6 text-center text-sm text-muted">All plans are annual memberships. Terms &amp; conditions apply.</p>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Before & after                                                      */
+/* ------------------------------------------------------------------ */
+
+export function BeforeAfter() {
+  return (
+    <div className="grid gap-5 lg:grid-cols-2">
+      {beforeAfter.map((c, i) => (
+        <Reveal key={c.after.title} delay={(i % 2) * 90} className="card p-4 md:p-5">
+          <div className="mb-4 flex items-center gap-3 border-b border-line pb-4">
+            <IconBadge name={c.icon} className="h-10 w-10" />
+            <div>
+              <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Comparison 0{i + 1}</p>
+              <p className="text-sm font-bold text-fg">Care, with RESTORE</p>
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl bg-subtle p-4">
+              <span className="rounded-full bg-line px-2.5 py-1 text-[0.62rem] font-bold tracking-wider text-muted uppercase">Before</span>
+              <h3 className="mt-3 font-bold text-fg/70 line-through decoration-muted/50">{c.before.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.before.body}</p>
+            </div>
+            <div className="rounded-2xl border border-brand/25 bg-brand/[0.06] p-4 dark:bg-brand/15">
+              <span className="rounded-full bg-brand px-2.5 py-1 text-[0.62rem] font-bold tracking-wider text-white uppercase">With RESTORE</span>
+              <h3 className="mt-3 font-bold text-brand dark:text-gold">{c.after.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-fg/75">{c.after.body}</p>
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Why choose + comparison table                                       */
+/* ------------------------------------------------------------------ */
+
+function Mark({ v }: { v: Avail }) {
+  const map = {
+    yes: { icon: "check" as const, cls: "bg-brand/12 text-brand dark:bg-brand/30 dark:text-gold", label: "Available" },
+    partial: { icon: "minus" as const, cls: "bg-gold/20 text-gold-600 dark:text-gold", label: "Partially available" },
+    no: { icon: "x" as const, cls: "bg-subtle text-muted", label: "Not available" },
+  }[v];
+  return (
+    <span role="img" aria-label={map.label} className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full ${map.cls}`}>
+      <Icon name={map.icon} className="h-4 w-4" strokeWidth={2.6} />
+    </span>
+  );
+}
+
+export function CompareTable() {
+  return (
+    <div className="card overflow-hidden">
+      <div className="grid grid-cols-[1fr_5.5rem_5.5rem] items-end gap-2 border-b border-line bg-subtle px-5 py-4 sm:grid-cols-[1fr_7rem_7rem]">
+        <div>
+          <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Compare</p>
+          <p className="font-bold text-fg">Healthcare benefits</p>
+        </div>
+        <p className="text-center text-xs font-extrabold tracking-wider text-brand uppercase dark:text-gold">Restore</p>
+        <p className="text-center text-xs font-extrabold tracking-wider text-muted uppercase">Traditional</p>
+      </div>
+      <ul>
+        {comparison.map((r) => (
+          <li key={r.label} className="grid grid-cols-[1fr_5.5rem_5.5rem] items-center gap-2 border-b border-line px-5 py-3.5 text-sm text-fg last:border-0 sm:grid-cols-[1fr_7rem_7rem]">
+            {r.label}
+            <Mark v={r.restore} />
+            <Mark v={r.traditional} />
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-line px-5 py-3 text-xs text-muted">
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand" /> Available</span>
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-gold" /> Partially available</span>
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-muted/50" /> Not available</span>
+      </div>
+    </div>
+  );
+}
+
+export function WhyChoose() {
+  return (
+    <div className="grid gap-6 lg:grid-cols-12">
+      <div className="flex flex-col gap-4 lg:col-span-5">
+        {whyChoose.map((w, i) => (
+          <Reveal key={w.title} delay={i * 70} className="card flex items-center gap-4 p-4">
+            <IconBadge name={w.icon} />
+            <div>
+              <h3 className="font-bold text-fg">{w.title}</h3>
+              <p className="text-sm text-muted">{w.body}</p>
+            </div>
+          </Reveal>
+        ))}
+        <Reveal delay={200} className="relative min-h-72 flex-1 overflow-hidden rounded-[1.25rem]">
+          <Image src="/media/photos/family-sunset.webp" alt="A family walking together at sunset" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/40 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+            <span className="rounded-full border border-gold/50 px-3 py-1 text-[0.65rem] font-bold tracking-widest text-gold uppercase">Better healthcare</span>
+            <h3 className="mt-3 text-2xl font-extrabold">Healthcare designed around you.</h3>
+            <p className="mt-2 text-sm text-white/80">Connected care, transparent support and technology that puts your health first.</p>
+          </div>
+        </Reveal>
+      </div>
+      <Reveal delay={120} className="lg:col-span-7">
+        <CompareTable />
+      </Reveal>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  How it works                                                        */
+/* ------------------------------------------------------------------ */
+
+export function Steps({ items = howItWorks }: { items?: { title: string; body: string }[] }) {
+  return (
+    <ol className={`grid gap-4 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+      {items.map((s, i) => (
+        <Reveal as="li" key={s.title} delay={i * 80} className="card relative flex gap-4 p-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-extrabold text-white">{i + 1}</span>
+          <div>
+            <h3 className="font-bold text-fg">{s.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{s.body}</p>
+          </div>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Partners                                                            */
+/* ------------------------------------------------------------------ */
+
+export function Partners() {
+  const row = [...partners, ...partners];
+  return (
+    <div className="marquee relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div className="marquee-track flex w-max gap-4 py-2" style={{ ["--speed" as string]: "38s" }}>
+        {[...row, ...row].map((p, i) => (
+          <div
+            key={i}
+            aria-hidden={i >= partners.length}
+            className="card flex h-24 w-60 shrink-0 flex-col items-center justify-center gap-1 px-4 text-center"
+          >
+            <span className="text-lg font-extrabold tracking-tight text-fg">{p.name}</span>
+            <span className="text-[0.65rem] font-bold tracking-widest text-gold-600 uppercase dark:text-gold">{p.kind}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  FAQ                                                                 */
+/* ------------------------------------------------------------------ */
+
+export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
+  return (
+    <div className="grid gap-10 lg:grid-cols-12">
+      <Reveal className="lg:col-span-5">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand dark:text-gold"><Icon name="help" className="h-5 w-5" /></span>
+        <p className="mt-5 text-[0.7rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Support &amp; information</p>
+        <h2 className="mt-2 text-3xl font-extrabold text-fg md:text-[2.6rem] md:leading-[1.1]">Frequently asked questions</h2>
+        <p className="mt-4 leading-relaxed text-muted">Answers to common questions about Restore Health Services and our healthcare memberships.</p>
+        <div className="card mt-8 flex items-center gap-4 p-4">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold-600 dark:text-gold">
+            <Icon name="headset" className="h-5 w-5" />
+          </span>
+          <div className="flex-1">
+            <p className="font-bold text-fg">Need more help?</p>
+            <p className="text-sm text-muted">Our team can help with your questions.</p>
+          </div>
+          <Link href="/services/contact-us" className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600">
+            Contact
+          </Link>
+        </div>
+      </Reveal>
+      <Reveal delay={120} className="card divide-y divide-line px-2 lg:col-span-7">
+        {items.map((f) => (
+          <details key={f.q} className="group px-4" name="faq">
+            <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-bold text-fg">
+              {f.q}
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand transition-transform duration-300 group-open:rotate-180 dark:text-gold">
+                <Icon name="chevron-down" className="h-4 w-4" />
+              </span>
+            </summary>
+            <p className="pb-5 leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </Reveal>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  CTA banner + refund notice                                          */
+/* ------------------------------------------------------------------ */
+
+export function CTABanner({
+  eyebrow = "Your health journey",
+  title = "Let's build a better healthcare experience together.",
+  body = "Discover a simpler way to connect with healthcare through RESTORE.",
+  primary = { label: "Get In Touch", href: "/services/contact-us" },
+  whatsapp = false,
+}: {
+  eyebrow?: string;
+  title?: string;
+  body?: string;
+  primary?: { label: string; href: string };
+  whatsapp?: boolean;
+}) {
+  return (
+    <Reveal className="relative overflow-hidden rounded-[1.75rem] bg-brand-700 px-6 py-12 text-white md:px-14 md:py-14">
+      <div aria-hidden className="absolute -top-24 -right-24 h-80 w-80 rounded-full border border-gold/30" />
+      <div aria-hidden className="absolute -top-10 -right-10 h-52 w-52 rounded-full border border-gold/20" />
+      <div aria-hidden className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-leaf/20 blur-3xl" />
+      <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-2xl">
+          <p className="flex items-center gap-2 text-[0.7rem] font-bold tracking-[0.16em] text-gold uppercase">
+            <Icon name="heart" className="h-4 w-4" /> {eyebrow}
+          </p>
+          <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">{title}</h2>
+          <p className="mt-3 text-white/80">{body}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {whatsapp && (
+            <Button href={company.whatsapp} variant="whatsapp" icon="whatsapp">
+              Chat With Us On WhatsApp
+            </Button>
+          )}
+          <Button href={primary.href} variant="gold">
+            {primary.label}
+          </Button>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+export function RefundNotice() {
+  return (
+    <div className="flex gap-4 rounded-2xl border border-gold/40 bg-gold/10 p-5">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/25 text-gold-600 dark:text-gold">
+        <Icon name="file" className="h-5 w-5" />
+      </span>
+      <div className="text-sm leading-relaxed">
+        <p className="font-bold text-fg">Refund policy</p>
+        <p className="mt-1 text-fg/75">
+          Once a policy is issued, the premium is non-refundable and the policy cannot be cancelled, as the amount is transferred to
+          our service partner.{" "}
+          <Link href="/cancellation-and-refund-policy" className="font-semibold text-brand underline-offset-2 hover:underline dark:text-gold">
+            Read the full policy
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page hero (inner pages)                                             */
+/* ------------------------------------------------------------------ */
+
+export function PageHero({
+  crumbs,
+  eyebrow,
+  title,
+  lede,
+  image,
+  children,
+}: {
+  crumbs: { label: string; href?: string }[];
+  eyebrow?: string;
+  title: React.ReactNode;
+  lede?: string;
+  image?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="relative overflow-hidden border-b border-line bg-surface">
+      <div aria-hidden className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
+      <div aria-hidden className="absolute -right-20 -bottom-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
+      <div className={`container-x relative grid items-center gap-10 py-12 md:py-16 ${image ? "lg:grid-cols-2" : ""}`}>
+        <div className={image ? "" : "max-w-3xl"}>
+          <Breadcrumb items={crumbs} />
+          {eyebrow && (
+            <div className="mt-6">
+              <Eyebrow>{eyebrow}</Eyebrow>
+            </div>
+          )}
+          <h1 className="mt-4 text-4xl font-extrabold text-fg md:text-5xl md:leading-[1.08]">{title}</h1>
+          {lede && <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{lede}</p>}
+          {children}
+        </div>
+        {image && (
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-lift)]">
+            <Image src={image} alt="" fill loading="eager" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

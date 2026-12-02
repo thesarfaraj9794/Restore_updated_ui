@@ -1,11 +1,11 @@
-// Single source of truth for all site copy.
-// Facts (services, prices, contact, registrations) are the company's;
-// all wording on this site is newly written.
+// Single source of truth for all site content.
+// Facts (services, prices, contacts, registrations) are the company's own.
 
 export const company = {
   name: "Restore Health Services",
   short: "RESTORE",
   legal: "Restore Health Services (OPC) Private Limited",
+  tagline: "Your Partner in Better Health",
   gstin: "09AAQCR1885F1ZU",
   cin: "U86909UW2026OPC257013",
   phone: "+91 92054 56671",
@@ -13,245 +13,387 @@ export const company = {
   phone2: "+91 84485 07406",
   phone2Href: "tel:+918448507406",
   whatsapp: "https://wa.me/919205456671",
+  complaint: "https://wa.me/919205456671?text=" + encodeURIComponent("Hi, I would like to raise a complaint."),
   helpline: "helpline@restorehealthservices.in",
   issuance: "issuance@restorehealthservices.in",
   support: "support@restorehealthservices.in",
-  address: ["S-204, Second Floor, A-1", "Sector 59, Noida", "Uttar Pradesh 201301"],
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=A-1+Sector+59+Noida+Uttar+Pradesh+201301",
+  // Existing admin panel login on the current site
+  loginUrl: "/admin/auth/login",
+  address: ["Office No. S-204, Second Floor, A-1", "Sector 59, Noida, Gautam Buddha Nagar", "Uttar Pradesh 201301"],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=A-1+Sector+59+Noida+Uttar+Pradesh+201301",
   social: {
-    linkedin: "https://www.linkedin.com/company/restore-health-services/",
     instagram: "https://www.instagram.com/p/Db7esDQGGXp/",
     facebook: "https://www.facebook.com/share/p/1BzYDGgYBp/",
+    linkedin: "https://www.linkedin.com/company/restore-health-services/",
   },
 };
 
 export const stats = [
-  { value: 500, suffix: "+", label: "Doctors on the network" },
-  { value: 400, suffix: "+", label: "Tests you can book from home" },
-  { value: 100, suffix: "+", label: "Cities we reach" },
-  { value: 98, suffix: "%", label: "Member satisfaction" },
-];
+  { value: 500, suffix: "+", label: "Expert doctors", icon: "activity" },
+  { value: 400, suffix: "+", label: "Tests & checkups", icon: "clipboard" },
+  { value: 100, suffix: "+", label: "Cities covered", icon: "pin" },
+  { value: 98, suffix: "%", label: "Satisfaction", icon: "check" },
+] as const;
 
-export type ArtKind = "consult" | "diagnostics" | "pharmacy" | "hospicash" | "accident";
+export const highlights = [
+  { icon: "user", chip: "Top 1% MDs", title: "Expert doctors", body: "Specialists on call whenever you need them" },
+  { icon: "heart", chip: "Custom plans", title: "Personalised care", body: "Cover shaped around your family" },
+  { icon: "shield", chip: "Data secure", title: "Secure & private", body: "Your records, always protected" },
+  { icon: "leaf", chip: "Prevention", title: "Preventive health", body: "Checkups that catch problems early" },
+] as const;
+
+export type IconName =
+  | "flask" | "wallet" | "pill" | "video" | "shield" | "award" | "headset" | "user" | "heart" | "leaf"
+  | "activity" | "clipboard" | "pin" | "check" | "clock" | "file" | "users" | "home" | "truck" | "bed"
+  | "spark" | "lock" | "phone" | "mail" | "calendar" | "star";
 
 export type Service = {
   slug: string;
   href: string;
-  index: string;
-  name: string;
-  headline: string;
-  lede: string;
-  intro: string;
-  tag: string;
-  art: ArtKind;
-  points: { title: string; body: string }[];
-  steps: string[];
-  closer: string;
+  nav: string;
+  icon: IconName;
+  title: string;
+  short: string;
+  badge: string;
+  subtitle: string;
+  cover: string;
+  slides: { src: string; title: string; caption: string }[];
+  features: { icon: IconName; title: string; body: string }[];
+  why: string[];
+  steps: { title: string; body: string }[];
+  ctaTitle: string;
 };
 
 export const services: Service[] = [
   {
-    slug: "consultation",
-    href: "/services/consultation",
-    index: "01",
-    name: "Doctor on Call",
-    headline: "A specialist, without the waiting room.",
-    lede: "Video visits with verified doctors, any hour of the day.",
-    intro:
-      "Fever at midnight, a follow-up you keep postponing, a second opinion you need before Monday. Open a call and speak to a qualified doctor face to face — from wherever you are.",
-    tag: "Round the clock",
-    art: "consult",
-    points: [
-      { title: "Face to face, in HD", body: "Secure, high-definition video, so your doctor sees what you see." },
-      { title: "20+ specialties", body: "General physicians to specialists, all within one membership." },
-      { title: "Prescription on your phone", body: "A digital prescription lands the moment your call ends." },
+    slug: "blood-test",
+    href: "/services/blood-test",
+    nav: "Blood Test",
+    icon: "flask",
+    title: "Comprehensive Blood Diagnostics",
+    short: "Precise blood tests with samples collected from your home.",
+    badge: "NABL certified labs",
+    subtitle:
+      "Know exactly where your health stands. Painless home sample collection, accredited labs and clear digital reports — usually within 24 hours.",
+    cover: "/media/photos/diag-1.webp",
+    slides: [
+      { src: "/media/photos/diag-1.webp", title: "Hygienic home sample collection", caption: "Trained phlebotomists at your doorstep" },
+      { src: "/media/photos/diag-2.webp", title: "NABL certified lab analysis", caption: "Accurate, dependable results" },
+      { src: "/media/photos/diag-3.webp", title: "24-hour digital reports", caption: "Delivered securely to your phone" },
     ],
-    steps: ["Pick a specialty", "Join the video call", "Receive your e‑prescription"],
-    closer: "Your next consultation is one tap away.",
+    features: [
+      { icon: "home", title: "Home sample collection", body: "A trained phlebotomist collects your sample at home — safe, hygienic and on your schedule." },
+      { icon: "file", title: "24-hour digital reports", body: "Detailed results on a secure portal, typically within a day of collection." },
+      { icon: "award", title: "Precision lab technology", body: "Samples are processed in certified facilities for accurate, error-free reporting." },
+    ],
+    why: ["NABL certified partner laboratories", "No travel or queues — we come to you", "Easy-to-read digital reports", "Discounted pricing for members"],
+    steps: [
+      { title: "Book your test", body: "Choose a test or package and pick a time." },
+      { title: "Sample collected at home", body: "A phlebotomist visits with a sealed kit." },
+      { title: "Get your report", body: "Digital report on your phone within 24 hours." },
+    ],
+    ctaTitle: "Ready to book your blood test?",
   },
   {
-    slug: "diagnostics",
-    href: "/services/diagnostics",
-    index: "02",
-    name: "Diagnostics at Home",
-    headline: "Lab‑grade testing. Zero queues.",
-    lede: "Samples collected at your door, reports on your phone.",
-    intro:
-      "A trained phlebotomist comes to you at a time you choose. Your sample travels to an accredited partner lab, and a clear digital report follows within a day.",
-    tag: "NABL‑accredited labs",
-    art: "diagnostics",
-    points: [
-      { title: "Collected at home", body: "Hygienic, single-use kits and trained professionals at your doorstep." },
-      { title: "Accredited labs", body: "Every sample is processed by NABL-accredited diagnostic partners." },
-      { title: "Reports in 24 hours", body: "Results arrive digitally, stored safely in your health profile." },
+    slug: "hospicase",
+    href: "/services/hospicase",
+    nav: "Hospicash",
+    icon: "wallet",
+    title: "Hospicash Support System",
+    short: "A fixed daily cash allowance during your hospital stay.",
+    badge: "Financial comfort",
+    subtitle:
+      "Recover without worrying about the small bills. Hospicash pays a fixed amount for every day you're in hospital, to cover the incidental costs of a stay.",
+    cover: "/media/photos/hosp-1.webp",
+    slides: [
+      { src: "/media/photos/hosp-1.webp", title: "Daily hospital cash allowance", caption: "A fixed payout for every day admitted" },
+      { src: "/media/photos/hosp-2.webp", title: "Enhanced ICU payout", caption: "Higher daily support in intensive care" },
+      { src: "/media/photos/hosp-3.webp", title: "Paperless quick claims", caption: "Minimal documents, fast settlement" },
     ],
-    steps: ["Choose your tests", "Book a home visit", "Read your report online"],
-    closer: "Know your numbers without leaving home.",
+    features: [
+      { icon: "wallet", title: "Daily cash allowance", body: "A fixed amount for each day of hospitalisation, regardless of your actual hospital bill." },
+      { icon: "bed", title: "ICU bonus payouts", body: "Higher daily limits when admission to an intensive care unit is needed." },
+      { icon: "file", title: "Hassle-free claims", body: "Minimal paperwork — no need to collect individual pharmacy or food bills." },
+    ],
+    why: ["Covers costs that insurance often leaves out", "Extra support during ICU stays", "Simple, paperless claim process", "Helps the family focus on recovery"],
+    steps: [
+      { title: "Get admitted", body: "Hospitalised at any recognised hospital." },
+      { title: "Share your documents", body: "Send the discharge summary to our team." },
+      { title: "Receive your payout", body: "Daily allowance credited quickly." },
+    ],
+    ctaTitle: "Ready to activate Hospicash?",
   },
   {
-    slug: "pharmacy",
-    href: "/services/pharmacy",
-    index: "03",
-    name: "Pharmacy to Door",
-    headline: "Genuine medicine, delivered in hours.",
-    lede: "Every order checked by a licensed pharmacist before it leaves.",
-    intro:
-      "Upload a prescription or reorder what you take regularly. A licensed pharmacist verifies the order, and it reaches you sealed, tracked and temperature-safe.",
-    tag: "Pharmacist verified",
-    art: "pharmacy",
-    points: [
-      { title: "Verified by a pharmacist", body: "No order ships until a licensed professional has checked it." },
-      { title: "Same‑day delivery", body: "Track your parcel live from the pharmacy shelf to your door." },
-      { title: "Sealed & traceable", body: "Sourced from accredited manufacturers, packed tamper-evident and discreet." },
+    slug: "online-medicine",
+    href: "/services/online-medicine",
+    nav: "Online Medicine",
+    icon: "pill",
+    title: "Doorstep Pharmacy & Essentials",
+    short: "Genuine medicines and wellness essentials delivered to your door.",
+    badge: "100% genuine medicines",
+    subtitle:
+      "Order prescription medicines and health essentials with confidence — verified by licensed pharmacists and delivered fast, sealed and temperature-safe.",
+    cover: "/media/photos/pharma-1.webp",
+    slides: [
+      { src: "/media/photos/pharma-1.webp", title: "Doorstep pharmacy delivery", caption: "Verified, genuine prescriptions" },
+      { src: "/media/photos/pharma-2.webp", title: "Certified pharmacist check", caption: "Every order reviewed before dispatch" },
+      { src: "/media/photos/pharma-3.webp", title: "Smart prescription tracking", caption: "Never miss a refill" },
     ],
-    steps: ["Upload your prescription", "Pharmacist verifies", "Delivered to your door"],
-    closer: "Never run out of what keeps you well.",
+    features: [
+      { icon: "check", title: "Licensed pharmacist vetted", body: "Every order is checked by a certified pharmacist before it leaves the store." },
+      { icon: "truck", title: "Express doorstep delivery", body: "Delivered within hours, with real-time tracking all the way to your door." },
+      { icon: "lock", title: "Authentic & tamper-proof", body: "Sourced from accredited manufacturers in sealed, discreet packaging." },
+    ],
+    why: ["Only genuine, traceable medicines", "Temperature-controlled handling", "Discreet, tamper-evident packaging", "Member discounts on medicines"],
+    steps: [
+      { title: "Share your prescription", body: "Upload or send it on WhatsApp." },
+      { title: "Pharmacist verifies", body: "Your order is checked for safety." },
+      { title: "Delivered to your door", body: "Track it live until it arrives." },
+    ],
+    ctaTitle: "Ready to order your medicines?",
   },
   {
-    slug: "hospicash",
-    href: "/services/hospicash",
-    index: "04",
-    name: "Hospicash",
-    headline: "A daily allowance while you recover.",
-    lede: "Fixed cash for every day in hospital — whatever the bill says.",
-    intro:
-      "Hospital stays come with costs no policy lists: travel, meals, the family member who takes leave to be with you. Hospicash pays a fixed amount for each day you're admitted, so recovery stays the only thing on your mind.",
-    tag: "Financial comfort",
-    art: "hospicash",
-    points: [
-      { title: "Paid per day", body: "A fixed daily amount, independent of what the hospital charges." },
-      { title: "More for ICU days", body: "A higher daily payout when intensive care is needed." },
-      { title: "No bill hunting", body: "Claim with minimal documents — no pharmacy or canteen receipts." },
+    slug: "online-doctor-consultation",
+    href: "/services/online-doctor-consultation",
+    nav: "Doctor Consultation",
+    icon: "video",
+    title: "Digital Health Consultations",
+    short: "Video consultations with verified specialists, 24/7.",
+    badge: "Available 24/7",
+    subtitle:
+      "Speak to a verified specialist from the comfort of home. HD video consultations across 20+ specialties, with your prescription delivered instantly.",
+    cover: "/media/photos/consult-1.webp",
+    slides: [
+      { src: "/media/photos/consult-1.webp", title: "Instant video consultations", caption: "Top verified specialists, 24/7" },
+      { src: "/media/photos/consult-2.webp", title: "20+ medical specialties", caption: "The right expert for every concern" },
+      { src: "/media/photos/consult-3.webp", title: "Instant digital e-prescriptions", caption: "On your phone as soon as the call ends" },
     ],
-    steps: ["Get admitted", "Share your discharge summary", "Receive your daily payout"],
-    closer: "Let us handle the small costs of a big moment.",
+    features: [
+      { icon: "video", title: "HD video consults", body: "Face-to-face consultations on a secure, high-definition platform." },
+      { icon: "users", title: "Top-tier specialists", body: "Doctors across more than 20 specialised fields of medicine." },
+      { icon: "file", title: "Instant e-prescriptions", body: "A digital prescription is sent to your phone right after the call." },
+    ],
+    why: ["No waiting rooms or travel", "Verified, qualified doctors", "Consult any time of day or night", "Records saved to your health profile"],
+    steps: [
+      { title: "Choose a specialty", body: "Tell us what you need help with." },
+      { title: "Join the video call", body: "Connect with a verified doctor." },
+      { title: "Receive your e-prescription", body: "Sent straight to your phone." },
+    ],
+    ctaTitle: "Ready to consult a doctor?",
   },
   {
-    slug: "accident-cover",
-    href: "/services/accident-cover",
-    index: "05",
-    name: "Accident Cover",
-    headline: "Backup for the moments you can't plan.",
-    lede: "Protection for hospitalisation, disability and recovery.",
-    intro:
-      "An accident changes a day in seconds. Personal accident cover steps in immediately — cashless care at network hospitals and a strong sum assured for what comes after.",
-    tag: "Comprehensive shield",
-    art: "accident",
-    points: [
-      { title: "Active immediately", body: "No waiting period when an emergency happens." },
-      { title: "Cashless hospitals", body: "Trauma care at network hospitals without paying up front." },
-      { title: "High sum assured", body: "Support across hospitalisation, disability and rehabilitation." },
+    slug: "personal-accident-covered",
+    href: "/services/personal-accident-covered",
+    nav: "Personal Accident Cover",
+    icon: "shield",
+    title: "Personal Accident Protection",
+    short: "Cover for hospitalisation, disability and recovery after an accident.",
+    badge: "Comprehensive shield",
+    subtitle:
+      "Life can change in a moment. Personal accident cover gives you immediate financial backup — cashless care at network hospitals and a high sum assured.",
+    cover: "/media/photos/acc-1.webp",
+    slides: [
+      { src: "/media/photos/acc-1.webp", title: "Emergency trauma coverage", caption: "Protection when you need it most" },
+      { src: "/media/photos/acc-2.webp", title: "Cashless network hospitals", caption: "Treatment without upfront payment" },
+      { src: "/media/photos/acc-3.webp", title: "High sum assured protection", caption: "Support through recovery" },
     ],
-    steps: ["Reach a network hospital", "We coordinate cashless care", "Support continues through recovery"],
-    closer: "Peace of mind, before you need it.",
+    features: [
+      { icon: "clock", title: "Instant coverage", body: "Protection activates quickly, with no waiting period for emergencies." },
+      { icon: "bed", title: "Cashless network", body: "Trauma care at partner hospitals without paying upfront." },
+      { icon: "shield", title: "High sum assured", body: "Covers hospitalisation, disability and the cost of recovery." },
+    ],
+    why: ["No waiting period for accidents", "Cashless treatment at partner hospitals", "Covers disability and recovery", "Peace of mind for your family"],
+    steps: [
+      { title: "Reach a network hospital", body: "Get treated without delay." },
+      { title: "We coordinate cashless care", body: "Our team handles the paperwork." },
+      { title: "Support through recovery", body: "Cover continues after discharge." },
+    ],
+    ctaTitle: "Ready to activate accident protection?",
   },
 ];
+
+/** Non-care items that sit in the Services menu, as on the existing site. */
+export const extraServices = [
+  {
+    slug: "certificate",
+    href: "/services/certificate",
+    nav: "Certification",
+    icon: "award" as IconName,
+    title: "Certificates & Registrations",
+    short: "Our company registrations, recognitions and certifications.",
+    cover: "/media/photos/care-1.webp",
+  },
+  {
+    slug: "contact-us",
+    href: "/services/contact-us",
+    nav: "Contact Us",
+    icon: "headset" as IconName,
+    title: "Talk To Our Team",
+    short: "Questions about plans, diagnostics or services? We're here to help.",
+    cover: "/media/photos/contact-1.webp",
+  },
+];
+
+export const allServiceLinks = [...services, ...extraServices];
 
 export const certificates = [
   {
-    code: "MSME",
-    title: "Udyam Registration",
-    body: "Registered as a micro, small & medium enterprise with the Government of India.",
+    title: "MSME Registration Certificate",
+    body: "Udyam Registration of Restore Health Services (OPC) Private Limited under the Ministry of MSME.",
     src: "/media/certificates/certificate1.webp",
+    w: 1024,
+    h: 1536,
   },
   {
-    code: "ISO",
-    title: "ISO 9001:2015",
-    body: "Certified quality management for online consultation and healthcare services.",
+    title: "ISO 9001:2015 Certificate",
+    body: "Quality management system certification for online doctor consultation and healthcare services.",
     src: "/media/certificates/certificate3.webp",
+    w: 1131,
+    h: 1600,
   },
   {
-    code: "DPIIT",
-    title: "Startup India",
-    body: "Recognised under the Government of India's Startup India programme.",
+    title: "Startup India Recognition",
+    body: "Recognised under the Government of India's Startup India initiative.",
     src: "/media/certificates/certificate2.webp",
+    w: 1600,
+    h: 1130,
   },
 ];
 
-export type Plan = {
-  name: string;
-  cover: string;
-  who: string;
-  price: number;
-  note: string;
-  featured?: boolean;
-};
+export type Plan = { name: string; type: string; cover: string; who: string; price: number; featured?: boolean };
 
 export const plans: Plan[] = [
-  { name: "Individual", cover: "1A", who: "One adult", price: 10000, note: "For you, on your own terms." },
-  { name: "Floater 20", cover: "2A", who: "Two adults", price: 20000, note: "Shared care for a couple." },
-  { name: "Floater 30", cover: "2A", who: "Two adults", price: 30000, note: "Expanded care for a couple." },
-  { name: "Family Floater", cover: "2A + 2C", who: "Two adults, two children", price: 50000, note: "The whole household, one plan." },
-  { name: "Executive Floater", cover: "2A + 2C", who: "Two adults, two children", price: 100000, note: "Our most complete membership.", featured: true },
+  { name: "Individual", type: "Individual", cover: "1A", who: "1 Adult", price: 10000 },
+  { name: "Floater", type: "Floater", cover: "2A", who: "2 Adults", price: 20000 },
+  { name: "Floater", type: "Floater", cover: "2A", who: "2 Adults", price: 30000 },
+  { name: "Floater", type: "Floater", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 50000 },
+  { name: "Exec Floater", type: "Executive", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 100000, featured: true },
 ];
 
-export const shifts = [
-  { from: "Waiting weeks for an appointment", to: "Booking in minutes" },
-  { from: "Reports in five different apps", to: "One profile for the family" },
-  { from: "Bills you didn't see coming", to: "Prices stated up front" },
-  { from: "A different voice every call", to: "A coordinator who knows you" },
+export const planPerks = ["Doctor consultations", "Discounted lab tests", "Cashless treatment network", "24/7 care support"];
+
+export const beforeAfter = [
+  {
+    icon: "clock" as IconName,
+    before: { title: "Weeks of waiting", body: "Endless hold music and phone tag, only to get an appointment weeks away." },
+    after: { title: "Instant booking", body: "Book a consultation online in minutes — no queues, no waiting on hold." },
+  },
+  {
+    icon: "heart" as IconName,
+    before: { title: "Scattered records", body: "Reports and prescriptions spread across clinics, apps and paper files." },
+    after: { title: "Unified health profile", body: "Every consultation, lab report and prescription in one place." },
+  },
+  {
+    icon: "shield" as IconName,
+    before: { title: "Surprise billing", body: "Discovering the real cost of care weeks later on a confusing statement." },
+    after: { title: "Transparent pricing", body: "Clear, upfront pricing before you confirm anything." },
+  },
+  {
+    icon: "activity" as IconName,
+    before: { title: "Impersonal care", body: "Rushed visits where you feel like just another appointment slot." },
+    after: { title: "Dedicated attention", body: "Unhurried consultations and a care coordinator who knows you." },
+  },
 ];
 
-export const membership = [
-  "10,000+ providers across the country",
-  "Claims processed in real time",
-  "Onboarding done digitally within 24 hours",
-  "Health insights powered by analytics",
-  "Preventive care programmes",
-  "Support available 24/7",
-  "Pricing that works for small businesses",
-  "Integrates with HR systems",
+export const whyChoose = [
+  { icon: "shield" as IconName, title: "Trusted care", body: "Reliable healthcare" },
+  { icon: "activity" as IconName, title: "Smart health", body: "Digital-first care" },
+  { icon: "users" as IconName, title: "Wide network", body: "10,000+ providers" },
 ];
+
+/** Comparison table — RESTORE vs traditional healthcare. */
+export const comparison: { label: string; restore: Avail; traditional: Avail }[] = [
+  { label: "Nationwide network (10,000+ providers)", restore: "yes", traditional: "no" },
+  { label: "Real-time claims processing", restore: "yes", traditional: "no" },
+  { label: "Digital onboarding in under 24 hours", restore: "yes", traditional: "no" },
+  { label: "AI-driven health analytics", restore: "yes", traditional: "no" },
+  { label: "Preventive care programmes", restore: "yes", traditional: "partial" },
+  { label: "24/7 digital & care support", restore: "yes", traditional: "no" },
+  { label: "Affordable pricing for SMBs", restore: "yes", traditional: "no" },
+  { label: "HR system integration", restore: "yes", traditional: "no" },
+];
+export type Avail = "yes" | "partial" | "no";
 
 export const partners = [
-  "Care Health Insurance",
-  "Practo",
-  "Thyrocare",
-  "Redcliffe Labs",
-  "Health Assure",
-  "PillO",
+  { name: "Care Health Insurance", kind: "Insurance" },
+  { name: "Health Assure", kind: "Health benefits" },
+  { name: "Practo", kind: "Telemedicine" },
+  { name: "Redcliffe Labs", kind: "Diagnostics" },
+  { name: "Thyrocare", kind: "Diagnostics" },
+  { name: "PillO", kind: "Pharmacy" },
+];
+
+export const howItWorks = [
+  { title: "Choose a plan", body: "Pick the membership that fits you or your family." },
+  { title: "Get onboarded", body: "Digital onboarding, completed in under 24 hours." },
+  { title: "Use your benefits", body: "Consult doctors, book tests, order medicines." },
+  { title: "We support you", body: "A care coordinator helps 24/7 with claims and queries." },
 ];
 
 export const faqs = [
   {
-    q: "Who runs Restore Health Services?",
-    a: "We're Restore Health Services (OPC) Private Limited, based in Noida — MSME registered, recognised by Startup India and ISO 9001:2015 certified. Our care is delivered with established partners in insurance, diagnostics and telemedicine.",
+    q: "Is Restore Health Services genuine — who's behind it?",
+    a: "Restore Health Services (OPC) Private Limited is a registered company — MSME registered, recognised by Startup India and ISO 9001:2015 certified. We're backed by healthcare professionals and a trusted nationwide network, with one goal: healthcare that is transparent, affordable and accessible, with no hidden agendas.",
   },
   {
-    q: "Does a membership actually pay for itself?",
-    a: "For most members, yes. Consultations, discounted diagnostics and cashless treatment through the network typically add up to well beyond the annual fee.",
+    q: "How affordable is a membership, really?",
+    a: "Members get doctor consultations, discounted lab tests and cashless treatment through our network. For most families the savings across the year cover the membership cost many times over.",
   },
   {
-    q: "Can I add my family?",
-    a: "Floater plans cover two adults, and family plans add two children. Everyone gets their own health profile, managed from one place.",
+    q: "Will my whole family actually benefit?",
+    a: "Yes. Family floater plans cover you, your spouse and children under one dashboard, with an individual health profile for every member.",
   },
   {
-    q: "What if I need help at 2 a.m.?",
-    a: "Support runs 24/7, and every member is assigned a care coordinator for bookings, claims and anything in between.",
+    q: "Is support available when I need it?",
+    a: "Yes — digital and care support runs 24/7, and you're assigned a dedicated care coordinator, a real person who helps with emergencies, claims and everyday questions.",
   },
   {
-    q: "How is my medical data protected?",
-    a: "Records and personal details are stored with bank-grade security and handled only for the purpose of your care.",
-  },
-  {
-    q: "Can I cancel after the plan is issued?",
-    a: "No. Once a plan is issued the fee is passed to our service partners, so it can't be cancelled or refunded. Please talk to us before you buy — we're happy to help you choose.",
+    q: "Is my health data safe with Restore Health Services?",
+    a: "Your medical records and personal information are protected with bank-level security.",
   },
 ];
 
-export const values = [
-  { title: "People before process", body: "We start with the person, then design the paperwork around them — never the other way round." },
-  { title: "Earned trust", body: "Clear pricing, careful handling of data and straight answers when you ask." },
-  { title: "One connected journey", body: "Doctors, labs, pharmacies and cover, joined up so you never repeat your story." },
-  { title: "Effortless by design", body: "If something takes more than a few taps, we haven't finished building it." },
-];
+export const about = {
+  who: "Healthcare in India can feel fragmented — different apps, clinics, labs and insurers that never talk to each other. RESTORE is building a connected digital healthcare ecosystem where you can discover, access and manage the care you need, all in one place.",
+  mission: [
+    "Simplify healthcare discovery",
+    "Connect people with trusted care",
+    "Create a more convenient healthcare experience",
+  ],
+  vision:
+    "We believe technology should bring people closer to care, not push them further away. Our vision is a connected healthcare ecosystem that serves every individual and family across India.",
+  values: [
+    { icon: "heart" as IconName, title: "Patient first", body: "Every experience starts with understanding the person behind the healthcare need." },
+    { icon: "lock" as IconName, title: "Trust & security", body: "Transparency, privacy and responsible handling of everything you share with us." },
+    { icon: "users" as IconName, title: "Connected care", body: "People, providers and services brought together on one platform." },
+    { icon: "spark" as IconName, title: "Better experience", body: "Healthcare that is simpler, clearer and easier to access." },
+  ],
+  connect: [
+    { icon: "video" as IconName, title: "Doctor consultation", href: "/services/online-doctor-consultation" },
+    { icon: "flask" as IconName, title: "Diagnostics", href: "/services/blood-test" },
+    { icon: "leaf" as IconName, title: "Wellness & preventive care", href: "/plans" },
+    { icon: "headset" as IconName, title: "Health support", href: "/services/contact-us" },
+  ],
+};
 
 export const nav = [
-  { label: "Services", href: "/services" },
-  { label: "Plans", href: "/plans" },
+  { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Credentials", href: "/credentials" },
+  { label: "Services", href: "/services", dropdown: true },
+  { label: "Health Plans", href: "/plans" },
+  { label: "Refund Policy", href: "/cancellation-and-refund-policy" },
+];
+
+/** Search index for the header search box. */
+export const searchIndex = [
+  ...services.map((s) => ({ label: s.title, hint: s.nav, href: s.href, keywords: `${s.nav} ${s.short} ${s.badge}` })),
+  ...extraServices.map((s) => ({ label: s.title, hint: s.nav, href: s.href, keywords: `${s.nav} ${s.short}` })),
+  { label: "Health plans & pricing", hint: "Plans", href: "/plans", keywords: "membership plan individual floater family executive price gst" },
+  { label: "About Restore Health", hint: "Company", href: "/about", keywords: "about mission vision values company" },
+  { label: "Cancellation & refund policy", hint: "Policy", href: "/cancellation-and-refund-policy", keywords: "refund cancel cancellation policy" },
+  { label: "Privacy policy", hint: "Policy", href: "/privacy-policy", keywords: "privacy data" },
+  { label: "Terms & conditions", hint: "Policy", href: "/terms-and-conditions", keywords: "terms conditions" },
+  { label: "Raise a complaint", hint: "WhatsApp", href: company.complaint, keywords: "complaint issue problem grievance support" },
 ];
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");

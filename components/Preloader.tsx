@@ -108,7 +108,7 @@ export default function Preloader() {
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[100] flex flex-col bg-ivory text-ink"
+      className="fixed inset-0 z-[100] flex flex-col bg-surface text-fg"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
       aria-live="polite"
       aria-label="Loading"
@@ -118,20 +118,20 @@ export default function Preloader() {
           <span className="absolute inset-[-28px] animate-[spin_8s_linear_infinite] rounded-full border border-dashed border-gold/50" />
           <Image src="/media/logo-mark.png" alt="" width={66} height={80} loading="eager" />
         </div>
-        <p data-pl-fade className="eyebrow text-stone">
-          Restoring care
+        <p data-pl-fade className="eyebrow text-muted">
+          Your Partner in Better Health
         </p>
       </div>
 
       <div className="container-x pb-8 md:pb-12">
         <div data-pl-fade className="flex items-end justify-between gap-6">
-          <p className="eyebrow max-w-[14rem] text-stone">Restore Health Services · Noida, India</p>
-          <span ref={count} className="display text-[clamp(4rem,12vw,10rem)] leading-none tabular-nums">
+          <p className="eyebrow max-w-[14rem] text-muted">Restore Health Services · Noida, India</p>
+          <span ref={count} className="text-[clamp(3.5rem,10vw,8rem)] leading-none font-extrabold tracking-tight text-brand tabular-nums dark:text-gold">
             000
           </span>
         </div>
-        <div data-pl-fade className="mt-5 h-px w-full bg-ink/10">
-          <div ref={bar} className="h-px origin-left scale-x-0 bg-ink" />
+        <div data-pl-fade className="mt-5 h-px w-full bg-line">
+          <div ref={bar} className="h-px origin-left scale-x-0 bg-gold" />
         </div>
       </div>
     </div>

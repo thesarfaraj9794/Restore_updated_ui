@@ -1,77 +1,67 @@
 import { company } from "@/lib/content";
-import { Lines, Reveal } from "@/components/ui/motion";
-import { SectionLabel } from "@/components/blocks";
+import { PageHero } from "./sections";
 
 export type LegalSection = { h: string; p: string[] };
 
 export default function LegalPage({
-  label,
   title,
   updated,
   intro,
   sections,
 }: {
-  label: string;
   title: string;
   updated: string;
   intro: string;
   sections: LegalSection[];
 }) {
   return (
-    <section className="bg-paper pt-36 pb-28 md:pt-48 md:pb-40">
-      <div className="container-x grid gap-14 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
-          <div className="lg:sticky lg:top-32">
-            <SectionLabel>{label}</SectionLabel>
-            <Lines as="h1" className="display mt-8 text-[clamp(3rem,6vw,5.5rem)]">
-              {title}
-            </Lines>
-            <p className="eyebrow mt-6 text-stone">Last updated · {updated}</p>
-            <nav aria-label="Sections" className="mt-10 hidden lg:block">
-              <ol className="space-y-2 text-sm text-stone">
+    <>
+      <PageHero crumbs={[{ label: "Home", href: "/" }, { label: title }]} eyebrow={`Last updated · ${updated}`} title={title} lede={intro} />
+      <section className="py-12 md:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-12">
+          <aside className="hidden lg:col-span-4 lg:block">
+            <nav aria-label="Sections" className="card sticky top-36 p-5">
+              <p className="mb-3 text-xs font-bold tracking-wider text-muted uppercase">On this page</p>
+              <ol className="space-y-2 text-sm">
                 {sections.map((s, i) => (
                   <li key={s.h}>
-                    <a href={`#s${i + 1}`} className="hover:text-ink">
-                      {String(i + 1).padStart(2, "0")} {s.h}
+                    <a href={`#s${i + 1}`} className="text-fg/80 hover:text-brand dark:hover:text-gold">
+                      {i + 1}. {s.h}
                     </a>
                   </li>
                 ))}
               </ol>
             </nav>
-          </div>
-        </aside>
-
-        <div className="lg:col-span-7 lg:col-start-6">
-          <Reveal>
-            <p className="display text-3xl leading-snug md:text-4xl">{intro}</p>
-          </Reveal>
-          <div className="mt-14">
+          </aside>
+          <div className="card divide-y divide-line px-6 md:px-8 lg:col-span-8">
             {sections.map((s, i) => (
-              <section key={s.h} id={`s${i + 1}`} className="scroll-mt-32 border-t border-line py-10">
-                <h2 className="flex gap-4 text-xl font-medium">
-                  <span className="font-mono text-sm text-stone">{String(i + 1).padStart(2, "0")}</span>
-                  {s.h}
+              <section key={s.h} id={`s${i + 1}`} className="scroll-mt-36 py-7">
+                <h2 className="text-lg font-bold text-fg">
+                  {i + 1}. {s.h}
                 </h2>
                 {s.p.map((para) => (
-                  <p key={para} className="mt-4 leading-relaxed text-ink/75">
+                  <p key={para} className="mt-3 leading-relaxed text-muted">
                     {para}
                   </p>
                 ))}
               </section>
             ))}
-            <section className="border-t border-line py-10 text-sm leading-relaxed text-stone">
-              {company.legal}
-              <br />
-              {company.address.join(", ")}
-              <br />
-              <a href={`mailto:${company.support}`} className="link-u text-ink">
-                {company.support}
-              </a>{" "}
-              · {company.phone}
+            <section className="py-7 text-sm leading-relaxed text-muted">
+              <p className="font-bold text-fg">Contact us</p>
+              <p className="mt-2">
+                {company.legal}
+                <br />
+                {company.address.join(", ")}
+                <br />
+                <a href={`mailto:${company.support}`} className="font-semibold text-brand dark:text-gold">
+                  {company.support}
+                </a>{" "}
+                · {company.phone}
+              </p>
             </section>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
