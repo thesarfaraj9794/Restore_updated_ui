@@ -314,13 +314,13 @@ export const comparison: { label: string; restore: Avail; traditional: Avail }[]
 ];
 export type Avail = "yes" | "partial" | "no";
 
-export const partners = [
-  { name: "Care Health Insurance", kind: "Insurance" },
-  { name: "Health Assure", kind: "Health benefits" },
-  { name: "Practo", kind: "Telemedicine" },
-  { name: "Redcliffe Labs", kind: "Diagnostics" },
-  { name: "Thyrocare", kind: "Diagnostics" },
-  { name: "PillO", kind: "Pharmacy" },
+export const partners: { name: string; kind: string; logo?: string; color?: string }[] = [
+  { name: "Care Health Insurance", kind: "Insurance", logo: "/media/partners/care.svg" },
+  { name: "HealthAssure", kind: "Health benefits", logo: "/media/partners/healthassure.png" },
+  { name: "Practo", kind: "Telemedicine", logo: "/media/partners/practo.svg" },
+  { name: "Redcliffe Labs", kind: "Diagnostics", logo: "/media/partners/redcliffe.png" },
+  { name: "Thyrocare", kind: "Diagnostics", logo: "/media/partners/thyrocare.png" },
+  { name: "PillO", kind: "Pharmacy", color: "#0f766e" },
 ];
 
 export const howItWorks = [

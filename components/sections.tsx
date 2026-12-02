@@ -425,10 +425,22 @@ export function Partners() {
           <div
             key={i}
             aria-hidden={i >= partners.length}
-            className="card flex h-24 w-60 shrink-0 flex-col items-center justify-center gap-1 px-4 text-center"
+            className="group card flex h-20 w-64 shrink-0 items-center gap-3.5 px-4"
           >
-            <span className="text-lg font-extrabold tracking-tight text-fg">{p.name}</span>
-            <span className="text-[0.65rem] font-bold tracking-widest text-gold-600 uppercase dark:text-gold">{p.kind}</span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
+              {p.logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.logo} alt="" width={44} height={44} loading="lazy" className="h-full w-full object-contain" />
+              ) : (
+                <span className="flex h-full w-full items-center justify-center text-lg font-extrabold text-white" style={{ background: p.color }}>
+                  {p.name.charAt(0)}
+                </span>
+              )}
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-bold tracking-tight text-fg">{p.name}</span>
+              <span className="block text-xs text-muted">{p.kind}</span>
+            </span>
           </div>
         ))}
       </div>

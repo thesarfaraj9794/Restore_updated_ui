@@ -86,9 +86,10 @@ export default function Home() {
               <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-900/85 via-brand-900/40 to-transparent md:via-transparent" />
               <div className="pointer-events-none relative flex h-full max-w-xl flex-col justify-center p-7 text-white md:p-12">
                 <div className="pointer-events-auto">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.14em] text-gold uppercase backdrop-blur">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold" /> New · Health technology that never fails
-                  </span>
+                  <p className="flex items-center gap-3 text-sm text-white/70">
+                    <span className="h-px w-8 bg-gold/70" />
+                    Healthcare memberships for families across India
+                  </p>
                   <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold md:text-[3.4rem]">
                     Healthier today.
                     <br />
