@@ -150,36 +150,7 @@ export function StatsBar() {
 /*  Services                                                            */
 /* ------------------------------------------------------------------ */
 
-export function ServiceTiles() {
-  const tiles: { label: string; sub: string; href: string; icon: IconName }[] = [
-    { label: "Blood Test", sub: "Home collection", href: "/services/blood-test", icon: "flask" },
-    { label: "Doctors", sub: "Consult 24/7", href: "/services/online-doctor-consultation", icon: "video" },
-    { label: "Medicines", sub: "Doorstep delivery", href: "/services/online-medicine", icon: "pill" },
-    { label: "Hospicash", sub: "Daily cash", href: "/services/hospicase", icon: "wallet" },
-    { label: "Accident Cover", sub: "Cashless care", href: "/services/personal-accident-covered", icon: "shield" },
-    { label: "Health Plans", sub: "From ₹10,000/yr", href: "/plans", icon: "heart" },
-    { label: "Certificates", sub: "Verified", href: "/services/certificate", icon: "award" },
-    { label: "Talk to Us", sub: "Get help", href: "/services/contact-us", icon: "headset" },
-  ];
-  return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
-      {tiles.map((t, i) => (
-        <Reveal key={t.href} delay={i * 40}>
-          <Link
-            href={t.href}
-            className="group card flex h-full flex-col items-center gap-2 px-1.5 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[var(--shadow-lift)] sm:px-2"
-          >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand transition-colors group-hover:bg-brand group-hover:text-white dark:text-gold">
-              <Icon name={t.icon} className="h-5.5 w-5.5" />
-            </span>
-            <span className="text-[0.8rem] leading-tight font-bold text-fg sm:text-sm">{t.label}</span>
-            <span className="hidden text-xs text-muted sm:block">{t.sub}</span>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
-  );
-}
+export { default as ServiceTiles } from "./ServiceTiles";
 
 export function ServiceCards({ exclude }: { exclude?: string }) {
   const list = allServiceLinks.filter((s) => s.slug !== exclude);
@@ -425,14 +396,14 @@ export function Partners() {
           <div
             key={i}
             aria-hidden={i >= partners.length}
-            className="group card flex h-20 w-64 shrink-0 items-center gap-3.5 px-4"
+            className="group card flex h-24 w-72 shrink-0 items-center gap-4 px-5"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
               {p.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.logo} alt="" width={44} height={44} loading="lazy" className="h-full w-full object-contain" />
+                <img src={p.logo} alt="" width={56} height={56} loading="lazy" className="h-full w-full object-contain" />
               ) : (
-                <span className="flex h-full w-full items-center justify-center text-lg font-extrabold text-white" style={{ background: p.color }}>
+                <span className="flex h-full w-full items-center justify-center text-xl font-extrabold text-white" style={{ background: p.color }}>
                   {p.name.charAt(0)}
                 </span>
               )}
