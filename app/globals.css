@@ -202,6 +202,47 @@ html.lenis body {
   animation: slide-sweep 1.6s ease-in-out 0.35s both;
 }
 
+/* ---------- Leaf celebration (home, once per page load — see LeafCelebration.tsx) ---------- */
+/* Note: `next dev` has occasionally kept serving a stale copy of this file after an edit;
+   if a new rule doesn't show up, save the file again and check the served CSS.  */
+/* Timeline (1.5 s for logo + veil): the logo starts fully visible below the bottom edge
+   and visibly rises to the centre over 1.0 s, then vanishes over ~0.4 s from 1.1 s —
+   the leaves (LEAVES_START in LeafCelebration.tsx) start falling at 1.0 s. */
+@keyframes celebrate-veil {
+  0% { opacity: 0; }
+  20%, 73% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes celebrate-logo {
+  0% { opacity: 1; transform: translate3d(0, 75vh, 0) scale(0.92); animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1); }
+  67% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  73% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); animation-timing-function: ease-in; }
+  100% { opacity: 0; transform: translate3d(0, -10px, 0) scale(1.2); filter: blur(8px); }
+}
+@keyframes celebrate-rain {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 115vh, 0) rotate(var(--spin)); }
+}
+@keyframes leaf-sway {
+  0%, 100% { transform: translateX(-14px) rotateY(0deg); }
+  50% { transform: translateX(14px) rotateY(60deg); }
+}
+
+.celebrate-veil {
+  animation: celebrate-veil 1.5s ease both;
+}
+.celebrate-logo {
+  animation: celebrate-logo 1.5s linear both;
+}
+.celebrate-rain {
+  animation: celebrate-rain var(--dur) cubic-bezier(0.35, 0.1, 0.55, 1) var(--delay) both;
+}
+.leaf-sway {
+  animation: leaf-sway var(--sway) ease-in-out infinite;
+}
+
 /* Marquee */
 @keyframes marquee {
   to {

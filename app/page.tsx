@@ -1,5 +1,6 @@
 import AppBanner from "@/components/AppBanner";
 import HomeHero, { FeaturedCards } from "@/components/HomeHero";
+import LeafCelebration from "@/components/LeafCelebration";
 import Button from "@/components/ui/Button";
 import {
   BeforeAfter,
@@ -21,6 +22,8 @@ export default function Home() {
     <>
       {/* ---------- Hero ---------- */}
       <HomeHero />
+      {/* one-time full-screen leaf celebration when the visitor first scrolls past the hero */}
+      <LeafCelebration />
 
       <section className="pb-10">
         {/* service tiles — sit below the hero */}
