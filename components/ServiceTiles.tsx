@@ -15,7 +15,7 @@ const tiles: { label: string; sub: string; href: string; icon: IconName; model: 
   { label: "Medicines", sub: "Doorstep delivery", href: "/services/online-medicine", icon: "pill", model: "capsule" },
   { label: "Hospicash", sub: "Daily cash", href: "/services/hospicase", icon: "wallet", model: "coins" },
   { label: "Accident Cover", sub: "Cashless care", href: "/services/personal-accident-covered", icon: "shield", model: "shield" },
-  { label: "Health Plans", sub: "From ₹10,000/yr", href: "/plans", icon: "heart", model: "heart" },
+  { label: "Health Plans", sub: "From ₹30,000/yr", href: "/plans", icon: "heart", model: "heart" },
   { label: "Certificates", sub: "Verified", href: "/services/certificate", icon: "award", model: "medal" },
   { label: "Talk to Us", sub: "Get help", href: "/services/contact-us", icon: "headset", model: "headset" },
 ];

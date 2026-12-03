@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { inr, plans, planLabel } from "@/lib/content";
+import { inr } from "@/lib/content";
+import MembershipCard from "./MembershipCard";
 import HeroCanvas from "./three/HeroCanvas";
 import Button from "./ui/Button";
 import Icon from "./ui/Icon";
@@ -13,9 +14,6 @@ const registrations = [
   ["MSME", "Registered"],
   ["Startup India", "Recognised"],
 ] as const;
-
-/** The family plan shown on the membership card — taken from the real plan list. */
-const cardPlan = plans.find((p) => p.tier === "2C") ?? plans[0];
 
 /** Full-bleed home hero: rotating headline on the left, the 3D helix and a Restore membership card on the right. */
 export default function HomeHero() {
@@ -31,7 +29,7 @@ export default function HomeHero() {
         {/* copy */}
         <div className="pointer-events-auto max-w-2xl">
           <div data-hero-enter>
-            <Kicker>Annual plans from {inr(10000)} · Noida, India</Kicker>
+            <Kicker>Annual plans from {inr(30000)} · Noida, India</Kicker>
           </div>
           <h1 data-hero-enter className="mt-6 text-[2.6rem] leading-[1.04] font-extrabold sm:text-5xl lg:text-[3.6rem]">
             Your family&apos;s health,
@@ -68,39 +66,7 @@ export default function HomeHero() {
         <div className="pointer-events-auto relative hidden h-[26rem] lg:block">
           <div className="absolute top-6 -right-4 [perspective:1200px] xl:-right-14">
             <div className="care-float">
-              <Link
-                href="/plans"
-                className="relative block w-[22rem] overflow-hidden rounded-[1.4rem] bg-[linear-gradient(135deg,#f3d27a_0%,#d9a72e_38%,#b98a17_70%,#e7c35e_100%)] p-6 text-brand-900 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] transition-transform duration-500 [transform:rotateY(-14deg)_rotateX(6deg)] hover:[transform:rotateY(0)_rotateX(0)]"
-              >
-                {/* guilloche-style rings, like a printed card */}
-                <span aria-hidden className="absolute -right-16 -bottom-20 h-56 w-56 rounded-full border border-brand-900/15" />
-                <span aria-hidden className="absolute -right-6 -bottom-10 h-36 w-36 rounded-full border border-brand-900/15" />
-                <span className="relative flex items-start justify-between">
-                  <span className="flex items-center gap-2">
-                    <Image src="/media/logo-mark.png" alt="" width={22} height={27} />
-                    <span className="leading-none">
-                      <span className="block text-sm font-extrabold tracking-[0.18em]">RESTORE</span>
-                      <span className="mt-0.5 block text-[0.6rem] font-semibold opacity-75">Health Services</span>
-                    </span>
-                  </span>
-                  <span className="rounded-md border border-brand-900/25 px-2 py-0.5 text-[0.6rem] font-bold tracking-wider uppercase">Membership</span>
-                </span>
-                {/* chip */}
-                <span aria-hidden className="relative mt-6 block h-8 w-11 rounded-md bg-[linear-gradient(135deg,#fff4cc,#c99520)] ring-1 ring-brand-900/20" />
-                <span className="relative mt-5 block text-2xl font-extrabold">{planLabel(cardPlan)}</span>
-                <span className="relative block text-sm font-semibold opacity-80">{cardPlan.who}</span>
-                <span className="relative mt-5 flex items-end justify-between border-t border-brand-900/20 pt-3">
-                  <span>
-                    <span className="block text-[0.6rem] font-bold tracking-wider uppercase opacity-70">Per year</span>
-                    <span className="block text-lg font-extrabold">
-                      {cardPlan.price ? inr(cardPlan.price) : "Custom"} <span className="text-xs font-semibold opacity-70">+ GST</span>
-                    </span>
-                  </span>
-                  <span className="flex items-center gap-1 text-xs font-bold">
-                    View plan <Icon name="arrow" className="h-3.5 w-3.5" />
-                  </span>
-                </span>
-              </Link>
+              <MembershipCard />
             </div>
           </div>
 

@@ -4,7 +4,7 @@ import { CompareTable, CTABanner, FAQ, PageHero, PlanCards, RefundNotice, Sectio
 
 export const metadata: Metadata = {
   title: "Health Plans",
-  description: "Annual health & wellness membership plans for individuals and families — from ₹10,000 + GST per year.",
+  description: "Annual health & wellness membership plans for individuals and families — from ₹30,000 + GST per year.",
 };
 
 export default function PlansPage() {
