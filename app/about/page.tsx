@@ -5,7 +5,8 @@ import { about } from "@/lib/content";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/motion";
-import { CTABanner, Eyebrow, IconBadge, PageHero, SectionHeading, StatsBar } from "@/components/sections";
+import { Breadcrumb, CTABanner, Eyebrow, IconBadge, RatingBadge, SectionHeading, StatsBar } from "@/components/sections";
+import SlideObjects from "@/components/three/SlideObjects";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -15,13 +16,111 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
-        eyebrow="About RestoreHealth"
-        title="Healthcare that puts people first."
-        lede="RestoreHealth is built to make healthcare simpler, more connected and easier to navigate."
-        image="/media/photos/about-1.webp"
-      />
+      {/* ---------- Hero ---------- */}
+      <section className="relative overflow-hidden border-b border-line bg-surface">
+        <div aria-hidden className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
+        <div aria-hidden className="absolute -right-20 -bottom-40 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl" />
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-[0.35] [background-image:radial-gradient(var(--line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(90deg,#000,transparent_60%)]"
+        />
+
+        <div className="container-x relative grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+          <div>
+            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <RatingBadge />
+              <Eyebrow icon="spark">About RestoreHealth</Eyebrow>
+            </div>
+            <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold text-fg md:text-[3.4rem]">
+              Healthcare that puts{" "}
+              <span className="relative whitespace-nowrap text-brand dark:text-gold">
+                people first.
+                <svg aria-hidden viewBox="0 0 300 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-gold">
+                  <path d="M2 10 C 80 2, 200 2, 298 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              RestoreHealth is built to make healthcare simpler, more connected and easier to navigate — doctors, diagnostics,
+              medicines and financial cover for your whole family, in one place.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button href="/plans" variant="gold">
+                Explore health plans
+              </Button>
+              <Button href="/services/contact-us" variant="outline" icon="none">
+                Talk to our team
+              </Button>
+            </div>
+
+            {/* registrations */}
+            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6">
+              {(
+                [
+                  ["award", "ISO 9001:2015", "Certified"],
+                  ["shield", "MSME", "Registered"],
+                  ["spark", "Startup India", "Recognised"],
+                ] as const
+              ).map(([icon, title, sub]) => (
+                <li key={title} className="flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold/15 text-gold-600 dark:text-gold">
+                    <Icon name={icon} className="h-4.5 w-4.5" />
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-sm font-bold text-fg">{title}</span>
+                    <span className="block text-xs text-muted">{sub}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* photo collage */}
+          <div className="relative mx-auto w-full max-w-xl pb-6 sm:pb-10 lg:pb-0">
+            <div aria-hidden className="absolute -top-6 -right-6 h-40 w-40 rounded-full border-2 border-dashed border-gold/40" />
+            <div aria-hidden className="absolute -bottom-4 left-10 hidden h-24 w-24 rounded-3xl bg-brand/10 sm:block" />
+            <div className="relative aspect-[4/3.4] overflow-hidden rounded-[2rem] shadow-[var(--shadow-lift)] sm:ml-14">
+              <Image src="/media/photos/about-1.webp" alt="A doctor caring for an elderly patient" fill loading="eager" sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/45 via-transparent to-transparent" />
+            </div>
+            <div className="absolute bottom-0 left-0 hidden w-[42%] overflow-hidden rounded-[1.5rem] border-4 border-surface shadow-[var(--shadow-lift)] sm:block">
+              <div className="relative aspect-square">
+                <Image src="/media/photos/consult-1.webp" alt="" fill sizes="20vw" className="object-cover" />
+              </div>
+            </div>
+
+            {/* 3D accents */}
+            <div aria-hidden className="pointer-events-none absolute -bottom-10 left-[42%] h-32 w-32 sm:-bottom-6 lg:-bottom-12">
+              <SlideObjects items={[{ model: "heart", x: 0, y: 0, size: 2.2 }]} />
+            </div>
+
+            {/* floating stat chips */}
+            <div className="absolute top-8 left-0 sm:left-2">
+              <div className="care-float flex items-center gap-3 rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white">
+                  <Icon name="users" className="h-5 w-5" />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-lg font-extrabold text-fg">500+</span>
+                  <span className="block text-xs text-muted">Expert doctors</span>
+                </span>
+              </div>
+            </div>
+            <div className="absolute right-2 bottom-16 sm:-right-4 lg:bottom-10">
+              <div className="care-float care-float-delayed flex items-center gap-3 rounded-2xl bg-brand-900 px-4 py-3 text-white shadow-[var(--shadow-lift)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold text-brand-900">
+                  <Icon name="pin" className="h-5 w-5" />
+                </span>
+                <span className="leading-tight">
+                  <span className="block text-lg font-extrabold">100+</span>
+                  <span className="block text-xs text-white/70">Cities covered</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Who we are */}
       <section className="py-16 md:py-20">
@@ -97,8 +196,16 @@ export default function AboutPage() {
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {about.values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 70} className="card p-6">
-                <IconBadge name={v.icon} className="h-12 w-12" />
+              <Reveal
+                key={v.title}
+                delay={i * 70}
+                className="group card relative overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[var(--shadow-lift)]"
+              >
+                <span aria-hidden className="absolute top-3 right-5 text-5xl leading-none font-extrabold text-brand/[0.06] dark:text-white/[0.05]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand to-gold transition-transform duration-500 group-hover:scale-x-100" />
+                <IconBadge name={v.icon} className="h-12 w-12 transition-colors duration-300 group-hover:bg-brand group-hover:text-white" />
                 <h3 className="mt-5 text-lg font-bold text-fg">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{v.body}</p>
               </Reveal>
