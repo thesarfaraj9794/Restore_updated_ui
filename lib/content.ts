@@ -261,13 +261,16 @@ export const certificates = [
 ];
 
 /** `price: null` marks a custom plan — priced on request. */
-export type Plan = { name: string; type: string; cover: string; who: string; price: number | null; featured?: boolean };
+/** `tier` tells apart plans that share a name (Floater 2A / 2B / 2C) and is shown as the top-right badge. */
+export type Plan = { name: string; type: string; cover: string; who: string; price: number | null; tier?: string; featured?: boolean };
+
+export const planLabel = (p: Plan) => (p.tier ? `${p.name} ${p.tier}` : p.name);
 
 export const plans: Plan[] = [
   { name: "Individual", type: "Individual", cover: "1A", who: "1 Adult", price: 10000 },
-  { name: "Floater", type: "Floater", cover: "2A", who: "2 Adults", price: 20000 },
-  { name: "Floater", type: "Floater", cover: "2A", who: "2 Adults", price: 30000 },
-  { name: "Floater", type: "Floater", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 50000 },
+  { name: "Floater", tier: "2A", type: "Floater", cover: "2A", who: "2 Adults", price: 20000 },
+  { name: "Floater", tier: "2B", type: "Floater", cover: "2A", who: "2 Adults", price: 30000 },
+  { name: "Floater", tier: "2C", type: "Floater", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 50000 },
   { name: "Exec Floater", type: "Executive", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 100000, featured: true },
   { name: "Custom", type: "Custom", cover: "Any", who: "Choose your own members", price: null },
 ];

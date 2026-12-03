@@ -10,6 +10,7 @@ import {
   howItWorks,
   inr,
   partners,
+  planLabel,
   planPerks,
   plans,
   stats,
@@ -214,9 +215,18 @@ export function PlanCards() {
             )}
             <div className="flex items-center justify-between">
               <span className={`text-xs font-bold tracking-wider uppercase ${p.featured ? "text-gold" : "text-gold-600 dark:text-gold"}`}>{p.type}</span>
-              <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.featured ? "bg-white/15" : "bg-brand/10 text-brand dark:text-gold"}`}>{p.cover}</span>
+              {!p.tier && p.type !== "Individual" && (
+                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.featured ? "bg-white/15" : "bg-brand/10 text-brand dark:text-gold"}`}>{p.cover}</span>
+              )}
             </div>
-            <h3 className={`mt-4 text-2xl font-extrabold xl:text-xl ${p.featured ? "" : "text-fg"}`}>{p.name}</h3>
+            <h3 className={`mt-4 flex items-center gap-2 text-2xl font-extrabold xl:text-xl ${p.featured ? "" : "text-fg"}`}>
+              {p.name}
+              {p.tier && (
+                <span className="rounded-lg bg-gradient-to-br from-gold to-gold-600 px-2 py-0.5 text-sm font-extrabold tracking-wide text-brand-900 shadow-sm ring-1 ring-gold-600/30">
+                  {p.tier}
+                </span>
+              )}
+            </h3>
             <p className={`min-h-10 text-sm ${p.featured ? "text-white/75" : "text-muted"}`}>Family coverage: {p.who}</p>
             {p.price === null ? (
               <>
@@ -242,7 +252,7 @@ export function PlanCards() {
                 href={`${company.whatsapp}?text=${encodeURIComponent(
                   p.price === null
                     ? "Hi, I'd like a custom plan for my family. Please share the options."
-                    : `Hi, I'm interested in the ${p.name} plan (${p.cover}, ${inr(p.price)} + GST).`,
+                    : `Hi, I'm interested in the ${planLabel(p)} plan (${p.cover}, ${inr(p.price)} + GST).`,
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { company, plans, allServiceLinks, inr } from "@/lib/content";
+import { company, plans, planLabel, allServiceLinks, inr } from "@/lib/content";
 import Icon from "./ui/Icon";
 
 const topics = [
   "General enquiry",
-  ...plans.map((p) => (p.price === null ? "Plan: Custom (tailored)" : `Plan: ${p.name} (${p.cover}, ${inr(p.price)})`)),
+  ...plans.map((p) => (p.price === null ? "Plan: Custom (tailored)" : `Plan: ${planLabel(p)} (${p.cover}, ${inr(p.price)})`)),
   ...allServiceLinks.filter((s) => s.slug !== "contact-us").map((s) => `Service: ${s.nav}`),
 ];
 
