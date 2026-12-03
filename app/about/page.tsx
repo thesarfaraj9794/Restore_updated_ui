@@ -5,7 +5,7 @@ import { about } from "@/lib/content";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/motion";
-import { Breadcrumb, CTABanner, Eyebrow, IconBadge, RatingBadge, SectionHeading, StatsBar } from "@/components/sections";
+import { Breadcrumb, CTABanner, Eyebrow, IconBadge, SectionHeading, StatsBar } from "@/components/sections";
 import SlideObjects from "@/components/three/SlideObjects";
 
 export const metadata: Metadata = {
@@ -28,9 +28,8 @@ export default function AboutPage() {
         <div className="container-x relative grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
           <div>
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              <RatingBadge />
-              <Eyebrow icon="spark">About RestoreHealth</Eyebrow>
+            <div className="mt-6">
+              <Eyebrow>About RestoreHealth</Eyebrow>
             </div>
             <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold text-fg md:text-[3.4rem]">
               Healthcare that puts{" "}

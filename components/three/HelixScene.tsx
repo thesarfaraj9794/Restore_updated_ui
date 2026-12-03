@@ -456,7 +456,7 @@ function Rig({
     const s = spin.current;
     if (!g || !s) return;
 
-    const baseX = layout === "side" && !mobile ? 2.7 : 0;
+    const baseX = layout === "side" && !mobile ? 1.7 : 0;
     const baseScale = mobile ? 0.74 : 0.9;
 
     const px = reducedMotion ? 0 : state.pointer.x;

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { company } from "@/lib/content";
 import Icon from "./ui/Icon";
+import Kicker from "./ui/Kicker";
 import { Reveal } from "./ui/motion";
 
 /* ------------------------------------------------------------------ */
@@ -122,7 +123,7 @@ function HomeScreen() {
             ["wallet", "Claims"],
           ] as const
         ).map(([icon, label]) => (
-          <span key={label} className="rounded-xl bg-white p-1.5 shadow-sm">
+          <span key={label} className="rounded-xl bg-white px-0.5 py-1.5 shadow-sm">
             <span className="mx-auto flex h-6 w-6 items-center justify-center rounded-lg bg-[#17663d]/10 text-[#17663d]">
               <Icon name={icon} className="h-3.5 w-3.5" />
             </span>
@@ -215,9 +216,7 @@ export default function AppBanner() {
       <div className="container-x relative grid gap-8 pt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:pt-0">
         {/* copy */}
         <Reveal className="lg:py-11">
-          <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[0.7rem] font-bold tracking-[0.14em] text-gold uppercase">
-            <Icon name="phone" className="h-3.5 w-3.5" /> The Restore app
-          </p>
+          <Kicker>The Restore app</Kicker>
           <h2 className="mt-3 text-3xl leading-[1.1] font-extrabold md:text-[2.4rem]">
             Your health, <span className="text-gold">in your pocket.</span>
           </h2>

@@ -60,14 +60,14 @@ export default function ServiceTiles() {
             onPointerLeave={() => hovered.current === i && (hovered.current = -1)}
             onFocus={() => (hovered.current = i)}
             onBlur={() => hovered.current === i && (hovered.current = -1)}
-            className="group card relative flex h-full min-w-0 flex-col items-center overflow-hidden px-2 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[var(--shadow-lift)] sm:px-3 sm:py-5"
+            className="group card relative flex h-full min-w-0 flex-col items-center overflow-hidden px-2 py-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[var(--shadow-lift)] sm:px-3 sm:py-5 lg:py-4"
           >
             {/* soft glow that warms up on hover */}
             <span
               aria-hidden
               className="pointer-events-none absolute -top-10 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-brand/10 blur-2xl transition-all duration-500 group-hover:bg-gold/25"
             />
-            <span ref={slots[i]} aria-hidden className="relative flex h-16 w-16 shrink-0 items-center justify-center sm:h-20 sm:w-20">
+            <span ref={slots[i]} aria-hidden className="relative flex h-16 w-16 shrink-0 items-center justify-center sm:h-20 sm:w-20 lg:h-16 lg:w-16">
               {/* simple line icon at rest; on hover it gives way to the animated colour 3D model */}
               <span
                 className={`flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand transition-all duration-300 dark:text-gold ${
@@ -77,7 +77,7 @@ export default function ServiceTiles() {
                 <Icon name={t.icon} className="h-5.5 w-5.5" />
               </span>
             </span>
-            <span className="relative mt-3 flex min-h-10 items-center justify-center text-[0.8125rem] leading-5 font-bold text-fg sm:min-h-5 sm:text-sm">{t.label}</span>
+            <span className="relative mt-3 flex min-h-10 lg:mt-2 items-center justify-center text-[0.8125rem] leading-5 font-bold text-fg sm:min-h-5 sm:text-sm">{t.label}</span>
             <span className="relative mt-1 min-h-8 text-xs leading-4 text-muted sm:min-h-4">{t.sub}</span>
           </Link>
         ))}

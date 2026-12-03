@@ -26,10 +26,14 @@ import { Counter, Reveal } from "./ui/motion";
 /*  Primitives                                                          */
 /* ------------------------------------------------------------------ */
 
-export function Eyebrow({ children, icon = "spark" }: { children: React.ReactNode; icon?: IconName }) {
+/**
+ * Section label: a short gold rule and spaced caps — deliberately plain (no pill, no icon).
+ * `icon` is still accepted so existing call sites keep compiling, but it is not drawn.
+ */
+export function Eyebrow({ children }: { children: React.ReactNode; icon?: IconName }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.14em] text-gold-600 uppercase dark:text-gold">
-      <Icon name={icon} className="h-3.5 w-3.5" />
+    <span className="inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.2em] text-gold-600 uppercase dark:text-gold">
+      <span aria-hidden className="h-px w-8 bg-current opacity-70" />
       {children}
     </span>
   );
