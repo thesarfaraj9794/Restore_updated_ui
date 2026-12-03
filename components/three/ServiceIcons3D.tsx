@@ -13,7 +13,8 @@ export type ServiceModel =
   | "shield"
   | "heart"
   | "medal"
-  | "headset";
+  | "headset"
+  | "lock";
 
 const C = {
   green: "#17663d",
@@ -297,6 +298,47 @@ function Headset() {
   );
 }
 
+function Lock() {
+  const body = useMemo(() => {
+    const s = new THREE.Shape();
+    const w = 0.55, h = 0.42, r = 0.12;
+    s.moveTo(-w + r, -h);
+    s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r);
+    s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h);
+    s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r);
+    s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h);
+    return extrude(s, 0.3, 0.07);
+  }, []);
+  return (
+    <group position={[0, -0.12, 0]}>
+      {/* shackle */}
+      <mesh position={[0, 0.42, 0]}>
+        <torusGeometry args={[0.33, 0.075, 16, 40, Math.PI]} />
+        <Mat color={C.gold} metal={0.85} rough={0.22} />
+      </mesh>
+      {[-1, 1].map((side) => (
+        <mesh key={side} position={[0.33 * side, 0.32, 0]}>
+          <cylinderGeometry args={[0.075, 0.075, 0.22, 20]} />
+          <Mat color={C.gold} metal={0.85} rough={0.22} />
+        </mesh>
+      ))}
+      {/* body */}
+      <mesh geometry={body} position={[0, -0.12, 0]}>
+        <Mat color={C.green} rough={0.3} metal={0.1} />
+      </mesh>
+      {/* keyhole */}
+      <mesh position={[0, -0.05, 0.23]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.09, 0.09, 0.04, 24]} />
+        <Mat color={C.gold} metal={0.7} rough={0.3} />
+      </mesh>
+      <mesh position={[0, -0.2, 0.23]}>
+        <boxGeometry args={[0.07, 0.2, 0.04]} />
+        <Mat color={C.gold} metal={0.7} rough={0.3} />
+      </mesh>
+    </group>
+  );
+}
+
 const MODELS: Record<ServiceModel, () => React.JSX.Element> = {
   tube: TestTube,
   stethoscope: Stethoscope,
@@ -306,6 +348,7 @@ const MODELS: Record<ServiceModel, () => React.JSX.Element> = {
   heart: Heart,
   medal: Medal,
   headset: Headset,
+  lock: Lock,
 };
 
 export function ServiceObject({ model }: { model: ServiceModel }) {

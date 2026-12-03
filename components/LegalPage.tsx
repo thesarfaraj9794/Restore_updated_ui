@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { company } from "@/lib/content";
 import { PageHero } from "./sections";
 import Icon from "./ui/Icon";
@@ -14,6 +14,7 @@ export default function LegalPage({
   intro,
   note,
   glance,
+  visual,
   sections,
 }: {
   title: string;
@@ -23,6 +24,8 @@ export default function LegalPage({
   note?: string;
   /** key points summarised in a card beside the hero */
   glance?: GlanceItem[];
+  /** custom right-hand hero visual; takes the place of the glance card */
+  visual?: ReactNode;
   sections: LegalSection[];
 }) {
   return (
@@ -33,7 +36,8 @@ export default function LegalPage({
         title={title}
         lede={intro}
         aside={
-          glance && (
+          visual ??
+          (glance && (
             <div className="card relative p-5 sm:p-6">
               <p className="mb-4 flex items-center gap-2 text-xs font-bold tracking-wider text-gold-600 uppercase dark:text-gold">
                 <Icon name="spark" className="h-4 w-4" /> At a glance
@@ -56,7 +60,7 @@ export default function LegalPage({
                 ))}
               </ul>
             </div>
-          )
+          ))
         }
       >
         {note && (
