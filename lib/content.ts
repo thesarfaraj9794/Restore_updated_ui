@@ -400,7 +400,7 @@ export const searchIndex = [
   ...extraServices.map((s) => ({ label: s.title, hint: s.nav, href: s.href, keywords: `${s.nav} ${s.short}` })),
   { label: "Health plans & pricing", hint: "Plans", href: "/plans", keywords: "membership plan individual floater family executive price gst" },
   { label: "About Restore Health", hint: "Company", href: "/about", keywords: "about mission vision values company" },
-  { label: "Cancellation & refund policy", hint: "Policy", href: "/cancellation-and-refund-policy", keywords: "refund cancel cancellation policy" },
+  { label: "Cancellation & refund policy", hint: "Policy", href: "/cancellation-and-refund-policy", keywords: "refund cancel cancellation policy free-look free look period" },
   { label: "Privacy policy", hint: "Policy", href: "/privacy-policy", keywords: "privacy data" },
   { label: "Terms & conditions", hint: "Policy", href: "/terms-and-conditions", keywords: "terms conditions" },
   { label: "Raise a complaint", hint: "WhatsApp", href: company.complaint, keywords: "complaint issue problem grievance support" },

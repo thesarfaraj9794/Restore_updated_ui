@@ -17,7 +17,7 @@ export default function Page() {
         { h: "Service availability", p: ["Services depend on partner availability and location, and may vary from time to time."] },
         { h: "Plans, memberships and benefits", p: ["Each plan's benefits depend on eligibility, usage limits, credits, validity periods, coverage amounts and exclusions, which are shared with you before purchase."] },
         { h: "Pricing and payments", p: ["Plan prices are shown exclusive of GST and are payable annually in advance."] },
-        { h: "Cancellation and refunds", p: ["Plans cannot be cancelled or refunded once issued. See our Cancellation & Refund Policy for details."] },
+        { h: "Cancellation and refunds", p: ["Plans cannot be cancelled or refunded once issued and the free-look period has ended. See our Cancellation & Refund Policy for details."] },
         { h: "Third-party service partners", p: ["Some services are delivered by independent partners who are responsible for the services they provide, under their own terms."] },
         { h: "User responsibilities", p: ["Use the services lawfully and do not misuse the platform or the benefits of your plan."] },
         { h: "Account and access security", p: ["Keep your account details confidential and tell us immediately about any unauthorised use."] },

@@ -1,13 +1,13 @@
 import AppBanner from "@/components/AppBanner";
 import HomeHero, { FeaturedCards } from "@/components/HomeHero";
 import LeafCelebration from "@/components/LeafCelebration";
+import PartnersFlip from "@/components/PartnersFlip";
 import Button from "@/components/ui/Button";
 import {
   BeforeAfter,
   CTABanner,
   FAQ,
   Highlights,
-  Partners,
   PlanCards,
   SectionHeading,
   ServiceCards,
@@ -57,7 +57,7 @@ export default function Home() {
               lede="Bringing healthcare services together through a trusted network of partners."
             />
           </div>
-          <Partners />
+          <PartnersFlip />
         </div>
       </section>
 

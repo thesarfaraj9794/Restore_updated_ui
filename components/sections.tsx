@@ -272,7 +272,7 @@ export function PlanCards() {
                 href="/cancellation-and-refund-policy"
                 className={`mt-3 block text-center text-[0.7rem] leading-snug underline-offset-2 hover:underline ${p.featured ? "text-white/60" : "text-muted"}`}
               >
-                Once issued, the plan cannot be cancelled or refunded.
+                Once issued, the plan cannot be cancelled or refunded after the free-look period.
               </Link>
             </div>
           </Reveal>
@@ -545,8 +545,8 @@ export function RefundNotice() {
       <div className="text-sm leading-relaxed">
         <p className="font-bold text-fg">Refund policy</p>
         <p className="mt-1 text-fg/75">
-          Once a policy is issued, the premium is non-refundable and the policy cannot be cancelled, as the amount is transferred to
-          our service partner.{" "}
+          Once a policy is issued, the premium is non-refundable and the policy cannot be cancelled after the free-look period, as
+          the amount is transferred to our service partner.{" "}
           <Link href="/cancellation-and-refund-policy" className="font-semibold text-brand underline-offset-2 hover:underline dark:text-gold">
             Read the full policy
           </Link>
