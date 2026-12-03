@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroCanvas from "@/components/three/HeroCanvas";
 import SlideObjects, { type SlideObject } from "@/components/three/SlideObjects";
+import AppBanner from "@/components/AppBanner";
 import Carousel from "@/components/ui/Carousel";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
@@ -307,6 +308,11 @@ export default function Home() {
           <SectionHeading eyebrow="Simple process" icon="clock" title="How RESTORE works" />
           <Steps />
         </div>
+      </section>
+
+      {/* ---------- App download ---------- */}
+      <section>
+        <AppBanner />
       </section>
 
       {/* ---------- FAQ ---------- */}
