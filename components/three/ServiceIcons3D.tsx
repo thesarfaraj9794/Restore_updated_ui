@@ -329,39 +329,33 @@ function Spinner({
   children: React.ReactNode;
 }) {
   const g = useRef<THREE.Group>(null);
-  const spin = useRef(0);
-  const boost = useRef(0);
-  const entry = useRef(0);
+  const age = useRef(0);
+  const wasOn = useRef(false);
 
+  // Only drawn while its tile is hovered (see IconViews): each hover pops the
+  // model in with a full spin, then it keeps swaying and bobbing.
   useFrame((state, dt) => {
     if (!g.current) return;
-    const t = state.clock.elapsedTime + index * 0.7;
-    const on = hovered.current === index ? 1 : 0;
-    boost.current = THREE.MathUtils.damp(boost.current, on, 6, dt);
+    const on = hovered.current === index;
+    if (on && !wasOn.current) age.current = 0;
+    wasOn.current = on;
+    if (!on) return;
     if (reduced) {
-      g.current.rotation.y = boost.current * 0.4;
-      g.current.rotation.x = 0;
-      g.current.rotation.z = 0;
+      g.current.rotation.set(0, 0, 0);
       g.current.position.y = 0;
       g.current.scale.setScalar(1);
       return;
     }
-    entry.current += Math.min(dt, 0.05);
-    const progress = THREE.MathUtils.clamp((entry.current - index * 0.055) / 0.7, 0, 1);
-    const arrival = 1 - Math.pow(1 - progress, 3);
-    // idle: a slow sway; hover: a full turn that eases out
-    spin.current += dt * boost.current * 5;
-    g.current.rotation.y = Math.sin(t * 0.9) * 0.45 + spin.current;
-    g.current.rotation.x = Math.sin(t * 0.6) * 0.08;
-    g.current.rotation.z = (1 - arrival) * -0.4;
-    g.current.position.y = Math.sin(t * 1.6) * 0.08 + boost.current * 0.12 - (1 - arrival) * 0.9;
-    const s = (0.55 + arrival * 0.45) * (1 + boost.current * 0.14);
-    g.current.scale.setScalar(s);
-    if (!on && spin.current > 0) {
-      // settle back to the nearest front-facing angle
-      const target = Math.round(spin.current / (Math.PI * 2)) * Math.PI * 2;
-      spin.current = THREE.MathUtils.damp(spin.current, target, 4, dt);
-    }
+    age.current += Math.min(dt, 0.05);
+    const p = THREE.MathUtils.clamp(age.current / 0.55, 0, 1);
+    // ease-out-back so it overshoots slightly as it lands
+    const pop = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2);
+    const t = state.clock.elapsedTime;
+    g.current.rotation.y = (1 - p) * -Math.PI * 2 + Math.sin(t * 2) * 0.35;
+    g.current.rotation.x = Math.sin(t * 1.4) * 0.08;
+    g.current.rotation.z = 0;
+    g.current.position.y = Math.sin(t * 3) * 0.08 + 0.06;
+    g.current.scale.setScalar(Math.max(pop, 0) * 1.08);
   });
 
   return <group ref={g}>{children}</group>;
@@ -396,10 +390,15 @@ function IconViews({ slots, models, hovered, reduced }: {
     const autoClear = gl.autoClear;
     gl.autoClear = false;
     gl.setScissorTest(false);
+    // Three only sets a transparent clear colour once it renders a scene; until a
+    // tile is hovered nothing renders, so set it explicitly or the canvas clears to black.
+    gl.setClearColor(0x000000, 0);
     gl.clear(true, true, true);
     gl.setScissorTest(true);
 
     views.forEach(({ scene, camera }, index) => {
+      // only the hovered tile shows its 3D model; the rest keep their flat icon
+      if (hovered.current !== index) return;
       const slot = slots[index].current?.getBoundingClientRect();
       if (!slot || !slot.width || !slot.height || slot.bottom <= 0 || slot.top >= window.innerHeight) return;
 

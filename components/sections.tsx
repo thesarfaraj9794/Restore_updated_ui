@@ -562,6 +562,7 @@ export function PageHero({
   title,
   lede,
   image,
+  aside,
   children,
 }: {
   crumbs: { label: string; href?: string }[];
@@ -569,14 +570,20 @@ export function PageHero({
   title: React.ReactNode;
   lede?: string;
   image?: string;
+  /** right-hand column content, used instead of an image */
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-surface">
       <div aria-hidden className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
       <div aria-hidden className="absolute -right-20 -bottom-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
-      <div className={`container-x relative grid items-center gap-10 py-12 md:py-16 ${image ? "lg:grid-cols-2" : ""}`}>
-        <div className={image ? "" : "max-w-3xl"}>
+      <div
+        className={`container-x relative grid items-center gap-10 py-12 md:py-16 ${
+          image ? "lg:grid-cols-2" : aside ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14" : ""
+        }`}
+      >
+        <div className={image || aside ? "" : "max-w-3xl"}>
           <Breadcrumb items={crumbs} />
           {eyebrow && (
             <div className="mt-6">
@@ -592,6 +599,7 @@ export function PageHero({
             <Image src={image} alt="" fill loading="eager" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </div>
         )}
+        {!image && aside}
       </div>
     </section>
   );

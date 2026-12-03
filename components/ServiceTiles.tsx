@@ -68,11 +68,14 @@ export default function ServiceTiles() {
               className="pointer-events-none absolute -top-10 left-1/2 h-28 w-28 -translate-x-1/2 rounded-full bg-brand/10 blur-2xl transition-all duration-500 group-hover:bg-gold/25"
             />
             <span ref={slots[i]} aria-hidden className="relative flex h-16 w-16 shrink-0 items-center justify-center sm:h-20 sm:w-20">
-              {!supported && (
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand dark:text-gold">
-                  <Icon name={t.icon} className="h-5.5 w-5.5" />
-                </span>
-              )}
+              {/* simple line icon at rest; on hover it gives way to the animated colour 3D model */}
+              <span
+                className={`flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand transition-all duration-300 dark:text-gold ${
+                  supported ? "group-hover:scale-50 group-hover:opacity-0 group-focus-visible:scale-50 group-focus-visible:opacity-0" : ""
+                }`}
+              >
+                <Icon name={t.icon} className="h-5.5 w-5.5" />
+              </span>
             </span>
             <span className="relative mt-3 flex min-h-10 items-center justify-center text-[0.8125rem] leading-5 font-bold text-fg sm:min-h-5 sm:text-sm">{t.label}</span>
             <span className="relative mt-1 min-h-8 text-xs leading-4 text-muted sm:min-h-4">{t.sub}</span>

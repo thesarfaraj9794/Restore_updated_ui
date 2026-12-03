@@ -7,11 +7,22 @@ export default function Page() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="1 December 2026"
+      updated="3 December 2026"
       intro="Your health information is personal. This policy explains what we collect, why we collect it and the choices you have."
       sections={[
         { h: "Information we may collect", p: ["Details you share with us — such as your name, phone number, email, age, address and family members covered — along with health information needed to deliver a service, and basic technical data about how you use our website."] },
         { h: "How we use your information", p: ["To set up and manage your membership, arrange consultations, tests, medicines and claims, contact you about your care, meet legal obligations and improve our services."] },
+        {
+          h: "Our internal CRM and customer records",
+          p: [
+            "We use our own Customer Relationship Management (CRM) system, built and maintained in-house by Restore Health Services, to manage our relationship with you. Details you submit through our website — such as contact and enquiry forms, consultation or plan requests, complaints and WhatsApp or phone conversations with our team — are recorded in this CRM.",
+            "The CRM may hold your name, phone number, email, city, the plan or service you are interested in or have purchased, your membership and family-member details, payment and renewal status, support tickets, complaints, call and message notes, and our follow-ups with you.",
+            "We use these records to respond to your enquiries, issue and manage your membership, coordinate services with our partners, handle complaints and claims support, send renewal and service reminders, and improve the quality of our support.",
+            "Access to the CRM is limited to authorised Restore Health Services staff who need it for their work. Detailed medical records are not kept in the CRM beyond what is necessary to arrange your service.",
+            "Because the CRM is our own software, your records are not handed to any outside CRM company. Where we use cloud hosting to run it, the hosting provider only stores the data on our behalf and may not use it for its own purposes. CRM data is never sold or shared for third-party marketing.",
+            "You may ask us to access or correct your CRM record, or to stop non-essential messages such as offers and reminders, by contacting our support team.",
+          ],
+        },
         { h: "Consent and information you provide", p: ["By sharing information with us you consent to its use for these purposes. If you share details about family members, please make sure you have their permission."] },
         { h: "Sharing of personal information", p: ["Only with the partners needed to deliver your care — such as doctors, laboratories, pharmacies and insurers — and with authorities where the law requires it. We do not sell your personal information."] },
         { h: "Health and medical information", p: ["Medical records and health details are treated as sensitive and accessed only by those directly involved in providing your service."] },
