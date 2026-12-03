@@ -15,8 +15,8 @@ const explore = [
 export default function Footer() {
   return (
     <footer className="bg-brand-900 text-white/80">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-14 md:py-16 lg:grid-cols-12 lg:gap-12">
+        <div className="col-span-2 lg:col-span-4">
           <Link href="/" className="inline-flex items-center gap-3">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
               <Image src="/media/logo-mark.png" alt="" width={32} height={39} />
@@ -58,7 +58,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <h2 className="eyebrow mb-5 text-gold">Explore</h2>
           <ul className="space-y-3 text-sm">
             {explore.map(([l, h]) => (
@@ -71,7 +71,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
           <h2 className="eyebrow mb-5 text-gold">Our Services</h2>
           <ul className="space-y-3 text-sm">
             {allServiceLinks.map((s) => (
@@ -84,7 +84,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="col-span-2 lg:col-span-3">
           <h2 className="eyebrow mb-5 text-gold">Contact</h2>
           <ul className="space-y-4 text-sm">
             <li>
@@ -120,7 +120,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/55 md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/55 lg:flex-row lg:items-center lg:justify-between">
           <p>© 2026 {company.name}. All rights reserved.</p>
           <p>
             {company.legal.toUpperCase()} · GSTIN {company.gstin} · CIN {company.cin}

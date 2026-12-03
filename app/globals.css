@@ -148,6 +148,60 @@ html.lenis body {
   animation-delay: -3s;
 }
 
+/* ---------- Photo slides: entrance replays each time a slide becomes active ---------- */
+@keyframes slide-kenburns {
+  from { transform: scale(1.18) translate3d(2%, 1%, 0); }
+  to { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+@keyframes slide-rise {
+  from { opacity: 0; transform: translate3d(0, 34px, 0) rotateX(10deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes slide-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes slide-pop {
+  0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.7); }
+  60% { opacity: 1; transform: translate3d(0, -4px, 0) scale(1.05); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes slide-sweep {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+
+.slide-sweep {
+  overflow: hidden;
+}
+.slide-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+}
+.slide-line {
+  transform-origin: left;
+}
+
+[aria-hidden="false"] .slide-kenburns {
+  animation: slide-kenburns 11s var(--ease-out-expo) both;
+}
+[aria-hidden="false"] .slide-rise {
+  animation: slide-rise 0.9s var(--ease-out-expo) var(--d, 0s) both;
+}
+[aria-hidden="false"] .slide-line {
+  animation: slide-line 0.8s var(--ease-out-expo) 0.2s both;
+}
+[aria-hidden="false"] .slide-pop {
+  animation: slide-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both;
+}
+[aria-hidden="false"] .slide-sweep::before {
+  animation: slide-sweep 1.6s ease-in-out 0.35s both;
+}
+
 /* Marquee */
 @keyframes marquee {
   to {

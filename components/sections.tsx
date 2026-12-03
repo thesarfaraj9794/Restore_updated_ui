@@ -115,9 +115,10 @@ export function Highlights() {
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {highlights.map((h, i) => (
         <Reveal key={h.title} delay={i * 60} className="depth-card card flex flex-col gap-3 p-4 md:p-5">
-          <div className="flex items-start justify-between gap-2">
+          {/* chip drops under the icon on phones, where two-up cards are too narrow for both side by side */}
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
             <IconBadge name={h.icon} />
-            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.62rem] font-bold tracking-wide text-gold-600 uppercase dark:text-gold">{h.chip}</span>
+            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.62rem] font-bold tracking-wide whitespace-nowrap text-gold-600 uppercase dark:text-gold">{h.chip}</span>
           </div>
           <div>
             <h3 className="font-bold text-fg">{h.title}</h3>
@@ -332,17 +333,17 @@ function Mark({ v }: { v: Avail }) {
 export function CompareTable() {
   return (
     <div className="card overflow-hidden">
-      <div className="grid grid-cols-[1fr_5.5rem_5.5rem] items-end gap-2 border-b border-line bg-subtle px-5 py-4 sm:grid-cols-[1fr_7rem_7rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)_4.75rem_4.75rem] items-end gap-2 border-b border-line bg-subtle px-4 py-4 sm:grid-cols-[minmax(0,1fr)_7rem_7rem] sm:px-5">
         <div>
           <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Compare</p>
           <p className="font-bold text-fg">Healthcare benefits</p>
         </div>
-        <p className="text-center text-xs font-extrabold tracking-wider text-brand uppercase dark:text-gold">Restore</p>
-        <p className="text-center text-xs font-extrabold tracking-wider text-muted uppercase">Traditional</p>
+        <p className="text-center text-[0.65rem] font-extrabold tracking-wide text-brand uppercase sm:text-xs sm:tracking-wider dark:text-gold">Restore</p>
+        <p className="text-center text-[0.65rem] font-extrabold tracking-normal text-muted uppercase sm:text-xs sm:tracking-wider">Traditional</p>
       </div>
       <ul>
         {comparison.map((r) => (
-          <li key={r.label} className="grid grid-cols-[1fr_5.5rem_5.5rem] items-center gap-2 border-b border-line px-5 py-3.5 text-sm text-fg last:border-0 sm:grid-cols-[1fr_7rem_7rem]">
+          <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_4.75rem_4.75rem] items-center gap-2 border-b border-line px-4 py-3.5 text-sm text-fg last:border-0 sm:grid-cols-[minmax(0,1fr)_7rem_7rem] sm:px-5">
             {r.label}
             <Mark v={r.restore} />
             <Mark v={r.traditional} />

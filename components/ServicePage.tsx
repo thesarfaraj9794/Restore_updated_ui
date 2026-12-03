@@ -69,9 +69,9 @@ export default function ServicePage({ slug }: { slug: string }) {
                   loading={i === 0 ? "eager" : "lazy"}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 max-w-[60%] p-6 text-white">
+                <div className="absolute bottom-0 left-0 max-w-[85%] p-5 pb-16 text-white sm:max-w-[60%] sm:p-6 sm:pb-20">
                   <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold uppercase">{sl.caption}</p>
-                  <p className="mt-1 text-xl font-extrabold md:text-2xl">{sl.title}</p>
+                  <p className="mt-1 text-lg leading-snug font-extrabold sm:text-xl md:text-2xl">{sl.title}</p>
                 </div>
               </div>
             ))}

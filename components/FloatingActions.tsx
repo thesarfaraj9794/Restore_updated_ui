@@ -36,13 +36,15 @@ export default function FloatingActions() {
         href={company.complaint}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center gap-2 rounded-full bg-[#25d366] py-3 pr-5 pl-4 font-bold text-white shadow-[0_10px_30px_-8px_rgb(37_211_102/0.6)] transition-transform hover:-translate-y-0.5"
+        aria-label="Raise a Complaint on WhatsApp"
+        className="group flex items-center gap-2 rounded-full bg-[#25d366] p-3 font-bold sm:py-3 sm:pr-5 sm:pl-4 text-white shadow-[0_10px_30px_-8px_rgb(37_211_102/0.6)] transition-transform hover:-translate-y-0.5"
       >
         <span className="relative flex">
           <span className="absolute inset-0 animate-ping rounded-full bg-white/40" />
           <Icon name="whatsapp" className="relative h-6 w-6" />
         </span>
-        <span className="text-sm">Raise a Complaint</span>
+        {/* icon-only on phones so the pill doesn't cover page content */}
+        <span className="hidden text-sm sm:inline">Raise a Complaint</span>
       </a>
     </div>
   );

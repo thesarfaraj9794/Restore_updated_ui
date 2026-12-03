@@ -44,7 +44,7 @@ export default function Carousel({
 
   const btn =
     controls === "overlay"
-      ? "flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white backdrop-blur hover:bg-white/20"
+      ? "flex h-9 w-9 items-center justify-center rounded-full border border-white/40 sm:h-10 sm:w-10 bg-black/20 text-white backdrop-blur hover:bg-white/20"
       : "flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-fg hover:border-brand hover:text-brand";
 
   const controlsEl = (
@@ -114,7 +114,7 @@ export default function Carousel({
             {s}
           </div>
         ))}
-        {controls === "overlay" && <div className="absolute right-5 bottom-5 z-20">{controlsEl}</div>}
+        {controls === "overlay" && <div className="absolute right-3 bottom-3 z-20 sm:right-5 sm:bottom-5">{controlsEl}</div>}
       </div>
       {controls === "below" && controlsEl}
     </div>

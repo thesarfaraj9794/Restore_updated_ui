@@ -50,7 +50,7 @@ export default function HeroCanvas({ layout = "side" }: { layout?: "side" | "cen
   }, []);
 
   return (
-    <div ref={ref} className={`absolute inset-0 ${layout === "side" ? "opacity-40 lg:opacity-100" : ""}`} aria-hidden>
+    <div ref={ref} className={`absolute inset-0 ${layout === "side" ? "opacity-40 lg:opacity-60 xl:opacity-100" : ""}`} aria-hidden>
       {supported && <HelixScene active={active} layout={layout} />}
     </div>
   );
