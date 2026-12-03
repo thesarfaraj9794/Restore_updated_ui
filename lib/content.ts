@@ -272,7 +272,7 @@ export const plans: Plan[] = [
   { name: "Floater", tier: "2B", type: "Floater", cover: "2A", who: "2 Adults", price: 30000 },
   { name: "Floater", tier: "2C", type: "Floater", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 50000 },
   { name: "Exec Floater", type: "Executive", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 100000, featured: true },
-  { name: "Custom", type: "Custom", cover: "Any", who: "Choose your own members", price: null },
+  { name: "Custom", type: "Custom", cover: "Any", who: "Your choice", price: null },
 ];
 
 export const planPerks = ["Doctor consultations", "Discounted lab tests", "Cashless treatment network", "24/7 care support"];

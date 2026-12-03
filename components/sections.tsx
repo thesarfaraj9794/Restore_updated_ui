@@ -197,7 +197,8 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
 export function PlanCards() {
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-3">
+      {/* At xl+ the six cards bleed past the 1320px container so they're wider and shorter. */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:-mx-4 xl:grid-cols-6 xl:gap-3 2xl:-mx-16">
         {plans.map((p, i) => (
           <Reveal
             key={p.name + (p.price ?? "custom")}
@@ -219,7 +220,7 @@ export function PlanCards() {
                 <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.featured ? "bg-white/15" : "bg-brand/10 text-brand dark:text-gold"}`}>{p.cover}</span>
               )}
             </div>
-            <h3 className={`mt-4 flex items-center gap-2 text-2xl font-extrabold xl:text-xl ${p.featured ? "" : "text-fg"}`}>
+            <h3 className={`mt-4 xl:mt-3 flex items-center gap-2 text-2xl font-extrabold xl:text-xl ${p.featured ? "" : "text-fg"}`}>
               {p.name}
               {p.tier && (
                 <span className="rounded-lg bg-gradient-to-br from-gold to-gold-600 px-2 py-0.5 text-sm font-extrabold tracking-wide text-brand-900 shadow-sm ring-1 ring-gold-600/30">
@@ -230,16 +231,16 @@ export function PlanCards() {
             <p className={`min-h-10 text-sm ${p.featured ? "text-white/75" : "text-muted"}`}>Family coverage: {p.who}</p>
             {p.price === null ? (
               <>
-                <p className="mt-4 text-3xl font-extrabold xl:text-[1.65rem]">Custom</p>
+                <p className="mt-4 text-3xl font-extrabold xl:mt-3 xl:text-[1.65rem]">Custom</p>
                 <p className="text-xs text-muted">Tailored pricing · per year</p>
               </>
             ) : (
               <>
-                <p className="mt-4 text-3xl font-extrabold tabular-nums xl:text-[1.65rem]">{inr(p.price)}</p>
+                <p className="mt-4 text-3xl font-extrabold tabular-nums xl:mt-3 xl:text-[1.65rem]">{inr(p.price)}</p>
                 <p className={`text-xs ${p.featured ? "text-white/70" : "text-muted"}`}>+ GST (5%) · per year</p>
               </>
             )}
-            <ul className={`mt-5 space-y-2 border-t pt-5 text-sm ${p.featured ? "border-white/15" : "border-line"}`}>
+            <ul className={`mt-5 space-y-2 border-t pt-5 text-sm xl:mt-4 xl:space-y-1.5 xl:pt-4 xl:text-[0.82rem] ${p.featured ? "border-white/15" : "border-line"}`}>
               {planPerks.map((perk) => (
                 <li key={perk} className="flex items-center gap-2">
                   <Icon name="check" className={`h-4 w-4 shrink-0 ${p.featured ? "text-gold" : "text-leaf"}`} strokeWidth={2.5} />
@@ -247,7 +248,7 @@ export function PlanCards() {
                 </li>
               ))}
             </ul>
-            <div className="mt-auto pt-6">
+            <div className="mt-auto pt-6 xl:pt-5">
               <a
                 href={`${company.whatsapp}?text=${encodeURIComponent(
                   p.price === null
