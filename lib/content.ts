@@ -260,7 +260,8 @@ export const certificates = [
   },
 ];
 
-export type Plan = { name: string; type: string; cover: string; who: string; price: number; featured?: boolean };
+/** `price: null` marks a custom plan — priced on request. */
+export type Plan = { name: string; type: string; cover: string; who: string; price: number | null; featured?: boolean };
 
 export const plans: Plan[] = [
   { name: "Individual", type: "Individual", cover: "1A", who: "1 Adult", price: 10000 },
@@ -268,6 +269,7 @@ export const plans: Plan[] = [
   { name: "Floater", type: "Floater", cover: "2A", who: "2 Adults", price: 30000 },
   { name: "Floater", type: "Floater", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 50000 },
   { name: "Exec Floater", type: "Executive", cover: "2A + 2C", who: "2 Adults + 2 Children", price: 100000, featured: true },
+  { name: "Custom", type: "Custom", cover: "Any", who: "Choose your own members", price: null },
 ];
 
 export const planPerks = ["Doctor consultations", "Discounted lab tests", "Cashless treatment network", "24/7 care support"];

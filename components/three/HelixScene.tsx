@@ -4,7 +4,10 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { loader } from "@/lib/loader";
+import { ServiceObject, type ServiceModel } from "./ServiceIcons3D";
 
 /* ------------------------------------------------------------------ */
 /*  Geometry helpers                                                   */
@@ -71,7 +74,7 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 /*  Helix                                                              */
 /* ------------------------------------------------------------------ */
 
-function Helix({ introRef }: { introRef: React.RefObject<number> }) {
+function Helix({ introRef, reducedMotion }: { introRef: React.RefObject<number>; reducedMotion: boolean }) {
   const { tubeA, tubeB, rungData } = useMemo(() => {
     const curveA = strand(0);
     const curveB = strand(Math.PI);
@@ -113,7 +116,7 @@ function Helix({ introRef }: { introRef: React.RefObject<number> }) {
     tubeA.setDrawRange(0, count);
     tubeB.setDrawRange(0, count);
 
-    const time = state.clock.elapsedTime;
+    const time = reducedMotion ? 0 : state.clock.elapsedTime;
     if (rungs.current && nodes.current) {
       rungData.forEach((r, i) => {
         // each rung "grows" once the strands have reached it
@@ -192,7 +195,7 @@ function Helix({ introRef }: { introRef: React.RefObject<number> }) {
 /*  Leaves — echo of the logo's crown                                  */
 /* ------------------------------------------------------------------ */
 
-function Leaves({ count, introRef }: { count: number; introRef: React.RefObject<number> }) {
+function Leaves({ count, introRef, reducedMotion }: { count: number; introRef: React.RefObject<number>; reducedMotion: boolean }) {
   const geo = useMemo(() => leafGeometry(), []);
   const ref = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -212,7 +215,7 @@ function Leaves({ count, introRef }: { count: number; introRef: React.RefObject<
 
   useFrame((state) => {
     if (!ref.current) return;
-    const t = state.clock.elapsedTime;
+    const t = reducedMotion ? 0 : state.clock.elapsedTime;
     const p = easeOut(THREE.MathUtils.clamp(((introRef.current ?? 0) - 0.35) / 0.65, 0, 1));
     seeds.forEach((s, i) => {
       const a = s.angle + t * s.speed;
@@ -282,7 +285,7 @@ const pollenFragment = /* glsl */ `
   }
 `;
 
-function Pollen({ count, introRef }: { count: number; introRef: React.RefObject<number> }) {
+function Pollen({ count, introRef, reducedMotion }: { count: number; introRef: React.RefObject<number>; reducedMotion: boolean }) {
   const dpr = useThree((s) => s.viewport.dpr);
   const { geometry, material } = useMemo(() => {
     const random = rng(42);
@@ -331,7 +334,7 @@ function Pollen({ count, introRef }: { count: number; introRef: React.RefObject<
   useFrame((state) => {
     const m = pointsRef.current?.material as THREE.ShaderMaterial | undefined;
     if (!m) return;
-    m.uniforms.uTime.value = state.clock.elapsedTime;
+    m.uniforms.uTime.value = reducedMotion ? 0 : state.clock.elapsedTime;
     m.uniforms.uPixelRatio.value = dpr;
     m.uniforms.uIntro.value = easeOut(introRef.current ?? 0);
   });
@@ -342,6 +345,63 @@ function Pollen({ count, introRef }: { count: number; introRef: React.RefObject<
 /* ------------------------------------------------------------------ */
 /*  Rig: intro timing, pointer parallax, scroll response               */
 /* ------------------------------------------------------------------ */
+
+const careObjects: { model: ServiceModel; position: [number, number, number]; scale: number }[] = [
+  { model: "shield", position: [-1.65, 1.9, 0.7], scale: 0.58 },
+  { model: "heart", position: [1.6, -0.8, 0.8], scale: 0.55 },
+  { model: "capsule", position: [-1.55, -2.2, 0.6], scale: 0.55 },
+  { model: "tube", position: [1.65, 2.3, 0.2], scale: 0.5 },
+];
+
+function CareOrbit({ introRef, reducedMotion, lowPower }: {
+  introRef: React.RefObject<number>;
+  reducedMotion: boolean;
+  lowPower: boolean;
+}) {
+  const objects = useRef<THREE.Group>(null);
+  const ring = useRef<THREE.Group>(null);
+
+  useFrame((state, dt) => {
+    const time = reducedMotion ? 0 : state.clock.elapsedTime;
+    objects.current?.children.forEach((object, index) => {
+      const item = careObjects[index];
+      const progress = easeOut(THREE.MathUtils.clamp((introRef.current - 0.25 - index * 0.1) / 0.5, 0, 1));
+      object.position.set(
+        item.position[0] + Math.sin(time * 0.5 + index) * 0.12,
+        item.position[1] + Math.sin(time * 0.9 + index * 1.7) * 0.2 - (1 - progress) * 1.8,
+        item.position[2],
+      );
+      object.rotation.set(Math.sin(time * 0.5 + index) * 0.12, Math.sin(time * 0.65 + index) * 0.4, Math.sin(time * 0.6 + index) * 0.1);
+      object.scale.setScalar(item.scale * progress);
+    });
+    if (ring.current) {
+      ring.current.rotation.y += reducedMotion ? 0 : dt * 0.06;
+      ring.current.scale.setScalar(easeOut(introRef.current));
+    }
+  });
+
+  return (
+    <>
+      <group ref={objects}>
+        {careObjects.slice(0, lowPower ? 2 : 4).map((item) => (
+          <group key={item.model} scale={0}>
+            <ServiceObject model={item.model} />
+          </group>
+        ))}
+      </group>
+      <group ref={ring} rotation={[0.65, -0.25, -0.3]}>
+        <mesh>
+          <torusGeometry args={[2.05, 0.012, 8, 100]} />
+          <meshBasicMaterial color="#a5c18f" transparent opacity={0.22} />
+        </mesh>
+        <mesh rotation={[0.75, 0.8, 0]}>
+          <torusGeometry args={[2.35, 0.009, 8, 100]} />
+          <meshBasicMaterial color="#e0b65c" transparent opacity={0.22} />
+        </mesh>
+      </group>
+    </>
+  );
+}
 
 function Rig({
   layout,
@@ -357,6 +417,8 @@ function Rig({
   const group = useRef<THREE.Group>(null);
   const spin = useRef<THREE.Group>(null);
   const size = useThree((s) => s.size);
+  const canvas = useThree((s) => s.gl.domElement);
+  const scrollState = useRef({ progress: 0 });
   const frames = useRef(0);
   const started = useRef(false);
 
@@ -367,6 +429,19 @@ function Rig({
     return () => window.removeEventListener("app:ready", start);
   }, []);
 
+  useEffect(() => {
+    if (reducedMotion) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const context = gsap.context(() => {
+      gsap.to(scrollState.current, {
+        progress: 1,
+        ease: "none",
+        scrollTrigger: { trigger: canvas, start: "top top", end: "bottom top", scrub: 0.8 },
+      });
+    });
+    return () => context.revert();
+  }, [canvas, reducedMotion]);
+
   useFrame((state, delta) => {
     // Report readiness after the first couple of frames (shaders compiled)
     if (frames.current < 3 && ++frames.current === 3) loader.done("scene");
@@ -376,7 +451,7 @@ function Rig({
     }
 
     const mobile = size.width < 820;
-    const scroll = typeof window !== "undefined" ? window.scrollY / window.innerHeight : 0;
+    const scroll = reducedMotion ? 0 : scrollState.current.progress;
     const g = group.current;
     const s = spin.current;
     if (!g || !s) return;
@@ -397,7 +472,7 @@ function Rig({
     // continuous turn + an intro flourish + scroll-driven twist
     const introSpin = (1 - easeOut(introRef.current ?? 0)) * -2.2;
     s.rotation.y += reducedMotion ? 0 : delta * 0.16;
-    s.rotation.x = introSpin * 0.1;
+    s.rotation.x = introSpin * 0.1 + scroll * 0.22;
     s.position.y = introSpin * 0.2;
     s.rotation.z = scroll * 0.4;
     s.userData.target = introSpin;
@@ -454,13 +529,14 @@ export default function HelixScene({ active, layout = "side" }: HelixSceneProps)
       <pointLight position={[-4, -2, 3]} intensity={8} color="#6e9b3c" distance={12} />
 
       <Rig layout={layout} reducedMotion={reducedMotion} introRef={introRef}>
-        <Helix introRef={introRef} />
-        <Leaves count={lowPower ? 7 : 11} introRef={introRef} />
+        <Helix introRef={introRef} reducedMotion={reducedMotion} />
+        <Leaves count={lowPower ? 7 : 11} introRef={introRef} reducedMotion={reducedMotion} />
+        <CareOrbit introRef={introRef} reducedMotion={reducedMotion} lowPower={lowPower} />
       </Rig>
-      <Pollen count={lowPower ? 260 : 620} introRef={introRef} />
+      <Pollen count={lowPower ? 180 : 450} introRef={introRef} reducedMotion={reducedMotion} />
 
       {/* Procedural studio environment — no network HDR download needed */}
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={lowPower ? 128 : 256} frames={1}>
         <group rotation={[-Math.PI / 3, 0, 1]}>
           <Lightformer form="circle" intensity={4} rotation-x={Math.PI / 2} position={[0, 5, -9]} scale={2} />
           <Lightformer form="circle" intensity={2} rotation-y={Math.PI / 2} position={[-5, 1, -1]} scale={2} />

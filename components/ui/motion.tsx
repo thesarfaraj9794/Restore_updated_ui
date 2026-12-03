@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { loader } from "@/lib/loader";
 
 const prefersReduced = () =>
@@ -17,7 +18,7 @@ function whenReady(fn: () => void) {
   return () => window.removeEventListener("app:ready", fn);
 }
 
-/** Fades/slides content in when it enters the viewport. */
+/** Adds depth on entry while keeping content visible before JS is ready. */
 export function Reveal({
   as: Tag = "div",
   className = "",
@@ -36,24 +37,30 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let io: IntersectionObserver | undefined;
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
     const off = whenReady(() => {
-      io = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            el.classList.add("is-in");
-            io?.disconnect();
-          }
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -5% 0px" },
-      );
-      io.observe(el);
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const desktop = window.matchMedia("(min-width: 768px)").matches;
+        gsap.fromTo(el,
+          { y: desktop ? 60 : 24, z: desktop ? -90 : 0, rotationX: desktop ? 9 : 0, transformPerspective: 1200 },
+          {
+            y: 0, z: 0, rotationX: 0,
+            duration: 1.05,
+            delay: delay / 1000,
+            ease: "power3.out",
+            immediateRender: false,
+            clearProps: "transform",
+            scrollTrigger: { trigger: el, start: "top 96%", once: true },
+          },
+        );
+      });
     });
     return () => {
       off();
-      io?.disconnect();
+      media.revert();
     };
-  }, []);
+  }, [delay]);
 
   return (
     <Tag ref={ref} className={`reveal ${className}`} style={{ ...style, ["--d" as string]: `${delay}ms` }}>

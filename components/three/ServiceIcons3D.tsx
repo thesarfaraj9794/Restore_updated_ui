@@ -308,6 +308,11 @@ const MODELS: Record<ServiceModel, () => React.JSX.Element> = {
   headset: Headset,
 };
 
+export function ServiceObject({ model }: { model: ServiceModel }) {
+  const Model = MODELS[model];
+  return <Center><Model /></Center>;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Motion                                                             */
 /* ------------------------------------------------------------------ */
@@ -326,6 +331,7 @@ function Spinner({
   const g = useRef<THREE.Group>(null);
   const spin = useRef(0);
   const boost = useRef(0);
+  const entry = useRef(0);
 
   useFrame((state, dt) => {
     if (!g.current) return;
@@ -334,14 +340,22 @@ function Spinner({
     boost.current = THREE.MathUtils.damp(boost.current, on, 6, dt);
     if (reduced) {
       g.current.rotation.y = boost.current * 0.4;
+      g.current.rotation.x = 0;
+      g.current.rotation.z = 0;
+      g.current.position.y = 0;
+      g.current.scale.setScalar(1);
       return;
     }
+    entry.current += Math.min(dt, 0.05);
+    const progress = THREE.MathUtils.clamp((entry.current - index * 0.055) / 0.7, 0, 1);
+    const arrival = 1 - Math.pow(1 - progress, 3);
     // idle: a slow sway; hover: a full turn that eases out
     spin.current += dt * boost.current * 5;
     g.current.rotation.y = Math.sin(t * 0.9) * 0.45 + spin.current;
     g.current.rotation.x = Math.sin(t * 0.6) * 0.08;
-    g.current.position.y = Math.sin(t * 1.6) * 0.06 + boost.current * 0.08;
-    const s = 1 + boost.current * 0.14;
+    g.current.rotation.z = (1 - arrival) * -0.4;
+    g.current.position.y = Math.sin(t * 1.6) * 0.08 + boost.current * 0.12 - (1 - arrival) * 0.9;
+    const s = (0.55 + arrival * 0.45) * (1 + boost.current * 0.14);
     g.current.scale.setScalar(s);
     if (!on && spin.current > 0) {
       // settle back to the nearest front-facing angle

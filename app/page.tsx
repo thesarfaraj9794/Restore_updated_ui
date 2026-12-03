@@ -56,8 +56,8 @@ function PhotoSlide({
 
 function PromoCard({ src, title, body, href }: { src: string; title: string; body: string; href: string }) {
   return (
-    <Link href={href} className="group relative block h-full min-h-44 overflow-hidden rounded-[1.25rem]">
-      <Image src={src} alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+    <Link href={href} className="depth-card group relative block h-full min-h-44 overflow-hidden rounded-[1.25rem]">
+      <Image src={src} alt="" fill data-parallax sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/30 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 text-white">
         <div>
@@ -78,27 +78,27 @@ export default function Home() {
       {/* ---------- Hero ---------- */}
       <section className="pt-5 pb-10 md:pt-6">
         <div className="container-x grid gap-4 lg:grid-cols-12">
-          <Carousel label="Highlights" className="h-[30rem] overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-lift)] md:h-[32rem] lg:col-span-8" interval={7000}>
+          <Carousel label="Highlights" className="h-[35rem] overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-lift)] sm:h-[30rem] md:h-[32rem] lg:col-span-8" interval={11000}>
             {/* Slide 1 — 3D brand slide */}
             <div className="relative h-full w-full overflow-hidden bg-brand-900">
               <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_80%_at_80%_40%,#1b6a40_0%,#0e3a22_45%,#0a2b19_80%)]" />
               <HeroCanvas layout="side" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-brand-900/85 via-brand-900/40 to-transparent md:via-transparent" />
-              <div className="pointer-events-none relative flex h-full max-w-xl flex-col justify-center p-7 text-white md:p-12">
+              <div className="pointer-events-none relative flex h-full max-w-xl flex-col justify-center p-7 pb-20 text-white sm:pb-7 md:p-12">
                 <div className="pointer-events-auto">
-                  <p className="flex items-center gap-3 text-sm text-white/70">
+                  <p data-hero-enter className="flex items-center gap-3 text-sm text-white/70">
                     <span className="h-px w-8 bg-gold/70" />
                     Healthcare memberships for families across India
                   </p>
-                  <h1 className="mt-5 text-4xl leading-[1.05] font-extrabold md:text-[3.4rem]">
+                  <h1 data-hero-enter className="mt-5 text-4xl leading-[1.05] font-extrabold md:text-[3.4rem]">
                     Healthier today.
                     <br />
                     <span className="text-gold">Stronger tomorrow.</span>
                   </h1>
-                  <p className="mt-4 max-w-md text-white/80 md:text-lg">
+                  <p data-hero-enter className="mt-4 max-w-md text-white/80 md:text-lg">
                     Expert doctors, home diagnostics, medicines and financial cover — personalised support for you and your family.
                   </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
+                  <div data-hero-enter className="mt-7 flex flex-wrap gap-3">
                     <Button href="/plans" variant="gold">
                       Explore health plans
                     </Button>
@@ -106,6 +106,18 @@ export default function Home() {
                       Talk to our team
                     </Button>
                   </div>
+                </div>
+              </div>
+              <div aria-hidden className="pointer-events-none absolute top-8 right-6 hidden xl:block">
+                <div className="care-float flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 text-white shadow-xl backdrop-blur-md">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-gold"><Icon name="heart" className="h-5 w-5" /></span>
+                  <span className="text-xs font-semibold">Your family.<br /><span className="font-normal text-white/70">Connected care.</span></span>
+                </div>
+              </div>
+              <div aria-hidden className="pointer-events-none absolute right-8 bottom-28 hidden xl:block">
+                <div className="care-float care-float-delayed flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 px-3.5 py-3 text-white shadow-xl backdrop-blur-md">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/70 text-white"><Icon name="shield" className="h-5 w-5" /></span>
+                  <span className="text-xs font-semibold">Care that stays<br /><span className="font-normal text-white/70">by your side.</span></span>
                 </div>
               </div>
             </div>

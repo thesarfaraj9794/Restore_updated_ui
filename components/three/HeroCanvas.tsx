@@ -35,16 +35,22 @@ export default function HeroCanvas({ layout = "side" }: { layout?: "side" | "cen
     // never let a slow GPU hold the whole site hostage
     const safety = window.setTimeout(() => loader.done("scene"), 7000);
 
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: "100px" });
+    const slide = ref.current?.closest("[aria-roledescription='slide']");
+    let visible = true;
+    const update = () => setActive(visible && slide?.getAttribute("aria-hidden") !== "true");
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }, { rootMargin: "100px" });
     if (ref.current) io.observe(ref.current);
+    const observer = new MutationObserver(update);
+    if (slide) observer.observe(slide, { attributes: true, attributeFilter: ["aria-hidden"] });
     return () => {
       window.clearTimeout(safety);
       io.disconnect();
+      observer.disconnect();
     };
   }, []);
 
   return (
-    <div ref={ref} className="absolute inset-0" aria-hidden>
+    <div ref={ref} className={`absolute inset-0 ${layout === "side" ? "opacity-40 lg:opacity-100" : ""}`} aria-hidden>
       {supported && <HelixScene active={active} layout={layout} />}
     </div>
   );

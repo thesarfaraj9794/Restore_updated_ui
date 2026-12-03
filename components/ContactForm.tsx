@@ -6,7 +6,7 @@ import Icon from "./ui/Icon";
 
 const topics = [
   "General enquiry",
-  ...plans.map((p) => `Plan: ${p.name} (${p.cover}, ${inr(p.price)})`),
+  ...plans.map((p) => (p.price === null ? "Plan: Custom (tailored)" : `Plan: ${p.name} (${p.cover}, ${inr(p.price)})`)),
   ...allServiceLinks.filter((s) => s.slug !== "contact-us").map((s) => `Service: ${s.nav}`),
 ];
 

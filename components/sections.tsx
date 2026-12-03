@@ -113,7 +113,7 @@ export function Highlights() {
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {highlights.map((h, i) => (
-        <Reveal key={h.title} delay={i * 60} className="card flex flex-col gap-3 p-4 md:p-5">
+        <Reveal key={h.title} delay={i * 60} className="depth-card card flex flex-col gap-3 p-4 md:p-5">
           <div className="flex items-start justify-between gap-2">
             <IconBadge name={h.icon} />
             <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.62rem] font-bold tracking-wide text-gold-600 uppercase dark:text-gold">{h.chip}</span>
@@ -160,11 +160,12 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
         <Reveal key={s.href} delay={(i % 4) * 70}>
           <Link
             href={s.href}
-            className="group card flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+            className="depth-card group card flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]"
           >
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image
                 src={s.cover}
+                data-parallax
                 alt=""
                 fill
                 sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
@@ -195,12 +196,12 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
 export function PlanCards() {
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-3">
         {plans.map((p, i) => (
           <Reveal
-            key={p.name + p.price}
+            key={p.name + (p.price ?? "custom")}
             delay={i * 70}
-            className={`relative flex flex-col rounded-[1.25rem] p-6 transition-transform duration-300 hover:-translate-y-1 ${
+            className={`depth-card relative flex flex-col rounded-[1.25rem] p-6 xl:p-5 transition-shadow duration-300 ${
               p.featured
                 ? "bg-brand text-white shadow-[var(--shadow-lift)] ring-2 ring-gold"
                 : "card"
@@ -215,10 +216,19 @@ export function PlanCards() {
               <span className={`text-xs font-bold tracking-wider uppercase ${p.featured ? "text-gold" : "text-gold-600 dark:text-gold"}`}>{p.type}</span>
               <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.featured ? "bg-white/15" : "bg-brand/10 text-brand dark:text-gold"}`}>{p.cover}</span>
             </div>
-            <h3 className={`mt-4 text-2xl font-extrabold ${p.featured ? "" : "text-fg"}`}>{p.name}</h3>
+            <h3 className={`mt-4 text-2xl font-extrabold xl:text-xl ${p.featured ? "" : "text-fg"}`}>{p.name}</h3>
             <p className={`min-h-10 text-sm ${p.featured ? "text-white/75" : "text-muted"}`}>Family coverage: {p.who}</p>
-            <p className="mt-4 text-3xl font-extrabold tabular-nums">{inr(p.price)}</p>
-            <p className={`text-xs ${p.featured ? "text-white/70" : "text-muted"}`}>+ GST (5%) · per year</p>
+            {p.price === null ? (
+              <>
+                <p className="mt-4 text-3xl font-extrabold xl:text-[1.65rem]">Custom</p>
+                <p className="text-xs text-muted">Tailored pricing · per year</p>
+              </>
+            ) : (
+              <>
+                <p className="mt-4 text-3xl font-extrabold tabular-nums xl:text-[1.65rem]">{inr(p.price)}</p>
+                <p className={`text-xs ${p.featured ? "text-white/70" : "text-muted"}`}>+ GST (5%) · per year</p>
+              </>
+            )}
             <ul className={`mt-5 space-y-2 border-t pt-5 text-sm ${p.featured ? "border-white/15" : "border-line"}`}>
               {planPerks.map((perk) => (
                 <li key={perk} className="flex items-center gap-2">
@@ -229,14 +239,18 @@ export function PlanCards() {
             </ul>
             <div className="mt-auto pt-6">
               <a
-                href={`${company.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in the ${p.name} plan (${p.cover}, ${inr(p.price)} + GST).`)}`}
+                href={`${company.whatsapp}?text=${encodeURIComponent(
+                  p.price === null
+                    ? "Hi, I'd like a custom plan for my family. Please share the options."
+                    : `Hi, I'm interested in the ${p.name} plan (${p.cover}, ${inr(p.price)} + GST).`,
+                )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-colors ${
                   p.featured ? "bg-gold text-brand-900 hover:bg-[#e6b745]" : "bg-brand text-white hover:bg-brand-600"
                 }`}
               >
-                Get this plan <Icon name="arrow" className="h-4 w-4" />
+                {p.price === null ? "Talk to us" : "Get this plan"} <Icon name="arrow" className="h-4 w-4" />
               </a>
               <Link
                 href="/cancellation-and-refund-policy"
@@ -371,7 +385,7 @@ export function Steps({ items = howItWorks }: { items?: { title: string; body: s
   return (
     <ol className={`grid gap-4 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
       {items.map((s, i) => (
-        <Reveal as="li" key={s.title} delay={i * 80} className="card relative flex gap-4 p-5">
+        <Reveal as="li" key={s.title} delay={i * 80} className="depth-card card relative flex gap-4 p-5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-extrabold text-white">{i + 1}</span>
           <div>
             <h3 className="font-bold text-fg">{s.title}</h3>
