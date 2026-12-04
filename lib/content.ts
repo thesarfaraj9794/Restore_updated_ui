@@ -407,3 +407,59 @@ export const searchIndex = [
 ];
 
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
+
+/* Plan details shown when a plan is opened from the plan cards. "—" = not included. */
+export const planEligibility = { minAge: "18 Years", maxAge: "60 Years", validity: "1 Year" };
+
+export const planBenefits: { title: string; icon: IconName; items: { label: string; value: string; strong?: boolean }[] }[] = [
+  {
+    title: "Health & Wellness Services",
+    icon: "heart",
+    items: [
+      { label: "Health Risk Assessment (Digital)", value: "2 Credit" },
+      { label: "Tele GM Consultation (GP + SP)", value: "1 Credit" },
+      { label: "CBC Test", value: "1 Credit" },
+      { label: "CBC Report Review", value: "1 Credit" },
+      { label: "Executive Centre Visit Health Check-up", value: "—" },
+    ],
+  },
+  {
+    title: "Discounts & Benefits",
+    icon: "wallet",
+    items: [
+      { label: "Upto 40% Discount on Fitness Management Programme", value: "Yes" },
+      { label: "Upto 30% Discount on Home Care Management (Nurse at Home)", value: "Yes" },
+      { label: "Emergency Ambulance with upto 20% Discount", value: "Yes" },
+      { label: "Upto 40% Discount on Tests and Scans", value: "Yes" },
+      { label: "Upto 15% Discount on Medicines", value: "Yes" },
+      { label: "10% Off on OPD Consultations", value: "Yes" },
+    ],
+  },
+  {
+    title: "Additional Services",
+    icon: "spark",
+    items: [
+      { label: "Health Coach", value: "—" },
+      { label: "Diabetologist / BDC", value: "—" },
+      { label: "Disease Management", value: "—" },
+      { label: "Tele Cardio Consultation", value: "—" },
+      { label: "Exclusive Gold Membership", value: "Free" },
+      { label: "Online Fitness and Zumba Session", value: "—" },
+      { label: "Personal Accident Cover - 5 Lacs", value: "Yes", strong: true },
+      { label: "Hospicash", value: "Yes", strong: true },
+    ],
+  },
+];
+
+export const planProtection = [
+  {
+    title: "Hospicash Benefit",
+    body: "Covered Amount - INR 1000 per day hospitalization with maximum limit upto 20 days in a year with 1 day deductible per claim. Payout will be double in case of ICU hospitalization with maximum limit upto 15 days in a year with 1 day deductible per claim. Customers can avail this benefit only for 20 days in a policy year collectively for normal hospitalization and 15 days in a policy year collectively for ICU hospitalization.",
+  },
+  { title: "Personal Accident Cover - 5 Lacs", body: "Inclusive of accidental death and total disability." },
+];
+
+/** URL slug for a plan's own page, e.g. "floater-2a". Custom plans have no page. */
+export const planSlug = (p: Plan) => planLabel(p).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const pricedPlans = plans.filter((p): p is Plan & { price: number } => p.price !== null);
+export const findPlan = (slug: string) => pricedPlans.find((p) => planSlug(p) === slug);

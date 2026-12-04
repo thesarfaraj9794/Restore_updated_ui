@@ -10,8 +10,8 @@ import {
   howItWorks,
   inr,
   partners,
-  planLabel,
   planPerks,
+  planSlug,
   plans,
   stats,
   whyChoose,
@@ -254,20 +254,25 @@ export function PlanCards() {
               ))}
             </ul>
             <div className="mt-auto pt-6 xl:pt-5">
-              <a
-                href={`${company.whatsapp}?text=${encodeURIComponent(
-                  p.price === null
-                    ? "Hi, I'd like a custom plan for my family. Please share the options."
-                    : `Hi, I'm interested in the ${planLabel(p)} plan (${p.cover}, ${inr(p.price)} + GST).`,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-colors ${
-                  p.featured ? "bg-gold text-brand-900 hover:bg-[#e6b745]" : "bg-brand text-white hover:bg-brand-600"
-                }`}
-              >
-                {p.price === null ? "Talk to us" : "Get this plan"} <Icon name="arrow" className="h-4 w-4" />
-              </a>
+              {p.price === null ? (
+                <a
+                  href={`${company.whatsapp}?text=${encodeURIComponent("Hi, I'd like a custom plan for my family. Please share the options.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-full bg-brand py-3 text-sm font-bold text-white transition-colors hover:bg-brand-600"
+                >
+                  Talk to us <Icon name="arrow" className="h-4 w-4" />
+                </a>
+              ) : (
+                <Link
+                  href={`/plans/${planSlug(p)}`}
+                  className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-colors ${
+                    p.featured ? "bg-gold text-brand-900 hover:bg-[#e6b745]" : "bg-brand text-white hover:bg-brand-600"
+                  }`}
+                >
+                  Get this plan <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              )}
               <Link
                 href="/cancellation-and-refund-policy"
                 className={`mt-3 block text-center text-[0.7rem] leading-snug underline-offset-2 hover:underline ${p.featured ? "text-white/60" : "text-muted"}`}
