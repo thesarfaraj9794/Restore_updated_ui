@@ -226,7 +226,7 @@ export const extraServices = [
     icon: "award" as IconName,
     title: "Certificates & Registrations",
     short: "Our company registrations, recognitions and certifications.",
-    cover: "/media/photos/care-1.webp",
+    cover: "/media/certificates/certificate2.webp",
   },
   {
     slug: "contact-us",
@@ -235,7 +235,7 @@ export const extraServices = [
     icon: "headset" as IconName,
     title: "Talk To Our Team",
     short: "Questions about plans, diagnostics or services? We're here to help.",
-    cover: "/media/photos/contact-1.webp",
+    cover: "/media/photos/contact-3.webp",
   },
 ];
 
