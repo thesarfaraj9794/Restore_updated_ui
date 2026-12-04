@@ -22,7 +22,7 @@ export default async function CheckoutPage({ params }: PageProps<"/plans/[plan]/
   return (
     <section className="relative py-10 md:py-14">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(55%_100%_at_50%_0%,rgb(217_167_46/0.10),transparent)]" />
-      <div className="container-x relative max-w-5xl">
+      <div className="relative mx-auto w-full max-w-[68rem] px-5 sm:px-8 lg:px-12">
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },

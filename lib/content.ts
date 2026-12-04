@@ -416,10 +416,11 @@ export const planBenefits: { title: string; icon: IconName; items: { label: stri
     title: "Health & Wellness Services",
     icon: "heart",
     items: [
-      { label: "Health Risk Assessment (Digital)", value: "2 Credit" },
-      { label: "Tele GM Consultation (GP + SP)", value: "1 Credit" },
-      { label: "CBC Test", value: "1 Credit" },
-      { label: "CBC Report Review", value: "1 Credit" },
+      // values here are placeholders — the real credits come from `planCredits` below
+      { label: "Health Risk Assessment (Digital)", value: "—" },
+      { label: "Tele GM Consultation (GP + SP)", value: "—" },
+      { label: "CBC Test", value: "—" },
+      { label: "CBC Report Review", value: "—" },
       { label: "Executive Centre Visit Health Check-up", value: "—" },
     ],
   },
@@ -451,15 +452,85 @@ export const planBenefits: { title: string; icon: IconName; items: { label: stri
   },
 ];
 
-export const planProtection = [
+export const planProtection: { title: string; icon: IconName; stats: { value: string; label: string }[]; body: string }[] = [
   {
     title: "Hospicash Benefit",
+    icon: "bed",
+    stats: [
+      { value: "₹1,000", label: "per day of hospitalization" },
+      { value: "20 days", label: "per policy year" },
+      { value: "2×", label: "payout in ICU · up to 15 days" },
+    ],
     body: "Covered Amount - INR 1000 per day hospitalization with maximum limit upto 20 days in a year with 1 day deductible per claim. Payout will be double in case of ICU hospitalization with maximum limit upto 15 days in a year with 1 day deductible per claim. Customers can avail this benefit only for 20 days in a policy year collectively for normal hospitalization and 15 days in a policy year collectively for ICU hospitalization.",
   },
-  { title: "Personal Accident Cover - 5 Lacs", body: "Inclusive of accidental death and total disability." },
+  {
+    title: "Personal Accident Cover - 5 Lacs",
+    icon: "shield",
+    stats: [
+      { value: "₹5 Lacs", label: "sum covered" },
+      { value: "Death", label: "accidental death covered" },
+      { value: "Disability", label: "total disability covered" },
+    ],
+    body: "Inclusive of accidental death and total disability.",
+  },
 ];
 
 /** URL slug for a plan's own page, e.g. "floater-2a". Custom plans have no page. */
 export const planSlug = (p: Plan) => planLabel(p).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const pricedPlans = plans.filter((p): p is Plan & { price: number } => p.price !== null);
 export const findPlan = (slug: string) => pricedPlans.find((p) => planSlug(p) === slug);
+
+/**
+ * Health & wellness credits per plan, scaled with the plan price. Keyed by plan slug;
+ * 0 means the service is not included in that plan.
+ */
+export const planCredits: Record<string, Record<string, number>> = {
+  individual: {
+    "Health Risk Assessment (Digital)": 2,
+    "Tele GM Consultation (GP + SP)": 1,
+    "CBC Test": 1,
+    "CBC Report Review": 1,
+    "Executive Centre Visit Health Check-up": 0,
+  },
+  "floater-2a": {
+    "Health Risk Assessment (Digital)": 3,
+    "Tele GM Consultation (GP + SP)": 2,
+    "CBC Test": 2,
+    "CBC Report Review": 2,
+    "Executive Centre Visit Health Check-up": 0,
+  },
+  "floater-2b": {
+    "Health Risk Assessment (Digital)": 4,
+    "Tele GM Consultation (GP + SP)": 4,
+    "CBC Test": 3,
+    "CBC Report Review": 3,
+    "Executive Centre Visit Health Check-up": 1,
+  },
+  "floater-2c": {
+    "Health Risk Assessment (Digital)": 5,
+    "Tele GM Consultation (GP + SP)": 6,
+    "CBC Test": 4,
+    "CBC Report Review": 4,
+    "Executive Centre Visit Health Check-up": 1,
+  },
+  "exec-floater": {
+    "Health Risk Assessment (Digital)": 6,
+    "Tele GM Consultation (GP + SP)": 8,
+    "CBC Test": 5,
+    "CBC Report Review": 5,
+    "Executive Centre Visit Health Check-up": 2,
+  },
+};
+
+/** The benefit groups for one plan, with that plan's credits filled in. */
+export const planBenefitsFor = (p: Plan) => {
+  const credits = planCredits[planSlug(p)] ?? {};
+  return planBenefits.map((g) => ({
+    ...g,
+    items: g.items.map((it) => {
+      const n = credits[it.label];
+      if (n === undefined) return it;
+      return { ...it, value: n > 0 ? `${n} Credit${n > 1 ? "s" : ""}` : "—" };
+    }),
+  }));
+};
