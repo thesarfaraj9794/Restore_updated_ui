@@ -49,8 +49,6 @@ const features = [
   { icon: "lock" as const, title: "Secure & private", body: "Your details are handled confidentially." },
 ];
 
-const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent("A-1 Sector 59 Noida Uttar Pradesh 201301")}&output=embed`;
-
 export default function ContactPage() {
   return (
     <>
@@ -174,7 +172,7 @@ export default function ContactPage() {
             <Reveal delay={100} className="card overflow-hidden">
               <iframe
                 title="Restore Health Services office on Google Maps"
-                src={mapEmbed}
+                src={company.mapEmbed}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-64 w-full border-0 grayscale-[30%]"

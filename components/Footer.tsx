@@ -102,7 +102,13 @@ export default function Footer() {
             <li>
               <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-white">
                 <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>{company.address.join(", ")}</span>
+                <address className="leading-relaxed not-italic">
+                  {company.address.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
+                </address>
               </a>
             </li>
             <li>
@@ -116,6 +122,27 @@ export default function Footer() {
               </a>
             </li>
           </ul>
+        </div>
+      </div>
+
+      {/* office location */}
+      <div className="container-x pb-10">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+          <iframe
+            title="Restore Health Services office on Google Maps"
+            src={company.mapEmbed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="block h-40 w-full border-0 md:h-48"
+          />
+          <a
+            href={company.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-brand-900/90 px-3.5 py-2 text-xs font-semibold text-white shadow-lg hover:text-gold"
+          >
+            <Icon name="pin" className="h-3.5 w-3.5 text-gold" /> Get directions
+          </a>
         </div>
       </div>
 

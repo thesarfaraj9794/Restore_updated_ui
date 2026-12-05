@@ -21,6 +21,7 @@ export const company = {
   loginUrl: "/admin/auth/login",
   address: ["Office No. S-204, Second Floor, A-1", "Sector 59, Noida, Gautam Buddha Nagar", "Uttar Pradesh 201301"],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=A-1+Sector+59+Noida+Uttar+Pradesh+201301",
+  mapEmbed: "https://www.google.com/maps?q=A-1+Sector+59+Noida+Uttar+Pradesh+201301&output=embed",
   // Mobile app store links — leave empty until the listing is live ("Coming soon" is shown instead)
   app: {
     appStore: "",
