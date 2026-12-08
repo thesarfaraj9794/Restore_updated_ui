@@ -245,6 +245,7 @@ export const allServiceLinks = [...services, ...extraServices];
 export const certificates = [
   {
     title: "MSME Registration Certificate",
+    issuer: "Ministry of MSME · Govt. of India",
     body: "Udyam Registration of Restore Health Services (OPC) Private Limited under the Ministry of MSME.",
     src: "/media/certificates/certificate1.webp",
     w: 1024,
@@ -252,6 +253,7 @@ export const certificates = [
   },
   {
     title: "ISO 9001:2015 Certificate",
+    issuer: "Quality Management System",
     body: "Quality management system certification for online doctor consultation and healthcare services.",
     src: "/media/certificates/certificate3.webp",
     w: 1131,
@@ -259,6 +261,7 @@ export const certificates = [
   },
   {
     title: "Startup India Recognition",
+    issuer: "DPIIT · Govt. of India",
     body: "Recognised under the Government of India's Startup India initiative.",
     src: "/media/certificates/certificate2.webp",
     w: 1600,

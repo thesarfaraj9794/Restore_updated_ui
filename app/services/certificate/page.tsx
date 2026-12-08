@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { company } from "@/lib/content";
+import { certificates, company } from "@/lib/content";
+import Certificates3D from "@/components/three/Certificates3D";
 import DocumentViewer from "@/components/DocumentViewer";
 import { Reveal } from "@/components/ui/motion";
 import { CTABanner, IconBadge, PageHero, RatingBadge, SectionHeading, ServiceCards } from "@/components/sections";
@@ -21,16 +22,34 @@ export default function CertificatePage() {
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Certification" }]}
         eyebrow="Official company credentials"
-        title="Our Certificates & Registrations"
+        title={
+          <>
+            Our Certificates <span className="text-brand dark:text-gold">&amp; Registrations</span>
+          </>
+        }
         lede="We believe in complete transparency. Explore our official company registrations, government recognitions and business certificates."
+        aside={<Certificates3D className="h-[20rem] sm:h-[24rem] lg:h-[28rem]" />}
       >
         <div className="mt-6">
           <RatingBadge />
         </div>
+        <dl className="mt-8 grid max-w-lg grid-cols-3 gap-3">
+          {[
+            { k: "Verified documents", v: String(certificates.length) },
+            { k: "Govt. recognised", v: "MSME" },
+            { k: "Quality certified", v: "ISO" },
+          ].map((r) => (
+            <div key={r.k} className="rounded-2xl border border-line bg-bg/60 p-4 backdrop-blur">
+              <dd className="text-2xl font-extrabold text-brand dark:text-gold">{r.v}</dd>
+              <dt className="mt-1 text-xs leading-snug font-semibold text-muted">{r.k}</dt>
+            </div>
+          ))}
+        </dl>
       </PageHero>
 
       <section className="py-16 md:py-20">
         <div className="container-x">
+          <SectionHeading center eyebrow="Verified documents" icon="award" title="Click any certificate to view it in full" />
           <DocumentViewer />
         </div>
       </section>
