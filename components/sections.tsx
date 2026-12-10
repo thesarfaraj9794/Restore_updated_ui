@@ -24,6 +24,15 @@ import {
 import Icon from "./ui/Icon";
 import Button from "./ui/Button";
 import { Counter, Reveal } from "./ui/motion";
+import {
+  AccidentCoverArt,
+  CertificateArt,
+  HospicashArt,
+  LabTestArt,
+  PharmacyArt,
+  SupportTeamArt,
+  VirtualConsultArt,
+} from "./CareIllustrations";
 
 /* ------------------------------------------------------------------ */
 /*  Primitives                                                          */
@@ -161,39 +170,91 @@ export function StatsBar() {
 
 export { default as ServiceTiles } from "./ServiceTiles";
 
+/** Illustration + soft tint for each service card (logo palette). */
+const serviceArt: Record<string, { art: React.ReactNode; tint: string }> = {
+  "blood-test": { art: <LabTestArt />, tint: "from-[#e9f4ec] to-[#f6fbf7]" },
+  hospicase: { art: <HospicashArt />, tint: "from-[#fbf1d9] to-[#fffaf0]" },
+  "online-medicine": { art: <PharmacyArt />, tint: "from-[#eef6e2] to-[#f8fbf3]" },
+  "online-doctor-consultation": { art: <VirtualConsultArt />, tint: "from-[#e9f4ec] to-[#f6fbf7]" },
+  "personal-accident-covered": { art: <AccidentCoverArt />, tint: "from-[#fbf1d9] to-[#fffaf0]" },
+  certificate: { art: <CertificateArt />, tint: "from-[#eef6e2] to-[#f8fbf3]" },
+  "contact-us": { art: <SupportTeamArt />, tint: "from-[#e9f4ec] to-[#f6fbf7]" },
+};
+
+/**
+ * Service cards with flat illustrations on soft tints. With all seven services a dark
+ * "talk to us" card fills the eighth slot so the 4-column grid has no gap; with six
+ * (one excluded) the grid switches to three columns.
+ */
 export function ServiceCards({ exclude }: { exclude?: string }) {
   const list = allServiceLinks.filter((s) => s.slug !== exclude);
+  const withCta = list.length % 4 === 3; // one short of a full 4-column row
+  const cols = withCta || list.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {list.map((s, i) => (
-        <Reveal key={s.href} delay={(i % 4) * 70}>
-          <Link
-            href={s.href}
-            className="depth-card group card flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image
-                src={s.cover}
-                data-parallax
-                alt=""
-                fill
-                sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand shadow-md">
-                <Icon name={s.icon} className="h-5 w-5" />
+    <div className={`grid gap-5 sm:grid-cols-2 ${cols}`}>
+      {list.map((s, i) => {
+        const look = serviceArt[s.slug];
+        return (
+          <Reveal key={s.href} delay={(i % 4) * 70}>
+            <Link
+              href={s.href}
+              className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface p-2 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/25 hover:shadow-[var(--shadow-lift)]"
+            >
+              <div className={`relative aspect-[16/11] overflow-hidden rounded-[1.1rem] bg-gradient-to-br ${look?.tint ?? "from-subtle to-surface"} dark:from-white/90 dark:to-white/80`}>
+                {look ? (
+                  <svg viewBox="0 0 160 110" className="absolute inset-0 h-full w-full p-2 transition-transform duration-500 ease-out group-hover:scale-[1.06]" aria-hidden>
+                    {look.art}
+                  </svg>
+                ) : (
+                  <Image src={s.cover} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
+                )}
+                <span className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-brand shadow-sm ring-1 ring-line dark:text-gold">
+                  <Icon name={s.icon} className="h-4.5 w-4.5" />
+                </span>
+                <span className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white opacity-0 shadow-md transition-all duration-300 group-hover:rotate-45 group-hover:opacity-100">
+                  <Icon name="arrow-up-right" className="h-4 w-4" />
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
+                <h3 className="text-[1.05rem] leading-snug font-extrabold text-fg group-hover:text-brand dark:group-hover:text-gold">{s.title}</h3>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{s.short}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand dark:text-gold">
+                  Explore <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+        );
+      })}
+
+      {withCta && (
+        <Reveal delay={210}>
+          <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#17663d_0%,#0d4426_60%,#0a2b19_100%)] p-6 text-white shadow-[var(--shadow-lift)]">
+            <span aria-hidden className="absolute -top-16 -right-16 h-48 w-48 rounded-full border border-gold/25" />
+            <span aria-hidden className="absolute -top-4 -right-4 h-28 w-28 rounded-full border border-gold/20" />
+            <div className="relative">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-brand-900">
+                <Icon name="headset" className="h-6 w-6" />
               </span>
+              <h3 className="mt-5 text-2xl leading-tight font-extrabold">Not sure where to start?</h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">Tell us what you need — our team will point you to the right service or plan.</p>
             </div>
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="flex items-start justify-between gap-2 text-[1.05rem] leading-snug font-bold text-fg group-hover:text-brand dark:group-hover:text-gold">
-                {s.title}
-                <Icon name="arrow-up-right" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-gold-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{s.short}</p>
+            <div className="relative mt-6 flex flex-wrap gap-2">
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-bold text-brand-900 transition-colors hover:bg-[#e8bb45]"
+              >
+                <Icon name="whatsapp" className="h-4 w-4" /> WhatsApp
+              </a>
+              <a href={company.phoneHref} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 text-sm font-bold hover:border-gold hover:text-gold">
+                <Icon name="phone" className="h-4 w-4" /> Call
+              </a>
             </div>
-          </Link>
+          </div>
         </Reveal>
-      ))}
+      )}
     </div>
   );
 }

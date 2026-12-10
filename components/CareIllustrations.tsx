@@ -334,3 +334,58 @@ export function AccidentCoverArt() {
     </>
   );
 }
+
+export function CertificateArt() {
+  return (
+    <>
+      <Floor />
+      {/* framed certificate */}
+      <rect x={44} y={14} width={72} height={56} rx={3} fill={C.gold} />
+      <rect x={48} y={18} width={64} height={48} rx={2} fill="#fffdf6" />
+      <rect x={60} y={26} width={40} height={4} rx={2} fill={C.green} />
+      <rect x={56} y={35} width={48} height={2.5} rx={1.25} fill={C.line} />
+      <rect x={62} y={41} width={36} height={2.5} rx={1.25} fill={C.line} />
+      <rect x={56} y={56} width={18} height={2} rx={1} fill={C.line} />
+      <rect x={86} y={56} width={18} height={2} rx={1} fill={C.line} />
+      {/* seal with ribbons */}
+      <path d="M76 60 L72 74 L78 70 L80 76 L82 62 Z" fill={C.green} />
+      <path d="M84 60 L88 74 L82 70 L80 76 L78 62 Z" fill={C.greenDark} />
+      <circle cx={80} cy={56} r={8} fill={C.gold} stroke="#b7881c" />
+      <path d="M76.5 56 L79 58.5 L83.5 53.5" stroke={C.white} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <Stander x={30} y={100} top={C.green} hair="short" coat arms="down" skin={C.skin2} />
+      <Stander x={132} y={100} top={C.gold} bottom={C.greenDark} hair="bun" flip />
+      <Plant x={150} y={100} s={0.8} />
+    </>
+  );
+}
+
+export function SupportTeamArt() {
+  return (
+    <>
+      <Floor />
+      {/* desk with laptop */}
+      <rect x={26} y={72} width={108} height={5} rx={2.5} fill={C.gold} />
+      <rect x={32} y={77} width={3} height={23} fill={C.gold} />
+      <rect x={125} y={77} width={3} height={23} fill={C.gold} />
+      <rect x={68} y={52} width={30} height={20} rx={2} fill={C.ink} />
+      <rect x={70.5} y={54.5} width={25} height={15} rx={1} fill="#e7f3ea" />
+      <path d="M78 62 C74 58.5 74.5 56 77 56 C78 56 78.5 57 78.5 57 C78.5 57 79 56 80 56 C82.5 56 83 58.5 78.5 62 Z" fill={C.green} />
+      <rect x={86} y={58} width={7} height={2} rx={1} fill={C.line} />
+      <rect x={86} y={62} width={5} height={2} rx={1} fill={C.line} />
+      {/* two agents with headsets */}
+      <Sitter x={46} y={72} top={C.green} hair="bun" hand="forward" />
+      <path d="M39.5 40 Q39.5 30 46.5 30 Q53.5 30 53.5 40" stroke={C.ink} strokeWidth={1.8} fill="none" />
+      <circle cx={41} cy={44} r={1.6} fill={C.gold} />
+      <Sitter x={116} y={72} top={C.leaf} hair="short" hand="forward" flip skin={C.skin2} />
+      <path d="M108.5 40 Q108.5 30 115.5 30 Q122.5 30 122.5 40" stroke={C.ink} strokeWidth={1.8} fill="none" />
+      <circle cx={121} cy={44} r={1.6} fill={C.gold} />
+      {/* chat bubbles */}
+      <rect x={58} y={20} width={22} height={14} rx={7} fill={C.white} stroke={C.line} />
+      <circle cx={64} cy={27} r={1.5} fill={C.green} />
+      <circle cx={69} cy={27} r={1.5} fill={C.green} />
+      <circle cx={74} cy={27} r={1.5} fill={C.green} />
+      <rect x={84} y={14} width={22} height={14} rx={7} fill={C.gold} />
+      <path d="M90 21 L94 24 L100 18" stroke={C.white} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
