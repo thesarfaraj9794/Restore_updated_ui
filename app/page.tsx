@@ -26,9 +26,9 @@ export default function Home() {
       {/* one-time full-screen leaf celebration when the visitor first scrolls past the hero */}
       <LeafCelebration />
 
-      <section className="pb-10">
+      <section className="bg-surface pt-8 pb-10 md:pt-10">
         {/* illustrated care cards, scrolling right → left */}
-        <div className="mt-8 md:mt-10">
+        <div>
           <CareMarquee />
         </div>
 
@@ -68,7 +68,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Trust ---------- */}
-      <section className="pb-16">
+      <section className="bg-surface pb-16">
         <div className="container-x space-y-4">
           <Highlights />
           <StatsBar />
