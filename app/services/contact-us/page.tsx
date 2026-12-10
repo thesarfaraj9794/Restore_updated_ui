@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { company } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
-import Button from "@/components/ui/Button";
+import ContactHeroArt from "@/components/ContactHeroArt";
 import Icon from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/motion";
-import { Breadcrumb, CTABanner, Eyebrow, IconBadge, RatingBadge, SectionHeading } from "@/components/sections";
+import { Breadcrumb, CTABanner, IconBadge, SectionHeading } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -53,81 +52,55 @@ export default function ContactPage() {
   return (
     <>
       {/* ───────────── Hero ───────────── */}
-      <section className="relative overflow-hidden border-b border-line bg-surface">
-        <div aria-hidden className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
-        <div aria-hidden className="absolute -right-32 -bottom-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
-        <div className="container-x relative grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+      <section className="relative overflow-hidden bg-[#f6f5f0] dark:bg-surface">
+        {/* soft green arc along the bottom */}
+        <div aria-hidden className="absolute -bottom-[40%] left-1/2 h-[80%] w-[160%] -translate-x-1/2 rounded-[50%] bg-[#e3f0e6] dark:bg-brand/15" />
+        <div className="container-x relative grid items-center gap-10 py-8 md:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
           <div>
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Contact Us" }]} />
-            <div className="mt-6 flex flex-wrap items-center gap-2">
-              <RatingBadge />
-              <Eyebrow icon="headset">Contact us</Eyebrow>
-            </div>
-            <h1 className="mt-5 text-4xl font-extrabold text-fg md:text-5xl md:leading-[1.08]">
-              Get in touch with <span className="text-brand dark:text-gold">Restore Health</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Questions about a health plan, a membership you already hold, or our services? Reach the right team directly — by phone,
-              WhatsApp or email.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button href={company.whatsapp} variant="whatsapp" icon="whatsapp">
-                Chat on WhatsApp
-              </Button>
-              <Button href={company.phoneHref} variant="outline" icon="phone">
-                {company.phone}
-              </Button>
-            </div>
-          </div>
-
-          {/* company contact panel */}
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-[linear-gradient(140deg,#17663d_0%,#0d4426_55%,#0a2b19_100%)] p-6 text-white shadow-[var(--shadow-lift)] md:p-8">
-            <span aria-hidden className="absolute -top-20 -right-20 h-64 w-64 rounded-full border border-gold/20" />
-            <span aria-hidden className="absolute -top-6 -right-6 h-36 w-36 rounded-full border border-gold/15" />
-            <div className="relative flex items-center gap-3">
-              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
-                <Image src="/media/logo-mark.png" alt="" width={26} height={32} />
+            <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-brand/25 bg-surface/70 px-3.5 py-1.5 text-xs font-semibold text-fg">
+              <span className="h-2 w-2 rounded-full bg-brand" /> Have questions?
+            </span>
+            <h1 className="mt-3 text-4xl leading-[1.1] font-extrabold text-fg md:text-[2.8rem]">
+              We&apos;re here to{" "}
+              <span className="relative inline-block text-brand dark:text-gold">
+                help you
+                <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-gold" fill="none">
+                  <path d="M3 10C50 3 120 2 197 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
               </span>
-              <div>
-                <p className="text-sm font-extrabold tracking-[0.18em] text-gold">RESTORE</p>
-                <p className="text-xs text-white/65">{company.legal}</p>
-              </div>
-            </div>
+            </h1>
+            <p className="mt-4 max-w-lg leading-relaxed text-muted md:text-lg">
+              Questions about a health plan, a membership you already hold, or our services? Our team is a call, message or email away.
+            </p>
 
-            <ul className="relative mt-7 space-y-2.5">
+            <ul className="mt-6 max-w-xl space-y-3">
               {[
-                { icon: "phone" as const, k: "Helpline", v: company.phone, href: company.phoneHref },
-                { icon: "phone" as const, k: "Plan issuance", v: company.phone2, href: company.phone2Href },
-                { icon: "mail" as const, k: "Email", v: company.helpline, href: `mailto:${company.helpline}` },
+                { icon: "phone" as const, k: "Helpline", v: company.phone, href: company.phoneHref, ext: false },
+                { icon: "pin" as const, k: "Our location", v: company.address.join(", "), href: company.mapsUrl, ext: true },
+                { icon: "mail" as const, k: "Official email", v: company.helpline, href: `mailto:${company.helpline}`, ext: false },
               ].map((r) => (
                 <li key={r.k}>
                   <a
                     href={r.href}
-                    className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3.5 transition-colors hover:border-gold/40 hover:bg-white/[0.09]"
+                    {...(r.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-4 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-lift)] md:px-5"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold text-brand-900">
-                      <Icon name={r.icon} className="h-4.5 w-4.5" />
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e3f0e6] text-brand transition-colors group-hover:bg-brand group-hover:text-white dark:bg-brand/20 dark:text-gold">
+                      <Icon name={r.icon} className="h-5 w-5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[0.6rem] font-bold tracking-[0.14em] text-white/55 uppercase">{r.k}</span>
-                      <span className="block truncate font-bold">{r.v}</span>
+                      <span className="block text-[0.68rem] font-semibold tracking-[0.12em] text-muted uppercase">{r.k}</span>
+                      <span className="block text-[0.95rem] font-bold break-words text-fg">{r.v}</span>
                     </span>
-                    <Icon name="arrow-up-right" className="h-4 w-4 text-white/40 transition-colors group-hover:text-gold" />
+                    <Icon name="arrow-up-right" className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-brand dark:group-hover:text-gold" />
                   </a>
                 </li>
               ))}
             </ul>
-
-            <a
-              href={company.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative mt-5 flex gap-3 border-t border-white/10 pt-5 text-sm text-white/75 hover:text-white"
-            >
-              <Icon name="pin" className="mt-0.5 h-4.5 w-4.5 shrink-0 text-gold" />
-              <span>{company.address.join(", ")}</span>
-            </a>
           </div>
+
+          <ContactHeroArt />
         </div>
       </section>
 

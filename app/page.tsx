@@ -1,4 +1,5 @@
 import AppBanner from "@/components/AppBanner";
+import CareMarquee from "@/components/CareMarquee";
 import HomeHero, { FeaturedCards } from "@/components/HomeHero";
 import LeafCelebration from "@/components/LeafCelebration";
 import PartnersFlip from "@/components/PartnersFlip";
@@ -26,8 +27,13 @@ export default function Home() {
       <LeafCelebration />
 
       <section className="pb-10">
+        {/* illustrated care cards, scrolling right → left */}
+        <div className="mt-8 md:mt-10">
+          <CareMarquee />
+        </div>
+
         {/* service tiles — sit below the hero */}
-        <div className="container-x mt-10 md:mt-12">
+        <div className="container-x mt-8 md:mt-10">
           <ServiceTiles />
         </div>
 
