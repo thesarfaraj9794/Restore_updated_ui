@@ -12,11 +12,14 @@ import {
   partners,
   planPerks,
   planSlug,
+  planValues,
   plans,
   stats,
   whyChoose,
   type Avail,
   type IconName,
+  type Plan,
+  planLabel,
 } from "@/lib/content";
 import Icon from "./ui/Icon";
 import Button from "./ui/Button";
@@ -199,92 +202,145 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
 /*  Plans                                                               */
 /* ------------------------------------------------------------------ */
 
+const planIcons: Record<string, IconName> = {
+  individual: "user",
+  "floater-2a": "users",
+  "floater-2b": "heart",
+  "floater-2c": "home",
+  "exec-floater": "award",
+};
+
+/** The four headline benefits shown on a plan card, from that plan's own values. */
+function planHighlights(p: Plan): { value: string; label: string }[] {
+  if (p.price === null) return planPerks.map((perk) => ({ value: "", label: perk }));
+  const v = planValues[planSlug(p)] ?? {};
+  const credits = (n: unknown) => `${Number(n ?? 0)} Credit${Number(n) === 1 ? "" : "s"}`;
+  return [
+    { value: credits(v["Tele GM Consultation (GP + SP)"]), label: "Tele GM Consultation" },
+    { value: credits(v["CBC Test"]), label: "CBC Test + Report Review" },
+    { value: credits(v["Health Risk Assessment (Digital)"]), label: "Health Risk Assessment" },
+    { value: "₹5 Lacs", label: "Personal Accident Cover" },
+  ];
+}
+
+/** Six plan cards in one row on wide screens; the dark band behind is added by PlanShowcase. */
 export function PlanCards() {
   return (
     <>
-      {/* At xl+ the six cards bleed past the 1320px container so they're wider and shorter. */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:-mx-4 xl:grid-cols-6 xl:gap-3 2xl:-mx-16">
-        {plans.map((p, i) => (
-          <Reveal
-            key={p.name + (p.price ?? "custom")}
-            delay={i * 70}
-            className={`depth-card relative flex flex-col rounded-[1.25rem] p-6 xl:p-5 transition-shadow duration-300 ${
-              p.featured
-                ? "bg-brand text-white shadow-[var(--shadow-lift)] ring-2 ring-gold"
-                : "card"
-            }`}
-          >
-            {p.featured && (
-              <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold tracking-wide text-brand-900 uppercase">
-                Most complete
-              </span>
-            )}
-            <div className="flex items-center justify-between">
-              <span className={`text-xs font-bold tracking-wider uppercase ${p.featured ? "text-gold" : "text-gold-600 dark:text-gold"}`}>{p.type}</span>
-              {!p.tier && p.type !== "Individual" && (
-                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${p.featured ? "bg-white/15" : "bg-brand/10 text-brand dark:text-gold"}`}>{p.cover}</span>
-              )}
-            </div>
-            <h3 className={`mt-4 xl:mt-3 flex items-center gap-2 text-2xl font-extrabold xl:text-xl ${p.featured ? "" : "text-fg"}`}>
-              {p.name}
-              {p.tier && (
-                <span className="rounded-lg bg-gradient-to-br from-gold to-gold-600 px-2 py-0.5 text-sm font-extrabold tracking-wide text-brand-900 shadow-sm ring-1 ring-gold-600/30">
-                  {p.tier}
+        {plans.map((p, i) => {
+          const slug = p.price === null ? "custom" : planSlug(p);
+          const icon = planIcons[slug] ?? "spark";
+          return (
+            <Reveal
+              key={p.name + (p.price ?? "custom")}
+              delay={i * 70}
+              className={`relative flex flex-col rounded-[1.4rem] bg-surface p-5 shadow-[0_18px_40px_-22px_rgba(10,43,25,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] ${
+                p.featured ? "ring-2 ring-gold" : "ring-1 ring-line"
+              }`}
+            >
+              {p.featured && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gold px-3 py-1 text-[0.6rem] font-extrabold tracking-wider whitespace-nowrap text-brand-900 uppercase shadow-md">
+                  Most complete
                 </span>
               )}
-            </h3>
-            <p className={`min-h-10 text-sm ${p.featured ? "text-white/75" : "text-muted"}`}>Family coverage: {p.who}</p>
-            {p.price === null ? (
-              <>
-                <p className="mt-4 text-3xl font-extrabold xl:mt-3 xl:text-[1.65rem]">Custom</p>
-                <p className="text-xs text-muted">Tailored pricing · per year</p>
-              </>
-            ) : (
-              <>
-                <p className="mt-4 text-3xl font-extrabold tabular-nums xl:mt-3 xl:text-[1.65rem]">{inr(p.price)}</p>
-                <p className={`text-xs ${p.featured ? "text-white/70" : "text-muted"}`}>+ GST (5%) · per year</p>
-              </>
-            )}
-            <ul className={`mt-5 space-y-2 border-t pt-5 text-sm xl:mt-4 xl:space-y-1.5 xl:pt-4 xl:text-[0.82rem] ${p.featured ? "border-white/15" : "border-line"}`}>
-              {planPerks.map((perk) => (
-                <li key={perk} className="flex items-center gap-2">
-                  <Icon name="check" className={`h-4 w-4 shrink-0 ${p.featured ? "text-gold" : "text-leaf"}`} strokeWidth={2.5} />
-                  <span className={p.featured ? "text-white/90" : "text-fg/85"}>{perk}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto pt-6 xl:pt-5">
-              {p.price === null ? (
-                <a
-                  href={`${company.whatsapp}?text=${encodeURIComponent("Hi, I'd like a custom plan for my family. Please share the options.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 rounded-full bg-brand py-3 text-sm font-bold text-white transition-colors hover:bg-brand-600"
-                >
-                  Talk to us <Icon name="arrow" className="h-4 w-4" />
-                </a>
-              ) : (
-                <Link
-                  href={`/plans/${planSlug(p)}`}
-                  className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-colors ${
-                    p.featured ? "bg-gold text-brand-900 hover:bg-[#e6b745]" : "bg-brand text-white hover:bg-brand-600"
-                  }`}
-                >
-                  Get this plan <Icon name="arrow" className="h-4 w-4" />
-                </Link>
-              )}
-              <Link
-                href="/cancellation-and-refund-policy"
-                className={`mt-3 block text-center text-[0.7rem] leading-snug underline-offset-2 hover:underline ${p.featured ? "text-white/60" : "text-muted"}`}
-              >
-                Once issued, the plan cannot be cancelled or refunded after the free-look period.
-              </Link>
-            </div>
-          </Reveal>
-        ))}
+              <p className="text-[0.62rem] font-bold tracking-[0.16em] text-leaf uppercase">{p.type} plan</p>
+
+              <div className="mt-3 flex items-center gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#2f8f5b,#17663d)] text-gold shadow-[0_8px_18px_-8px_rgba(23,102,61,0.8)]">
+                  <Icon name={icon} className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-[1.05rem] leading-tight font-extrabold text-fg">{planLabel(p)}</h3>
+                  <p className="text-xs text-muted">{p.who}</p>
+                </div>
+              </div>
+
+              <div className="mt-4 rounded-xl bg-[#eef6f0] px-3.5 py-3 dark:bg-brand/15">
+                <span className="block text-[1.35rem] leading-none font-extrabold whitespace-nowrap text-fg tabular-nums">{p.price === null ? "Custom" : inr(p.price)}</span>
+                <span className="mt-1 block text-[0.62rem] font-semibold text-gold-600 dark:text-gold">{p.price === null ? "Pricing on request" : "+ GST (5%) · per year"}</span>
+              </div>
+
+              <ul className="mt-4 space-y-2.5 text-[0.78rem] leading-snug">
+                {planHighlights(p).map((h) => (
+                  <li key={h.label} className="flex items-start gap-2">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                      <Icon name="check" className="h-2.5 w-2.5" strokeWidth={3.4} />
+                    </span>
+                    <span className="text-muted">
+                      {h.value && <span className="font-bold text-fg">{h.value} </span>}
+                      {h.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto pt-5">
+                {p.price === null ? (
+                  <a
+                    href={`${company.whatsapp}?text=${encodeURIComponent("Hi, I'd like a custom plan for my family. Please share the options.")}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#0d4426,#5fa033)] py-3 text-sm font-bold text-white transition-[filter] hover:brightness-110"
+                  >
+                    Talk to us <Icon name="arrow" className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <Link
+                    href={`/plans/${planSlug(p)}`}
+                    className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-[filter] hover:brightness-110 ${
+                      p.featured ? "bg-[linear-gradient(90deg,#b98a17,#e8c35a)] text-brand-900" : "bg-[linear-gradient(90deg,#0d4426,#5fa033)] text-white"
+                    }`}
+                  >
+                    View details <Icon name="arrow" className="h-4 w-4" />
+                  </Link>
+                )}
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
-      <p className="mt-6 text-center text-sm text-muted">All plans are annual memberships. Terms &amp; conditions apply.</p>
+      <p className="mt-6 text-center text-xs text-muted md:text-sm">
+        All plans are annual memberships. Once issued, a plan cannot be cancelled or refunded after the free-look period.{" "}
+        <Link href="/cancellation-and-refund-policy" className="underline underline-offset-2 hover:text-fg">
+          Refund policy
+        </Link>
+      </p>
     </>
+  );
+}
+
+/** Home plans section: dark green band with the heading, cards rising over its bottom edge. */
+export function PlanShowcase({ className = "py-12 md:py-16" }: { className?: string }) {
+  return (
+    <section className={className}>
+      <div className="relative">
+        <div className="absolute inset-x-3 top-0 h-[19rem] overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#0d4426_0%,#0a2b19_60%,#123d24_100%)] md:inset-x-5 md:h-[21rem]">
+          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:48px_48px]" />
+          <span aria-hidden className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-leaf/25 blur-3xl" />
+          <span aria-hidden className="absolute -top-20 right-10 h-60 w-60 rounded-full bg-gold/10 blur-3xl" />
+        </div>
+        <div className="container-x relative pt-12 md:pt-14">
+          <div className="text-center text-white">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Annual membership plans
+            </span>
+            <h2 className="mt-4 text-3xl leading-tight font-extrabold md:text-[2.6rem]">
+              Choose the best plan for you &amp;{" "}
+              <span className="relative inline-block text-gold">
+                your family
+                <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full" fill="none">
+                  <path d="M3 10C50 3 120 2 197 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h2>
+          </div>
+          <div className="mt-10 md:mt-12">
+            <PlanCards />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

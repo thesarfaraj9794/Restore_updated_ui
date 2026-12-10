@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { faqs } from "@/lib/content";
-import { CompareTable, CTABanner, FAQ, PageHero, PlanCards, RefundNotice, SectionHeading } from "@/components/sections";
+import { CompareTable, CTABanner, FAQ, PageHero, PlanShowcase, RefundNotice, SectionHeading } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: "Health Plans",
@@ -17,12 +17,10 @@ export default function PlansPage() {
         lede="Choose a package for complete health, wellness and protection benefits — for yourself, your partner or the whole family."
       />
 
-      <section className="py-16 md:py-20">
+      <PlanShowcase className="pt-10 pb-6 md:pt-12" />
+      <section className="pb-16 md:pb-20">
         <div className="container-x">
-          <PlanCards />
-          <div className="mt-8">
-            <RefundNotice />
-          </div>
+          <RefundNotice />
         </div>
       </section>
 

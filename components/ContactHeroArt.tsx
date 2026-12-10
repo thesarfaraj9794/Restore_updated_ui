@@ -1,4 +1,4 @@
-import Icon from "./ui/Icon";
+import OrbitTiles from "./OrbitTiles";
 import type { IconName } from "@/lib/content";
 
 const C = {
@@ -14,14 +14,7 @@ const C = {
   line: "#cfe3d6",
 };
 
-/** Floating icon tiles around the illustration. */
-const tiles: { icon: IconName; pos: string; delay: string }[] = [
-  { icon: "heart", pos: "top-[24%] right-[9%]", delay: "" },
-  { icon: "flask", pos: "top-[44%] right-[4%]", delay: "care-float-delayed" },
-  { icon: "pill", pos: "bottom-[24%] left-[6%]", delay: "care-float-delayed" },
-  { icon: "file", pos: "top-[30%] left-[9%]", delay: "" },
-  { icon: "activity", pos: "bottom-[14%] right-[14%]", delay: "" },
-];
+const orbit: IconName[] = ["heart", "flask", "activity", "pill", "file"];
 
 /**
  * Contact hero illustration: a support agent with a headset stepping out of a phone held in
@@ -90,14 +83,8 @@ export default function ContactHeroArt() {
         </g>
       </svg>
 
-      {/* floating tiles */}
-      {tiles.map((t) => (
-        <span key={t.icon} className={`absolute ${t.pos}`}>
-          <span className={`care-float ${t.delay} flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-brand shadow-[0_10px_24px_-10px_rgba(10,43,25,0.45)] ring-1 ring-line md:h-14 md:w-14 dark:text-gold`}>
-            <Icon name={t.icon} className="h-5.5 w-5.5 md:h-6 md:w-6" />
-          </span>
-        </span>
-      ))}
+      {/* icon tiles orbiting along the ellipse */}
+      <OrbitTiles icons={orbit} />
     </div>
   );
 }

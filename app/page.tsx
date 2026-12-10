@@ -9,7 +9,7 @@ import {
   CTABanner,
   FAQ,
   Highlights,
-  PlanCards,
+  PlanShowcase,
   SectionHeading,
   ServiceCards,
   ServiceTiles,
@@ -94,18 +94,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Plans ---------- */}
-      <section className="py-16 md:py-20">
-        <div className="container-x">
-          <SectionHeading
-            center
-            eyebrow="Annual membership plans"
-            icon="award"
-            title="Comprehensive health & wellness plans"
-            lede="Choose a package to see its complete health, wellness and protection benefits."
-          />
-          <PlanCards />
-        </div>
-      </section>
+      <PlanShowcase />
 
       {/* ---------- Before / after ---------- */}
       <section className="bg-surface py-16 md:py-20">
