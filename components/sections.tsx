@@ -31,6 +31,7 @@ import {
   HospicashArt,
   LabTestArt,
   PharmacyArt,
+  FaqArt,
   SupportTeamArt,
   VirtualConsultArt,
 } from "./CareIllustrations";
@@ -508,37 +509,70 @@ export function Partners() {
 /*  FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 
+
 export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
   return (
-    <div className="grid gap-10 lg:grid-cols-12">
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+      {/* intro */}
       <Reveal className="lg:col-span-5">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand dark:text-gold"><Icon name="help" className="h-5 w-5" /></span>
-        <p className="mt-5 text-[0.7rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Support &amp; information</p>
-        <h2 className="mt-2 text-3xl font-extrabold text-fg md:text-[2.6rem] md:leading-[1.1]">Frequently asked questions</h2>
-        <p className="mt-4 leading-relaxed text-muted">Answers to common questions about Restore Health Services and our healthcare memberships.</p>
-        <div className="card mt-8 flex items-center gap-4 p-4">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold-600 dark:text-gold">
-            <Icon name="headset" className="h-5 w-5" />
+        <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">
+          <Icon name="help" className="h-3.5 w-3.5" /> Support &amp; information
+        </p>
+        <h2 className="mt-4 text-3xl leading-[1.12] font-extrabold text-fg md:text-[2.4rem]">
+          Frequently asked{" "}
+          <span className="relative inline-block text-brand dark:text-gold">
+            questions
+            <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2.5 left-0 h-3 w-full">
+              <path d="M3 10 C 50 2, 140 2, 197 8" fill="none" stroke="#d9a72e" strokeWidth="4" strokeLinecap="round" />
+            </svg>
           </span>
-          <div className="flex-1">
-            <p className="font-bold text-fg">Need more help?</p>
-            <p className="text-sm text-muted">Our team can help with your questions.</p>
+        </h2>
+        <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">
+          Answers to common questions about Restore Health Services and our memberships.
+        </p>
+
+        {/* compact help card with the illustration */}
+        <div className="mt-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-[#d4e8da] bg-gradient-to-br from-[#eef7f1] to-[#fbf5e6] p-3 pr-4 dark:border-white/10 dark:from-white/[0.06] dark:to-white/[0.03]">
+          <svg viewBox="0 0 160 110" className="care-float h-24 w-32 shrink-0 sm:h-28 sm:w-36" aria-hidden>
+            <FaqArt />
+          </svg>
+          <div className="min-w-0">
+            <p className="font-extrabold text-fg">Still have a question?</p>
+            <p className="mt-0.5 text-sm text-muted">Our care team replies quickly.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link href="/services/contact-us" className="rounded-full bg-brand px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-600">
+                Contact us
+              </Link>
+              <a
+                href={company.whatsapp}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#25d366] px-3.5 py-1.5 text-xs font-bold text-white transition-transform hover:scale-105"
+              >
+                <Icon name="whatsapp" className="h-3.5 w-3.5" /> WhatsApp
+              </a>
+            </div>
           </div>
-          <Link href="/services/contact-us" className="rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600">
-            Contact
-          </Link>
         </div>
       </Reveal>
-      <Reveal delay={120} className="card divide-y divide-line px-2 lg:col-span-7">
-        {items.map((f) => (
-          <details key={f.q} className="group px-4" name="faq">
-            <summary className="flex cursor-pointer items-center justify-between gap-4 py-5 font-bold text-fg">
-              {f.q}
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand transition-transform duration-300 group-open:rotate-180 dark:text-gold">
-                <Icon name="chevron-down" className="h-4 w-4" />
+
+      {/* questions */}
+      <Reveal delay={120} className="flex flex-col gap-2.5 lg:col-span-7">
+        {items.map((f, i) => (
+          <details
+            key={f.q}
+            name="faq"
+            open={i === 0}
+            className="group rounded-xl border border-line bg-surface transition-all duration-300 hover:border-brand/25 open:border-brand/30 open:bg-brand/[0.035] open:shadow-[0_16px_36px_-28px_rgba(10,43,25,0.55)] dark:open:bg-brand/15"
+          >
+            <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 [&::-webkit-details-marker]:hidden">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-[0.7rem] font-extrabold text-brand transition-colors duration-300 group-open:bg-brand group-open:text-gold dark:text-gold">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 flex-1 text-[0.95rem] font-bold text-fg">{f.q}</span>
+              <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-brand transition-all duration-300 group-open:border-gold group-open:bg-gold group-open:text-brand-900 dark:text-gold">
+                <Icon name="x" className="h-3.5 w-3.5 rotate-45 transition-transform duration-300 group-open:rotate-0" strokeWidth={2.6} />
               </span>
             </summary>
-            <p className="pb-5 leading-relaxed text-muted">{f.a}</p>
+            <p className="px-4 pb-4 pl-14 text-sm leading-relaxed text-muted">{f.a}</p>
           </details>
         ))}
       </Reveal>
