@@ -2,7 +2,6 @@ import AppBanner from "@/components/AppBanner";
 import CareMarquee from "@/components/CareMarquee";
 import HomeHero, { FeaturedCards } from "@/components/HomeHero";
 import LeafCelebration from "@/components/LeafCelebration";
-import PartnersFlip from "@/components/PartnersFlip";
 import PartnersIntro from "@/components/PartnersIntro";
 import Button from "@/components/ui/Button";
 import {
@@ -54,11 +53,10 @@ export default function Home() {
         </div>
 
         {/* ---------- Partners — under the service tiles ---------- */}
-        <div className="mt-12 md:mt-16">
+        <div className="mt-12 overflow-x-clip md:mt-16">
           <div className="container-x">
             <PartnersIntro />
           </div>
-          <PartnersFlip />
         </div>
       </section>
 
