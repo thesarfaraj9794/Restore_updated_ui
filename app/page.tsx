@@ -4,6 +4,8 @@ import HomeHero, { FeaturedCards } from "@/components/HomeHero";
 import LeafCelebration from "@/components/LeafCelebration";
 import PartnersFlip from "@/components/PartnersFlip";
 import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import { partners } from "@/lib/content";
 import {
   BeforeAfter,
   CTABanner,
@@ -55,13 +57,46 @@ export default function Home() {
         {/* ---------- Partners — under the service tiles ---------- */}
         <div className="mt-12 md:mt-16">
           <div className="container-x">
-            <SectionHeading
-              center
-              eyebrow="A connected care network"
-              icon="users"
-              title="Our partner companies"
-              lede="Bringing healthcare services together through a trusted network of partners."
-            />
+            <div className="mb-8 grid items-end gap-6 md:mb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+              <div>
+                <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">
+                  <Icon name="users" className="h-3.5 w-3.5" /> A connected care network
+                </p>
+                <h2 className="mt-4 text-4xl leading-[1.08] font-extrabold text-fg md:text-5xl">
+                  Our partner{" "}
+                  <span className="relative inline-block text-brand dark:text-gold">
+                    companies
+                    <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3.5 w-full">
+                      <path d="M3 10 C 50 2, 140 2, 197 8" fill="none" stroke="#d9a72e" strokeWidth="4" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </h2>
+              </div>
+              <div className="lg:border-l lg:border-line lg:pl-10">
+                <p className="text-lg leading-relaxed text-muted">
+                  Bringing healthcare services together through a trusted network of partners.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <p className="leading-tight">
+                    <span className="block text-2xl font-extrabold text-brand dark:text-gold">{partners.length}+</span>
+                    <span className="text-xs font-semibold text-muted">Trusted partners</span>
+                  </p>
+                  <span className="hidden h-9 w-px bg-line sm:block" />
+                  <p className="leading-tight">
+                    <span className="block text-2xl font-extrabold text-brand dark:text-gold">10,000+</span>
+                    <span className="text-xs font-semibold text-muted">Providers nationwide</span>
+                  </p>
+                  <span className="hidden h-9 w-px bg-line sm:block" />
+                  <ul className="flex flex-wrap gap-2">
+                    {[...new Set(partners.map((p) => p.kind))].map((k) => (
+                      <li key={k} className="rounded-full bg-brand/8 px-3 py-1 text-xs font-semibold text-brand dark:bg-white/10 dark:text-gold">
+                        {k}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
           <PartnersFlip />
         </div>
