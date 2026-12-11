@@ -4,7 +4,6 @@ import {
   allServiceLinks,
   beforeAfter,
   company,
-  comparison,
   faqs as allFaqs,
   highlights,
   howItWorks,
@@ -16,12 +15,14 @@ import {
   plans,
   stats,
   whyChoose,
-  type Avail,
   type IconName,
   type Plan,
   planLabel,
 } from "@/lib/content";
 import Icon from "./ui/Icon";
+import CompareTable from "./CompareTable";
+
+export { CompareTable };
 import Button from "./ui/Button";
 import { Counter, Reveal } from "./ui/motion";
 import {
@@ -442,48 +443,6 @@ export function BeforeAfter() {
 /* ------------------------------------------------------------------ */
 /*  Why choose + comparison table                                       */
 /* ------------------------------------------------------------------ */
-
-function Mark({ v }: { v: Avail }) {
-  const map = {
-    yes: { icon: "check" as const, cls: "bg-brand/12 text-brand dark:bg-brand/30 dark:text-gold", label: "Available" },
-    partial: { icon: "minus" as const, cls: "bg-gold/20 text-gold-600 dark:text-gold", label: "Partially available" },
-    no: { icon: "x" as const, cls: "bg-subtle text-muted", label: "Not available" },
-  }[v];
-  return (
-    <span role="img" aria-label={map.label} className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full ${map.cls}`}>
-      <Icon name={map.icon} className="h-4 w-4" strokeWidth={2.6} />
-    </span>
-  );
-}
-
-export function CompareTable() {
-  return (
-    <div className="card overflow-hidden">
-      <div className="grid grid-cols-[minmax(0,1fr)_4.75rem_4.75rem] items-end gap-2 border-b border-line bg-subtle px-4 py-4 sm:grid-cols-[minmax(0,1fr)_7rem_7rem] sm:px-5">
-        <div>
-          <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Compare</p>
-          <p className="font-bold text-fg">Healthcare benefits</p>
-        </div>
-        <p className="text-center text-[0.65rem] font-extrabold tracking-wide text-brand uppercase sm:text-xs sm:tracking-wider dark:text-gold">Restore</p>
-        <p className="text-center text-[0.65rem] font-extrabold tracking-normal text-muted uppercase sm:text-xs sm:tracking-wider">Traditional</p>
-      </div>
-      <ul>
-        {comparison.map((r) => (
-          <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_4.75rem_4.75rem] items-center gap-2 border-b border-line px-4 py-3.5 text-sm text-fg last:border-0 sm:grid-cols-[minmax(0,1fr)_7rem_7rem] sm:px-5">
-            {r.label}
-            <Mark v={r.restore} />
-            <Mark v={r.traditional} />
-          </li>
-        ))}
-      </ul>
-      <div className="flex flex-wrap gap-x-5 gap-y-1 border-t border-line px-5 py-3 text-xs text-muted">
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand" /> Available</span>
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-gold" /> Partially available</span>
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-muted/50" /> Not available</span>
-      </div>
-    </div>
-  );
-}
 
 export function WhyChoose() {
   return (
