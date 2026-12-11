@@ -21,6 +21,7 @@ import {
 import Icon from "./ui/Icon";
 import CompareTable from "./CompareTable";
 import BeforeAfterArt from "./BeforeAfterArt";
+import FaqCallArt from "./FaqCallArt";
 
 export { CompareTable };
 import Button from "./ui/Button";
@@ -31,7 +32,6 @@ import {
   HospicashArt,
   LabTestArt,
   PharmacyArt,
-  FaqArt,
   SupportTeamArt,
   VirtualConsultArt,
 } from "./CareIllustrations";
@@ -533,9 +533,7 @@ export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
 
         {/* compact help card with the illustration */}
         <div className="mt-6 flex items-center gap-4 overflow-hidden rounded-2xl border border-[#d4e8da] bg-gradient-to-br from-[#eef7f1] to-[#fbf5e6] p-3 pr-4 dark:border-white/10 dark:from-white/[0.06] dark:to-white/[0.03]">
-          <svg viewBox="0 0 160 110" className="care-float h-24 w-32 shrink-0 sm:h-28 sm:w-36" aria-hidden>
-            <FaqArt />
-          </svg>
+          <FaqCallArt className="h-28 w-36 shrink-0 sm:h-32 sm:w-44" />
           <div className="min-w-0">
             <p className="font-extrabold text-fg">Still have a question?</p>
             <p className="mt-0.5 text-sm text-muted">Our care team replies quickly.</p>
