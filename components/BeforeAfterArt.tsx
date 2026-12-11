@@ -519,9 +519,16 @@ export default function BeforeAfterArt() {
           <article
             key={c.after.title}
             data-ba-card
-            className="group relative overflow-hidden rounded-[1.6rem] border border-line bg-surface p-3 shadow-[0_20px_45px_-32px_rgba(10,43,25,0.45)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(10,43,25,0.55)] sm:p-4"
+            className="group relative overflow-hidden rounded-[1.6rem] bg-line p-[2px] shadow-[0_20px_45px_-32px_rgba(10,43,25,0.45)] transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(10,43,25,0.55)]"
           >
-            <div className="grid items-stretch gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            {/* rotating gradient — only a 2px rim of it shows around the card */}
+            <span
+              data-ba-spin
+              aria-hidden
+              style={{ animationDuration: "6s", animationDelay: `${-i * 1.5}s` }}
+              className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 animate-spin bg-[conic-gradient(from_0deg,transparent_0deg,transparent_120deg,#d9a72e_165deg,#f5d77a_180deg,transparent_215deg,transparent_300deg,#5fa033_340deg,#17663d_355deg,transparent_360deg)] opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+            />
+            <div className="relative grid items-stretch gap-3 rounded-[calc(1.6rem-2px)] bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:p-4">
               {/* before */}
               <div className="flex flex-col rounded-2xl bg-subtle p-4">
                 <div className="flex items-start justify-between gap-3">
