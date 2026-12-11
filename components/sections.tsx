@@ -5,7 +5,6 @@ import {
   company,
   faqs as allFaqs,
   highlights,
-  howItWorks,
   inr,
   partners,
   planPerks,
@@ -22,6 +21,7 @@ import Icon from "./ui/Icon";
 import CompareTable from "./CompareTable";
 import BeforeAfterArt from "./BeforeAfterArt";
 import FaqCallArt from "./FaqCallArt";
+import StepsFlow from "./StepsFlow";
 
 export { CompareTable };
 import Button from "./ui/Button";
@@ -453,20 +453,8 @@ export function WhyChoose() {
 /*  How it works                                                        */
 /* ------------------------------------------------------------------ */
 
-export function Steps({ items = howItWorks }: { items?: { title: string; body: string }[] }) {
-  return (
-    <ol className={`grid gap-4 sm:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-      {items.map((s, i) => (
-        <Reveal as="li" key={s.title} delay={i * 80} className="depth-card card relative flex gap-4 p-5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-extrabold text-white">{i + 1}</span>
-          <div>
-            <h3 className="font-bold text-fg">{s.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{s.body}</p>
-          </div>
-        </Reveal>
-      ))}
-    </ol>
-  );
+export function Steps({ items }: { items?: { title: string; body: string }[] }) {
+  return <StepsFlow items={items} />;
 }
 
 /* ------------------------------------------------------------------ */
