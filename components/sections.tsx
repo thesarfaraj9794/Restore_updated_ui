@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   allServiceLinks,
-  beforeAfter,
   company,
   faqs as allFaqs,
   highlights,
@@ -21,6 +20,7 @@ import {
 } from "@/lib/content";
 import Icon from "./ui/Icon";
 import CompareTable from "./CompareTable";
+import BeforeAfterArt from "./BeforeAfterArt";
 
 export { CompareTable };
 import Button from "./ui/Button";
@@ -411,33 +411,7 @@ export function PlanShowcase({ className = "py-12 md:py-16" }: { className?: str
 /* ------------------------------------------------------------------ */
 
 export function BeforeAfter() {
-  return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      {beforeAfter.map((c, i) => (
-        <Reveal key={c.after.title} delay={(i % 2) * 90} className="card p-4 md:p-5">
-          <div className="mb-4 flex items-center gap-3 border-b border-line pb-4">
-            <IconBadge name={c.icon} className="h-10 w-10" />
-            <div>
-              <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold-600 uppercase dark:text-gold">Comparison 0{i + 1}</p>
-              <p className="text-sm font-bold text-fg">Care, with RESTORE</p>
-            </div>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-subtle p-4">
-              <span className="rounded-full bg-line px-2.5 py-1 text-[0.62rem] font-bold tracking-wider text-muted uppercase">Before</span>
-              <h3 className="mt-3 font-bold text-fg/70 line-through decoration-muted/50">{c.before.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.before.body}</p>
-            </div>
-            <div className="rounded-2xl border border-brand/25 bg-brand/[0.06] p-4 dark:bg-brand/15">
-              <span className="rounded-full bg-brand px-2.5 py-1 text-[0.62rem] font-bold tracking-wider text-white uppercase">With RESTORE</span>
-              <h3 className="mt-3 font-bold text-brand dark:text-gold">{c.after.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-fg/75">{c.after.body}</p>
-            </div>
-          </div>
-        </Reveal>
-      ))}
-    </div>
-  );
+  return <BeforeAfterArt />;
 }
 
 /* ------------------------------------------------------------------ */
