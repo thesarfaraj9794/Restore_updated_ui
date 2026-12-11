@@ -99,13 +99,6 @@ export default function Home() {
       {/* ---------- Before / after ---------- */}
       <section className="bg-surface py-16 md:py-20">
         <div className="container-x">
-          <SectionHeading
-            center
-            eyebrow="Before & after RESTORE"
-            icon="activity"
-            title="Healthcare is hard. It shouldn't be."
-            lede="You don't wake up wanting healthcare — you wake up wanting peace of mind. Here's the gap between how care usually feels and how RESTORE changes it."
-          />
           <BeforeAfter />
         </div>
       </section>
