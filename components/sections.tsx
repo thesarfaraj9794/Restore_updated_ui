@@ -589,102 +589,72 @@ export function CTABanner({
     0,
     words.findIndex((w) => /health|care|cover|plan|family/i.test(w)),
   );
-  const chips: { icon: IconName; label: string }[] = [
-    { icon: "headset", label: "Real people, quick replies" },
-    { icon: "shield", label: "Trusted cover partners" },
-    { icon: "star", label: "Loved by families" },
-  ];
-
   return (
-    <Reveal className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-900 via-brand-700 to-brand-600 text-white shadow-[0_30px_60px_-30px_rgba(10,43,25,0.6)]">
+    <Reveal className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-brand-900 via-brand-700 to-brand-600 text-white shadow-[0_24px_50px_-30px_rgba(10,43,25,0.6)]">
       {/* decor */}
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]"
       />
-      <div aria-hidden className="absolute -top-28 -left-20 h-72 w-72 rounded-full bg-leaf/25 blur-3xl" />
-      <div aria-hidden className="absolute -right-16 -bottom-24 h-80 w-80 rounded-full bg-gold/20 blur-3xl" />
+      <div aria-hidden className="absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
 
-      <div className="relative grid items-center gap-8 px-6 py-10 md:px-12 md:py-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1.5 text-[0.68rem] font-bold tracking-[0.16em] text-gold uppercase">
-            <Icon name="heart" className="h-3.5 w-3.5" /> {eyebrow}
-          </p>
-          <h2 className="mt-4 max-w-2xl text-3xl leading-[1.12] font-extrabold md:text-[2.6rem]">
-            {words.map((w, i) =>
-              i === keyIndex ? (
-                <span key={i} className="relative inline-block text-gold">
-                  {w}
-                  <svg aria-hidden viewBox="0 0 120 12" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-2.5 w-full text-gold/70">
-                    <path d="M2 9 C 30 2, 80 2, 118 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                  </svg>
-                  {i < words.length - 1 ? " " : ""}
-                </span>
-              ) : (
-                <span key={i}>{w}{i < words.length - 1 ? " " : ""}</span>
-              ),
-            )}
-          </h2>
-          <p className="mt-4 max-w-xl text-white/80 md:text-lg">{body}</p>
-
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {chips.map((c) => (
-              <li
-                key={c.label}
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-xs font-semibold text-white/90 ring-1 ring-white/15 backdrop-blur-sm"
-              >
-                <Icon name={c.icon} className="h-4 w-4 text-gold" /> {c.label}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href={primary.href} variant="gold" icon="arrow">
-              {primary.label}
-            </Button>
-            {whatsapp && (
-              <Button href={company.whatsapp} variant="whatsapp" icon="whatsapp">
-                Chat With Us On WhatsApp
-              </Button>
-            )}
-            <a
-              href={company.phoneHref}
-              className="group inline-flex items-center gap-3 rounded-full px-2 py-1.5 text-sm font-semibold text-white/90 transition-colors hover:text-white"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition-colors group-hover:border-gold group-hover:bg-gold/15">
-                <Icon name="phone" className="h-4 w-4 text-gold" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[0.68rem] font-medium tracking-wide text-white/60 uppercase">Call us</span>
-                {company.phone}
-              </span>
-            </a>
-          </div>
-        </div>
-
-        {/* illustration panel */}
-        <div className="relative mx-auto hidden w-full max-w-sm md:block">
-          <div className="care-float relative aspect-[16/12] overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-[#f3f8ec] to-[#fdf6e3] ring-4 ring-white/15">
-            <svg viewBox="0 0 160 110" className="absolute inset-0 h-full w-full p-4" aria-hidden>
+      <div className="relative grid items-center gap-6 px-6 py-7 md:grid-cols-[auto_minmax(0,1fr)] md:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8 lg:py-8">
+        {/* small illustration */}
+        <div className="relative hidden w-40 shrink-0 md:block lg:w-44">
+          <div className="care-float aspect-[16/11] overflow-hidden rounded-2xl bg-gradient-to-br from-[#f3f8ec] to-[#fdf6e3] ring-4 ring-white/10">
+            <svg viewBox="0 0 160 110" className="h-full w-full p-1.5" aria-hidden>
               <SupportTeamArt />
             </svg>
           </div>
-          <div className="absolute -top-4 -left-5 flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-xs font-bold text-brand-900 shadow-xl">
-            <span className="relative flex h-2.5 w-2.5">
+          <span className="absolute -top-2.5 -left-2.5 flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[0.62rem] font-bold text-brand-900 shadow-lg">
+            <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-leaf" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-leaf" />
             </span>
-            We&apos;re online
-          </div>
-          <div className="care-float-delayed absolute -right-4 -bottom-5 flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-xl">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold/20 text-gold-600">
-              <Icon name="shield" className="h-4.5 w-4.5" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-sm font-extrabold text-brand-900">Health cover</span>
-              <span className="block text-[0.7rem] font-medium text-muted">for you &amp; family</span>
-            </span>
-          </div>
+            Online
+          </span>
+        </div>
+
+        {/* text */}
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 text-[0.65rem] font-bold tracking-[0.16em] text-gold uppercase">
+            <Icon name="heart" className="h-3.5 w-3.5" /> {eyebrow}
+          </p>
+          <h2 className="mt-2 text-2xl leading-tight font-extrabold md:text-[1.9rem]">
+            {words.map((w, i) =>
+              i === keyIndex ? (
+                <span key={i} className="text-gold">
+                  {w}
+                  {i < words.length - 1 ? " " : ""}
+                </span>
+              ) : (
+                <span key={i}>
+                  {w}
+                  {i < words.length - 1 ? " " : ""}
+                </span>
+              ),
+            )}
+          </h2>
+          <p className="mt-2 text-sm text-white/75 md:text-[0.95rem]">{body}</p>
+        </div>
+
+        {/* actions */}
+        <div className="flex flex-wrap items-center gap-3 md:col-span-2 lg:col-span-1 lg:flex-col lg:items-stretch">
+          <Button href={primary.href} variant="gold">
+            {primary.label}
+          </Button>
+          {whatsapp && (
+            <Button href={company.whatsapp} variant="whatsapp" icon="whatsapp">
+              WhatsApp us
+            </Button>
+          )}
+          <a
+            href={company.phoneHref}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm font-semibold text-white/90 transition-colors hover:border-gold hover:text-white"
+          >
+            <Icon name="phone" className="h-4 w-4 text-gold" />
+            {company.phone}
+          </a>
         </div>
       </div>
     </Reveal>
