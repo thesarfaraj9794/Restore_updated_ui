@@ -188,7 +188,7 @@ export default function Header() {
             )}
             <li>
               <Link href="/services/contact-us" className={linkCls(pathname === "/services/contact-us")}>
-                Contact
+                Contact Us
                 {pathname === "/services/contact-us" && <span className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-brand dark:bg-gold" />}
               </Link>
             </li>
@@ -214,7 +214,7 @@ export default function Header() {
           <div className="space-y-5 p-4">
             {menu && <SearchBox onNavigate={() => setMenu(false)} />}
             <nav aria-label="Mobile" className="grid">
-              {[...nav.filter((n) => !n.dropdown), { label: "Contact", href: "/services/contact-us" }].map((n) => (
+              {[...nav.filter((n) => !n.dropdown), { label: "Contact Us", href: "/services/contact-us" }].map((n) => (
                 <Link key={n.href} href={n.href} className="border-b border-line py-3 font-semibold" tabIndex={menu ? 0 : -1}>
                   {n.label}
                 </Link>
