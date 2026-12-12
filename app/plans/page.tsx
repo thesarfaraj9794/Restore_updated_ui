@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { faqs } from "@/lib/content";
+import PlansVisual from "@/components/PlansVisual";
 import { CompareTable, CTABanner, FAQ, PageHero, PlanShowcase, RefundNotice, SectionHeading } from "@/components/sections";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function PlansPage() {
         eyebrow="Annual membership plans"
         title="Comprehensive health & wellness plans"
         lede="Choose a package for complete health, wellness and protection benefits — for yourself, your partner or the whole family."
+        aside={<PlansVisual />}
       />
 
       <PlanShowcase className="pt-10 pb-6 md:pt-12" />
