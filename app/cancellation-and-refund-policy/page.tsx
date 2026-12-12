@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import RefundVisual from "@/components/RefundVisual";
 
 export const metadata: Metadata = { title: "Cancellation & Refund Policy" };
 
@@ -10,11 +11,15 @@ export default function Page() {
       updated="1 December 2026"
       intro="Please read this policy carefully before purchasing or activating any plan or policy."
       note="We advise our clients to go through the terms and conditions of the membership before making any payment."
-      glance={[
-        { icon: "wallet", title: "No refunds", body: "Non-refundable after the free-look period.", tone: "warn" },
-        { icon: "x", title: "No cancellation", body: "Can't be cancelled after the free-look period.", tone: "warn" },
-        { icon: "headset", title: "Ask us first", body: "Our team will help you choose.", tone: "ok" },
-      ]}
+      visual={
+        <RefundVisual
+          items={[
+            { icon: "wallet", title: "No refunds", body: "Non-refundable after the free-look period.", tone: "warn" },
+            { icon: "x", title: "No cancellation", body: "Can't be cancelled after the free-look period.", tone: "warn" },
+            { icon: "headset", title: "Ask us first", body: "Our team will help you choose.", tone: "ok" },
+          ]}
+        />
+      }
       sections={[
         { icon: "wallet", h: "No refund after issuance & free-look period", p: ["Once a policy has been issued, the premium paid is non-refundable after the free-look period."] },
         { icon: "x", h: "No cancellation after issuance & free-look period", p: ["Once a policy has been issued successfully, it cannot be cancelled after the free-look period."] },
