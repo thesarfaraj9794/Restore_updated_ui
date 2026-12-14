@@ -230,15 +230,14 @@ export function BloodIcon({ name, className = "h-6 w-6" }: { name: BloodIconName
 }
 
 /* ================================================================== */
-/* Hero — booked → home visit → sample → lab → report                  */
+/* Hero — live tracking card + report preview                          */
 /* ================================================================== */
 
-const STAGES = [
-  { text: "Test booked", icon: "calendar" },
-  { text: "Phlebotomist at your door", icon: "home" },
-  { text: "Sample collected · sealed kit", icon: "flask" },
-  { text: "Analysing at partner lab", icon: "activity" },
-  { text: "Report ready on your phone", icon: "check" },
+const TRACK = [
+  { icon: "calendar", label: "Booked" },
+  { icon: "home", label: "Sample collected" },
+  { icon: "flask", label: "At the lab" },
+  { icon: "file", label: "Report ready" },
 ] as const;
 
 const REPORT = [
@@ -249,212 +248,133 @@ const REPORT = [
 
 export function BloodHeroVisual() {
   const root = useLoop<HTMLDivElement>((tl, q) => {
-    const text = q("[data-st-text]")[0] as HTMLElement;
-    const icons = q("[data-st-icon]") as HTMLElement[];
-    const stage = (i: number) => () => {
-      text.textContent = STAGES[i].text;
-      icons.forEach((el, k) => el.classList.toggle("hidden", k !== i));
+    const steps = q("[data-trk]") as HTMLElement[];
+    const status = q("[data-trk-status]")[0] as HTMLElement;
+    const mark = (i: number) => () => {
+      steps.forEach((s, k) => {
+        s.toggleAttribute("data-done", k < i || (i === TRACK.length - 1 && k === i));
+        s.toggleAttribute("data-now", k === i && i < TRACK.length - 1);
+      });
+      status.textContent = TRACK[i].label;
     };
 
-    tl.call(stage(0))
-      .set("[data-ph]", { x: -60, autoAlpha: 1 })
-      .set("[data-door]", { scaleX: 1, transformOrigin: "0% 50%" })
-      .set("[data-tube]", { x: 0, y: 0, autoAlpha: 1 })
-      .set("[data-liq]", { scaleY: 0, transformOrigin: "50% 100%" })
-      .set("[data-cap]", { y: -26, autoAlpha: 0 })
-      .set("[data-fall]", { y: -40, autoAlpha: 0 })
-      .set("[data-bar]", { scaleY: 0.2, transformOrigin: "50% 100%" })
+    tl.call(mark(0))
+      .set("[data-trk-fill]", { scaleX: 0, transformOrigin: "0% 50%" })
       .set("[data-row-fill]", { scaleX: 0, transformOrigin: "0% 50%" })
       .set("[data-ok]", { scale: 0, autoAlpha: 0 })
-      .set("[data-phone]", { y: 20, autoAlpha: 0 })
-      .fromTo("[data-cal]", { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "back.out(3)" })
-      .to("[data-cal]", { autoAlpha: 0, y: -10, duration: 0.3 }, "+=0.5")
-
-      // home visit
-      .call(stage(1))
-      .to("[data-ph]", { x: 0, duration: 1.4, ease: "power1.inOut" })
-      .fromTo("[data-ph-leg='1']", { rotation: 18 }, { rotation: -18, svgOrigin: "0 -16", duration: 0.28, yoyo: true, repeat: 4, ease: "sine.inOut" }, "<")
-      .fromTo("[data-ph-leg='2']", { rotation: -18 }, { rotation: 18, svgOrigin: "0 -16", duration: 0.28, yoyo: true, repeat: 4, ease: "sine.inOut" }, "<")
-      .to("[data-door]", { scaleX: 0.15, duration: 0.45, ease: "power2.inOut" })
-
-      // sample collected
-      .call(stage(2))
-      .to("[data-fall]", { y: 0, autoAlpha: 1, duration: 0.5, ease: "power2.in" })
-      .to("[data-fall]", { autoAlpha: 0, duration: 0.1 })
-      .to("[data-liq]", { scaleY: 1, duration: 0.8, ease: "power1.inOut" }, "<")
-      .to("[data-cap]", { y: 0, autoAlpha: 1, duration: 0.4, ease: "bounce.out" })
-      .to("[data-door]", { scaleX: 1, duration: 0.4 }, "<")
-      .to("[data-ph]", { autoAlpha: 0, duration: 0.3 }, "<")
-
-      // lab
-      .call(stage(3))
-      .to("[data-tube]", { x: 160, y: -6, duration: 0.9, ease: "power2.inOut" })
-      .to("[data-tube]", { y: 50, duration: 0.5, ease: "power2.in" })
-      .to("[data-rotor]", { rotation: 1080, svgOrigin: "306 176", duration: 1.8, ease: "power2.inOut" })
-      .to("[data-bar]", { scaleY: 1, duration: 0.35, stagger: { each: 0.08, yoyo: true, repeat: 3 } }, "<")
-      .to("[data-led]", { autoAlpha: 0.2, duration: 0.15, yoyo: true, repeat: 9 }, "<")
-
-      // report
-      .call(stage(4))
-      .to("[data-phone]", { y: 0, autoAlpha: 1, duration: 0.5, ease: "back.out(2)" })
-      .to("[data-row-fill]", { scaleX: (i) => REPORT[i].to, duration: 0.8, stagger: 0.15, ease: "power3.out" }, "<")
+      .set("[data-report]", { autoAlpha: 0.55 });
+    TRACK.slice(1).forEach((_, i) => {
+      tl.to("[data-trk-fill]", { scaleX: (i + 1) / (TRACK.length - 1), duration: 0.9, ease: "power2.inOut" }, "+=0.7").call(mark(i + 1));
+    });
+    tl.to("[data-report]", { autoAlpha: 1, duration: 0.4 })
+      .to("[data-row-fill]", { scaleX: (i) => REPORT[i].to, duration: 0.9, stagger: 0.15, ease: "power3.out" }, "<")
       .to("[data-ok]", { scale: 1, autoAlpha: 1, duration: 0.35, stagger: 0.15, ease: "back.out(3)" }, "<0.5")
-      .to({}, { duration: 2 })
-      .to("[data-phone]", { autoAlpha: 0, duration: 0.3 });
-  }, 0.4);
+      .to({}, { duration: 2.4 });
+  }, 0.3);
 
   return (
-    <div ref={root} className="relative mx-auto w-full max-w-[36rem]">
-      <div className="rounded-[2.4rem] border border-line bg-surface p-2.5 shadow-[var(--shadow-lift)]">
-        {/* scene */}
-        <div className="relative overflow-hidden rounded-[1.9rem]">
-          <svg viewBox="0 0 400 250" className="block h-auto w-full" role="img" aria-label="A phlebotomist collects a blood sample at home, it is analysed at a lab and the report reaches your phone">
-            <defs>
-              <linearGradient id="bt-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#f3f8f4" />
-                <stop offset="1" stopColor="#dcebe0" />
-              </linearGradient>
-              <clipPath id="bt-tube-clip">
-                <path d="M190 96 V164 a10 10 0 0 0 20 0 V96 Z" />
-              </clipPath>
-            </defs>
-            <rect width="400" height="250" fill="url(#bt-sky)" />
-            {/* soft blobs */}
-            <circle cx="200" cy="120" r="70" fill={C.blood} opacity="0.05" />
-            <circle cx="60" cy="50" r="26" fill={C.goldLight} opacity="0.5" />
-            {/* floor */}
-            <rect y="204" width="400" height="46" fill="#cfe3d5" />
-            <path d="M0 204 H400" stroke="#b9d4c1" strokeWidth="2" />
-
-            {/* house */}
-            <g>
-              <path d="M14 116 L66 74 L118 116 Z" fill={C.green} />
-              <rect x="24" y="114" width="84" height="90" fill="#fff" stroke={C.line} />
-              <rect x="34" y="130" width="18" height="16" rx="2" fill={C.glass} />
-              <rect x="80" y="130" width="18" height="16" rx="2" fill={C.glass} />
-              <rect x="54" y="156" width="26" height="48" fill={C.night} />
-              <rect data-door x="54" y="156" width="26" height="48" fill="#b8871d" />
-              <circle cx="75" cy="181" r="1.6" fill={C.night} />
-              <g data-cal>
-                <rect x="88" y="78" width="30" height="28" rx="5" fill="#fff" stroke={C.green} strokeWidth="2" />
-                <rect x="88" y="78" width="30" height="8" rx="4" fill={C.green} />
-                <path d="M96 96l4 4 8-8" fill="none" stroke={C.green} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-              </g>
-            </g>
-
-            {/* phlebotomist */}
-            <g data-ph>
-              <g transform="translate(100 204)">
-                <line data-ph-leg="1" x1="0" y1="-16" x2="-2" y2="0" stroke={C.ink} strokeWidth="4" strokeLinecap="round" />
-                <line data-ph-leg="2" x1="0" y1="-16" x2="2" y2="0" stroke="#33463c" strokeWidth="4" strokeLinecap="round" />
-                <path d="M-8 -14 V-30 a8 8 0 0 1 16 0 V-14 Z" fill="#fff" stroke={C.line} />
-                <path d="M0 -36 V-22" stroke={C.leaf} strokeWidth="1.6" />
-                <circle cx="0" cy="-42" r="6" fill={C.skin} />
-                <path d="M-6 -43 a6 6 0 0 1 12 0 q-6 -3 -12 0z" fill={C.hair} />
-                <rect x="-6.5" y="-48.5" width="13" height="4" rx="2" fill={C.leafLight} />
-                {/* kit */}
-                <rect x="8" y="-20" width="12" height="10" rx="2" fill="#fff" stroke={C.blood} strokeWidth="1.4" />
-                <path d="M14 -17.5v5M11.5 -15h5" stroke={C.blood} strokeWidth="1.4" />
-              </g>
-            </g>
-
-            {/* falling drop */}
-            <g data-fall transform="translate(200 84)">
-              <path d={DROP} fill={C.blood} />
-            </g>
-
-            {/* tube */}
-            <g data-tube>
-              <g clipPath="url(#bt-tube-clip)">
-                <rect data-liq x="188" y="110" width="24" height="70" fill={C.blood} />
-                <rect x="194" y="112" width="3" height="54" fill="#fff" opacity="0.3" />
-              </g>
-              <path d="M190 96 V164 a10 10 0 0 0 20 0 V96" fill="none" stroke={C.ink} strokeOpacity="0.6" strokeWidth="2" />
-              <rect x="191" y="128" width="18" height="18" rx="2" fill="#fff" opacity="0.92" />
-              <path d="M194 133h12M194 137h12M194 141h7" stroke={C.line} strokeWidth="1.4" strokeLinecap="round" />
-              <rect data-cap x="186" y="88" width="28" height="11" rx="3" fill={C.green} />
-            </g>
-
-            {/* analyser (drawn after the tube so the tube slides in behind it) */}
-            <g>
-              <rect x="262" y="96" width="126" height="108" rx="12" fill="#fff" stroke={C.line} strokeWidth="1.5" />
-              <rect x="272" y="106" width="70" height="42" rx="6" fill={C.night} />
-              {[0, 1, 2, 3, 4].map((i) => (
-                <rect key={i} data-bar x={280 + i * 12} y="114" width="7" height="28" rx="2" fill={i === 2 ? C.gold : C.leafLight} />
-              ))}
-              <rect x="352" y="104" width="28" height="44" rx="5" fill="#eef4f0" stroke={C.line} />
-              <rect x="358" y="100" width="16" height="6" rx="2" fill={C.ink} />
-              <circle data-led cx="366" cy="160" r="4" fill={C.leaf} />
-              <g data-rotor>
-                <circle cx="306" cy="176" r="16" fill="#eef4f0" stroke={C.line} />
-                {[0, 60, 120, 180, 240, 300].map((a) => (
-                  <circle
-                    key={a}
-                    cx={306 + Math.cos((a * Math.PI) / 180) * 10}
-                    cy={176 + Math.sin((a * Math.PI) / 180) * 10}
-                    r="2.6"
-                    fill={a === 0 ? C.blood : C.line}
-                  />
-                ))}
-              </g>
-              <text x="325" y="198" fontSize="7" fontWeight="800" fill={C.green} letterSpacing="0.6">
-                LAB
-              </text>
-            </g>
-
-            {/* phone with report */}
-            <g data-phone>
-              <rect x="300" y="20" width="62" height="64" rx="10" fill={C.night} />
-              <rect x="305" y="26" width="52" height="52" rx="6" fill="#fff" />
-              <circle cx="317" cy="38" r="6" fill={C.leaf} />
-              <path d="M314.3 38.2l2 2 3.8-3.9" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M327 35h24M327 41h16M311 52h40M311 59h32M311 66h36" stroke={C.line} strokeWidth="3" strokeLinecap="round" />
-            </g>
-          </svg>
-
-          {/* status + chip */}
-          <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-            <span
-              aria-live="polite"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-900/90 px-3 py-1.5 text-[0.7rem] font-bold text-white shadow-lg backdrop-blur"
-            >
-              {STAGES.map((s, i) => (
-                <span key={s.text} data-st-icon className={i === 4 ? "" : "hidden"}>
-                  <Icon name={s.icon} className="h-3.5 w-3.5 text-gold" />
-                </span>
-              ))}
-              <span data-st-text>{STAGES[4].text}</span>
+    <div ref={root} className="relative mx-auto w-full max-w-[34rem] py-6">
+      {/* tracking card */}
+      <div className="relative rounded-[1.75rem] border border-line bg-surface p-5 shadow-[var(--shadow-lift)] sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#c8102e]/10">
+              <TubeDrip className="h-9 w-6" />
             </span>
+            <div>
+              <p className="text-[0.62rem] font-bold tracking-[0.14em] text-muted uppercase">Home collection</p>
+              <p className="font-extrabold text-fg">Blood test booking</p>
+            </div>
           </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg px-2.5 py-1 text-[0.65rem] font-semibold text-muted">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-leaf" />
+            </span>
+            <span data-trk-status aria-live="polite">
+              Report ready
+            </span>
+          </span>
         </div>
 
-        {/* report card */}
-        <div className="relative mt-2.5 overflow-hidden rounded-[1.6rem] bg-brand-900 p-5 text-white sm:p-6">
-          <span aria-hidden className="absolute -top-16 -right-16 h-44 w-44 rounded-full border border-gold/25" />
-          <div className="relative flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[0.62rem] font-bold tracking-[0.14em] text-white/60 uppercase">Sample report</p>
-              <p className="mt-0.5 text-lg font-extrabold">Complete Blood Count</p>
-            </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-leaf/25 px-2.5 py-1 text-[0.65rem] font-bold">
-              <span className="h-1.5 w-1.5 rounded-full bg-leaf" /> Digital report
+        {/* tracker */}
+        <div className="relative mt-6">
+          <div className="absolute top-4 right-[12.5%] left-[12.5%] h-1 rounded-full bg-line">
+            <span data-trk-fill className="absolute inset-0 rounded-full bg-brand" />
+          </div>
+          <ol className="relative grid grid-cols-4">
+            {TRACK.map((t) => (
+              <li key={t.label} data-trk data-done="" className="group flex flex-col items-center text-center">
+                <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-line bg-surface text-muted transition-colors duration-300 group-data-[done]:border-brand group-data-[done]:bg-brand group-data-[done]:text-white group-data-[now]:border-brand group-data-[now]:text-brand dark:group-data-[now]:text-gold">
+                  <span aria-hidden className="absolute -inset-1.5 hidden animate-ping rounded-full border-2 border-brand/40 group-data-[now]:block" />
+                  <span className="group-data-[done]:hidden">
+                    <Icon name={t.icon} className="h-4 w-4" strokeWidth={2.2} />
+                  </span>
+                  <span className="hidden group-data-[done]:block">
+                    <Icon name="check" className="h-4 w-4" strokeWidth={3} />
+                  </span>
+                </span>
+                <span className="mt-2 text-[0.68rem] leading-tight font-semibold text-muted group-data-[done]:text-fg group-data-[now]:text-fg">
+                  {t.label}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* report */}
+        <div data-report className="mt-6 rounded-2xl bg-brand-900 p-4 text-white sm:p-5">
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-extrabold">Complete Blood Count</p>
+            <span className="inline-flex items-center gap-1 text-[0.65rem] font-bold text-gold">
+              <Icon name="file" className="h-3.5 w-3.5" /> Digital report
             </span>
           </div>
-          <ul className="relative mt-4 space-y-2.5">
+          <ul className="mt-3.5 space-y-2.5">
             {REPORT.map((r) => (
-              <li key={r.name} className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-3 text-xs">
+              <li key={r.name} className="grid grid-cols-[6rem_minmax(0,1fr)_auto] items-center gap-3 text-xs">
                 <span className="font-semibold text-white/80">{r.name}</span>
-                <span className="relative h-2 rounded-full bg-white/10">
-                  <span aria-hidden className="absolute inset-y-0 left-[35%] w-[40%] rounded-full bg-leaf/25" />
-                  <span data-row-fill className="absolute inset-y-0 left-0 rounded-full bg-gold" style={{ width: "100%", transform: `scaleX(${r.to})`, transformOrigin: "0% 50%" }} />
+                <span className="relative h-1.5 rounded-full bg-white/10">
+                  <span aria-hidden className="absolute inset-y-0 left-[35%] w-[40%] rounded-full bg-leaf/30" />
+                  <span
+                    data-row-fill
+                    className="absolute inset-y-0 left-0 w-full rounded-full bg-gold"
+                    style={{ transform: `scaleX(${r.to})`, transformOrigin: "0% 50%" }}
+                  />
                 </span>
-                <span data-ok className="inline-flex items-center gap-1 rounded-full bg-leaf/25 px-2 py-0.5 text-[0.6rem] font-bold text-[#c7e6a4]">
+                <span data-ok className="inline-flex items-center gap-1 text-[0.62rem] font-bold text-[#c7e6a4]">
                   <Icon name="check" className="h-3 w-3" strokeWidth={3} /> In range
                 </span>
               </li>
             ))}
           </ul>
-          <p className="relative mt-3 text-[0.62rem] text-white/45">Illustration only — your actual values come in your lab report.</p>
+          <p className="mt-3 text-[0.6rem] text-white/40">Illustration only — your values come in your lab report.</p>
+        </div>
+      </div>
+
+      {/* floating chips */}
+      <div aria-hidden className="pointer-events-none absolute top-0 -left-3 hidden sm:block lg:-left-8">
+        <div className="care-float flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-xl">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gold/15 text-gold-600 dark:text-gold">
+            <BloodIcon name="award" className="h-5 w-5" />
+          </span>
+          <span className="text-[0.7rem] leading-tight font-bold text-fg">
+            NABL certified
+            <br />
+            <span className="font-normal text-muted">partner labs</span>
+          </span>
+        </div>
+      </div>
+      <div aria-hidden className="pointer-events-none absolute -right-3 bottom-0 hidden sm:block lg:-right-6">
+        <div className="care-float care-float-delayed flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-xl">
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand/10 text-brand dark:text-gold">
+            <BloodIcon name="clock" className="h-5 w-5" />
+          </span>
+          <span className="text-[0.7rem] leading-tight font-bold text-fg">
+            Report in ~24 hrs
+            <br />
+            <span className="font-normal text-muted">on your phone</span>
+          </span>
         </div>
       </div>
     </div>
