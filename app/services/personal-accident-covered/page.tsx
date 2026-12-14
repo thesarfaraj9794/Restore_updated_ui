@@ -144,7 +144,6 @@ export default function PersonalAccidentPage() {
           </div>
 
           <AccidentHeroVisual
-            photo={s.slides[0].src}
             sum={500000}
             rows={[
               "Accidental death",
