@@ -24,7 +24,6 @@ import { Reveal } from "@/components/ui/motion";
 import {
   Breadcrumb,
   CTABanner,
-  RatingBadge,
   Eyebrow,
   RefundNotice,
   SectionHeading,
@@ -88,10 +87,16 @@ export default function PersonalAccidentPage() {
               ]}
             />
 
-            <div className="mt-7 flex flex-wrap items-center gap-2">
-              <RatingBadge />
-              <Eyebrow icon="shield">{s.badge}</Eyebrow>
-            </div>
+            <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="inline-flex items-center gap-2 font-bold text-fg">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand text-white">
+                  <Icon name="shield" className="h-4 w-4" strokeWidth={2.2} />
+                </span>
+                ₹5 Lacs accident cover
+              </span>
+              <span aria-hidden className="h-4 w-px bg-line" />
+              <span className="text-muted">Included with every membership</span>
+            </p>
 
             <h1 className="mt-5 text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-fg md:text-6xl xl:text-[4.1rem]">
               Life happens.
@@ -355,23 +360,7 @@ export default function PersonalAccidentPage() {
             </ul>
           </div>
           <Reveal>
-            <UmbrellaScene>
-              <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-surface/95 p-3 pr-5 shadow-lg backdrop-blur">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold-600 dark:text-gold">
-                  <Icon
-                    name="star"
-                    className="h-5 w-5 fill-current"
-                    strokeWidth={1}
-                  />
-                </span>
-                <div>
-                  <p className="text-lg leading-none font-extrabold text-fg">
-                    4.9 / 5
-                  </p>
-                  <p className="text-xs text-muted">Rated service</p>
-                </div>
-              </div>
-            </UmbrellaScene>
+            <UmbrellaScene />
           </Reveal>
         </div>
       </section>
