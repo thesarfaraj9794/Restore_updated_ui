@@ -1,9 +1,8 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { useGSAP } from "@gsap/react";
+import type { ReactNode } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLoop } from "@/lib/useLoop";
 import Icon from "./ui/Icon";
 
 /* Animated SVG art for the personal accident page: lottie-style mini icons and section scenes. */
@@ -24,31 +23,6 @@ const C = {
   glass: "#dff0f7",
   white: "#ffffff",
 };
-
-/** Builds a looping timeline in scope and plays it only while the element is on screen. */
-function useLoop<T extends Element>(build: (tl: gsap.core.Timeline, q: (s: string) => Element[]) => void, repeatDelay = 1) {
-  const root = useRef<T>(null);
-  useGSAP(
-    () => {
-      gsap.registerPlugin(ScrollTrigger);
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ repeat: -1, repeatDelay, paused: true, defaults: { ease: "power2.out" } });
-        build(tl, gsap.utils.selector(root));
-        const st = ScrollTrigger.create({
-          trigger: root.current,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: (self) => (self.isActive ? tl.play() : tl.pause()),
-        });
-        return () => st.kill();
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-  return root;
-}
 
 /* ================================================================== */
 /* Mini icons (24×24, currentColor)                                    */
