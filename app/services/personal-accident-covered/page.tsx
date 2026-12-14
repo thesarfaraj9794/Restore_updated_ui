@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { serviceMetadata } from "@/components/ServicePage";
 import {
@@ -11,6 +10,13 @@ import {
   services,
 } from "@/lib/content";
 import AccidentHeroVisual from "@/components/AccidentHeroVisual";
+import {
+  AccidentIcon,
+  CoverScene,
+  EmergencyScene,
+  IncludedStamp,
+  UmbrellaScene,
+} from "@/components/AccidentArt";
 import ScrollTimeline from "@/components/ScrollTimeline";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
@@ -34,22 +40,22 @@ const cover = planProtection.find((p) =>
 
 const covered = [
   {
-    icon: "shield" as const,
+    art: "family" as const,
     title: "Accidental death",
     body: "The full sum covered is paid to your family if an accident takes your life.",
   },
   {
-    icon: "user" as const,
+    art: "wheelchair" as const,
     title: "Total disability",
     body: "Financial support if an accident leaves you totally disabled.",
   },
   {
-    icon: "bed" as const,
+    art: "bed" as const,
     title: "Cashless trauma care",
     body: "Treatment at partner hospitals without paying upfront.",
   },
   {
-    icon: "heart" as const,
+    art: "recovery" as const,
     title: "Support through recovery",
     body: "Our team stays with you after discharge, not just at the hospital.",
   },
@@ -162,17 +168,17 @@ export default function PersonalAccidentPage() {
           <Reveal className="card grid gap-px overflow-hidden rounded-[1.5rem] bg-line p-0 shadow-[var(--shadow-lift)] sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                icon: "wallet" as const,
+                icon: "coin" as const,
                 v: cover.stats[0].value,
                 k: cover.stats[0].label,
               },
               {
-                icon: "shield" as const,
+                icon: "family" as const,
                 v: cover.stats[1].value,
                 k: cover.stats[1].label,
               },
               {
-                icon: "user" as const,
+                icon: "wheelchair" as const,
                 v: cover.stats[2].value,
                 k: cover.stats[2].label,
               },
@@ -187,7 +193,7 @@ export default function PersonalAccidentPage() {
                 className="flex items-center gap-4 bg-surface p-5 md:p-6"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand dark:text-gold">
-                  <Icon name={st.icon} className="h-5.5 w-5.5" />
+                  <AccidentIcon name={st.icon} className="h-6.5 w-6.5" />
                 </span>
                 <div>
                   <p className="text-xl font-extrabold text-fg">{st.v}</p>
@@ -203,29 +209,13 @@ export default function PersonalAccidentPage() {
       <section className="py-16 md:py-24">
         <div className="container-x">
           <SectionHeading
-            center
             eyebrow="What's covered"
             icon="shield"
             title="One cover, four kinds of support"
           />
           <div className="grid gap-5 lg:grid-cols-12">
-            <Reveal className="relative min-h-[22rem] overflow-hidden rounded-[1.5rem] lg:col-span-5">
-              <Image
-                src={s.slides[0].src}
-                alt={s.slides[0].title}
-                fill
-                sizes="(min-width:1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
-                <p className="text-[0.65rem] font-bold tracking-[0.16em] text-gold uppercase">
-                  {cover.title}
-                </p>
-                <p className="mt-2 text-2xl leading-snug font-extrabold">
-                  {cover.body}
-                </p>
-              </div>
+            <Reveal className="lg:col-span-5">
+              <CoverScene title={cover.title} body={cover.body} />
             </Reveal>
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
               {covered.map((c, i) => (
@@ -239,8 +229,8 @@ export default function PersonalAccidentPage() {
                     className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-brand/[0.06] transition-transform duration-500 group-hover:scale-150"
                   />
                   <div className="relative">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-white transition-colors group-hover:bg-gold group-hover:text-brand-900">
-                      <Icon name={c.icon} className="h-5.5 w-5.5" />
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-white transition-colors group-hover:bg-gold group-hover:text-brand-900">
+                      <AccidentIcon name={c.art} className="h-7 w-7" />
                     </span>
                     <div className="mt-5">
                       <h3 className="text-lg font-extrabold text-fg">
@@ -271,30 +261,8 @@ export default function PersonalAccidentPage() {
               our team coordinates your care, so you and your family can focus
               on getting better.
             </p>
-            <div className="relative mt-8 aspect-[4/3] max-w-md overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-lift)]">
-              <Image
-                src={s.slides[1].src}
-                alt={s.slides[1].title}
-                fill
-                sizes="(min-width:1024px) 30vw, 100vw"
-                className="object-cover"
-              />
-              <a
-                href={company.phoneHref}
-                className="absolute right-4 bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-surface/95 p-3 shadow-lg backdrop-blur hover:bg-surface"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white">
-                  <Icon name="phone" className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-xs text-muted">
-                    Emergency helpline
-                  </span>
-                  <span className="block font-extrabold text-fg">
-                    {company.phone}
-                  </span>
-                </span>
-              </a>
+            <div className="mt-8">
+              <EmergencyScene phone={company.phone} phoneHref={company.phoneHref} />
             </div>
           </div>
 
@@ -331,6 +299,7 @@ export default function PersonalAccidentPage() {
                   No add-on, no extra premium. Pick the plan that fits your
                   family — accident cover is part of it.
                 </p>
+                <IncludedStamp />
               </div>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {pricedPlans.map((p) => (
@@ -385,30 +354,24 @@ export default function PersonalAccidentPage() {
               ))}
             </ul>
           </div>
-          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[var(--shadow-lift)]">
-            <Image
-              src={s.slides[2].src}
-              alt={s.slides[2].title}
-              fill
-              sizes="(min-width:1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-900/80 to-transparent" />
-            <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-surface/95 p-3 pr-5 shadow-lg backdrop-blur">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold-600 dark:text-gold">
-                <Icon
-                  name="star"
-                  className="h-5 w-5 fill-current"
-                  strokeWidth={1}
-                />
-              </span>
-              <div>
-                <p className="text-lg leading-none font-extrabold text-fg">
-                  4.9 / 5
-                </p>
-                <p className="text-xs text-muted">Rated service</p>
+          <Reveal>
+            <UmbrellaScene>
+              <div className="absolute bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-surface/95 p-3 pr-5 shadow-lg backdrop-blur">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/20 text-gold-600 dark:text-gold">
+                  <Icon
+                    name="star"
+                    className="h-5 w-5 fill-current"
+                    strokeWidth={1}
+                  />
+                </span>
+                <div>
+                  <p className="text-lg leading-none font-extrabold text-fg">
+                    4.9 / 5
+                  </p>
+                  <p className="text-xs text-muted">Rated service</p>
+                </div>
               </div>
-            </div>
+            </UmbrellaScene>
           </Reveal>
         </div>
       </section>
