@@ -14,6 +14,11 @@ const stepArt = ["calendar", "home", "report"] as const;
 /** Animated art per feature: home collection, digital report, lab analysis. */
 const featureArt = ["home", "report", "award"] as const;
 const featureScenes = ["home", "report", "lab"] as const;
+const heroPoints = [
+  { art: "home", title: "At your door", note: "Sealed kits" },
+  { art: "report", title: "~24 hr reports", note: "On your phone" },
+  { art: "award", title: "NABL labs", note: "Certified partners" },
+] as const;
 const featureNotes = ["Sealed, single-use kits", "Delivered to your phone", "NABL certified partner labs"];
 
 export default function BloodTestPage() {
@@ -27,30 +32,32 @@ export default function BloodTestPage() {
             <div data-hero-enter>
               <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: s.nav }]} />
             </div>
-            <p data-hero-enter className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <span className="inline-flex items-center gap-2 font-bold text-fg">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#c8102e] text-white">
-                  <Icon name="flask" className="h-4 w-4" strokeWidth={2.2} />
-                </span>
-                At-home sample collection
+            <p data-hero-enter className="mt-7 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-line bg-bg py-1 pr-3.5 pl-1 text-[0.8rem]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-2.5 py-1 font-bold text-white">
+                <Icon name="home" className="h-3.5 w-3.5" strokeWidth={2.4} /> Home collection
               </span>
-              <span aria-hidden className="h-4 w-px bg-line" />
-              <span className="text-muted">NABL certified partner labs</span>
+              <span className="font-medium text-muted">NABL certified partner labs</span>
             </p>
-            <h1 data-hero-enter className="mt-5 text-[2.6rem] leading-[1.04] font-extrabold tracking-tight text-fg md:text-6xl">
-              One drop.
+
+            <h1 data-hero-enter className="mt-5 text-[2.6rem] leading-[1.08] font-extrabold tracking-tight text-fg md:text-[3.6rem]">
+              One drop
+              <svg aria-hidden viewBox="0 0 24 32" className="mb-1 ml-1 inline-block h-[0.55em] w-[0.42em] animate-bounce align-baseline text-[#c8102e]" style={{ animationDuration: "2.2s" }}>
+                <path d="M12 0C12 0 0 13.5 0 20.5 0 27 5.4 32 12 32s12-5 12-11.5C24 13.5 12 0 12 0Z" fill="currentColor" />
+              </svg>
               <br />
-              <span className="relative inline-block text-brand dark:text-gold">
+              <span className="relative inline-block pb-3 text-brand dark:text-gold">
                 Complete clarity.
-                <svg aria-hidden viewBox="0 0 300 14" className="absolute -bottom-2 left-0 w-full text-gold" fill="none" preserveAspectRatio="none">
+                <svg aria-hidden viewBox="0 0 300 14" className="absolute bottom-0 left-0 h-3 w-full text-gold" fill="none" preserveAspectRatio="none">
                   <path d="M2 9C60 3 150 2 298 8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
                 </svg>
               </span>
             </h1>
-            <p data-hero-enter className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+
+            <p data-hero-enter className="mt-5 max-w-lg text-base leading-relaxed text-muted md:text-lg">
               {s.subtitle}
             </p>
-            <div data-hero-enter className="mt-8 flex flex-wrap gap-3">
+
+            <div data-hero-enter className="mt-7 flex flex-wrap gap-3">
               <Button href={company.whatsapp} variant="whatsapp" icon="whatsapp">
                 Book on WhatsApp
               </Button>
@@ -58,18 +65,17 @@ export default function BloodTestPage() {
                 {company.phone}
               </Button>
             </div>
-            <ul
-              data-hero-enter
-              className="mt-9 grid max-w-xl grid-cols-3 divide-x divide-line overflow-hidden rounded-[1.4rem] border border-line bg-surface shadow-[0_10px_30px_-18px_rgba(10,43,25,0.35)]"
-            >
-              {s.features.map((f, i) => (
-                <li key={f.title} className="group relative p-3.5 transition-colors hover:bg-brand/[0.04] sm:p-4">
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100" />
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand dark:text-gold">
-                    <BloodIcon name={featureArt[i] ?? "lab"} className="h-6 w-6" />
+
+            <ul data-hero-enter className="mt-8 grid max-w-xl grid-cols-3 gap-2 border-t border-line pt-6">
+              {heroPoints.map((h, i) => (
+                <li key={h.title} className={`flex items-start gap-2.5 ${i > 0 ? "sm:border-l sm:border-line sm:pl-4" : ""}`}>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand dark:text-gold">
+                    <BloodIcon name={h.art} className="h-5.5 w-5.5" />
                   </span>
-                  <p className="mt-3 text-sm leading-snug font-bold text-fg">{f.title}</p>
-                  <p className="mt-0.5 text-xs leading-snug text-muted">{featureNotes[i]}</p>
+                  <span className="min-w-0">
+                    <span className="block text-sm leading-tight font-bold text-fg">{h.title}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-muted">{h.note}</span>
+                  </span>
                 </li>
               ))}
             </ul>

@@ -261,13 +261,11 @@ export function BloodHeroVisual() {
     tl.call(mark(0))
       .set("[data-trk-fill]", { scaleX: 0, transformOrigin: "0% 50%" })
       .set("[data-row-fill]", { scaleX: 0, transformOrigin: "0% 50%" })
-      .set("[data-ok]", { scale: 0, autoAlpha: 0 })
-      .set("[data-report]", { autoAlpha: 0.55 });
+      .set("[data-ok]", { scale: 0, autoAlpha: 0 });
     TRACK.slice(1).forEach((_, i) => {
       tl.to("[data-trk-fill]", { scaleX: (i + 1) / (TRACK.length - 1), duration: 0.9, ease: "power2.inOut" }, "+=0.7").call(mark(i + 1));
     });
-    tl.to("[data-report]", { autoAlpha: 1, duration: 0.4 })
-      .to("[data-row-fill]", { scaleX: (i) => REPORT[i].to, duration: 0.9, stagger: 0.15, ease: "power3.out" }, "<")
+    tl.to("[data-row-fill]", { scaleX: (i) => REPORT[i].to, duration: 0.9, stagger: 0.15, ease: "power3.out" })
       .to("[data-ok]", { scale: 1, autoAlpha: 1, duration: 0.35, stagger: 0.15, ease: "back.out(3)" }, "<0.5")
       .to({}, { duration: 2.4 });
   }, 0.3);
@@ -323,7 +321,7 @@ export function BloodHeroVisual() {
         </div>
 
         {/* report */}
-        <div data-report className="mt-6 rounded-2xl bg-brand-900 p-4 text-white sm:p-5">
+        <div className="mt-6 rounded-2xl bg-brand-900 p-4 text-white sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="font-extrabold">Complete Blood Count</p>
             <span className="inline-flex items-center gap-1 text-[0.65rem] font-bold text-gold">
