@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import { company } from "@/lib/content";
 import { getLenis } from "@/components/providers/SmoothScroll";
 import Icon from "./ui/Icon";
+import RestoreAssistant from "./RestoreAssistant";
 
-/** "Raise a Complaint" WhatsApp button + back-to-top, fixed bottom-right. */
+/** Back-to-top, Restore Assistant chat and "Raise a Complaint" WhatsApp button, fixed bottom-right. */
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
 
@@ -27,11 +28,14 @@ export default function FloatingActions() {
         }}
         aria-label="Back to top"
         className={`flex h-11 w-11 items-center justify-center rounded-full bg-brand-900 text-white shadow-lg transition-all duration-300 hover:bg-brand ${
-          showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+          showTop
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-3 opacity-0"
         }`}
       >
         <Icon name="arrow-up" className="h-5 w-5" />
       </button>
+      <RestoreAssistant />
       <a
         href={company.complaint}
         target="_blank"
