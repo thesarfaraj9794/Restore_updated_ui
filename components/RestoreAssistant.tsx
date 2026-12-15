@@ -29,20 +29,47 @@ function Logo({ className = "" }: { className?: string }) {
   );
 }
 
-function ChatGlyph({ className = "" }: { className?: string }) {
+/** Friendly assistant bot face for the launcher button. Eyes blink; antenna tip glows. */
+function BotGlyph({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z" />
-      <path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01" strokeWidth="2.6" />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden>
+      {/* antenna */}
+      <path
+        d="M16 4.5v3.5"
+        stroke="#fff"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="16"
+        cy="3.6"
+        r="2"
+        fill="#d9a72e"
+        className="motion-safe:animate-pulse"
+      />
+      {/* ears */}
+      <rect x="2.5" y="14" width="3" height="7" rx="1.5" fill="#d9a72e" />
+      <rect x="26.5" y="14" width="3" height="7" rx="1.5" fill="#d9a72e" />
+      {/* head */}
+      <rect x="5" y="8" width="22" height="19" rx="7" fill="#fff" />
+      {/* visor */}
+      <rect x="8" y="12" width="16" height="9.5" rx="4.75" fill="#0d4426" />
+      {/* eyes */}
+      <g
+        className="origin-center motion-safe:animate-[bot-blink_4s_ease-in-out_infinite]"
+        style={{ transformBox: "fill-box" }}
+      >
+        <ellipse cx="12.6" cy="16.7" rx="1.9" ry="2.1" fill="#7bd35a" />
+        <ellipse cx="19.4" cy="16.7" rx="1.9" ry="2.1" fill="#7bd35a" />
+      </g>
+      {/* smile */}
+      <path
+        d="M13 23.6q3 1.8 6 0"
+        fill="none"
+        stroke="#17663d"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -323,7 +350,7 @@ export default function RestoreAssistant() {
           {open ? (
             <Icon name="x" className="relative h-6 w-6" />
           ) : (
-            <ChatGlyph className="relative h-6 w-6" />
+            <BotGlyph className="relative h-8 w-8" />
           )}
           {!open && (
             <span className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-gold ring-2 ring-surface" />

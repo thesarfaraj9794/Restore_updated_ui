@@ -302,3 +302,16 @@ details[open]::details-content {
     animation: none;
   }
 }
+
+/* Restore Assistant launcher: bot eyes blink */
+@keyframes bot-blink {
+  0%,
+  44%,
+  50%,
+  100% {
+    transform: scaleY(1);
+  }
+  47% {
+    transform: scaleY(0.1);
+  }
+}
