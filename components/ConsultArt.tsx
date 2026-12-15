@@ -398,128 +398,225 @@ export function ConsultIcon({
 function DoctorFigure() {
   return (
     <svg
-      viewBox="0 0 400 300"
+      viewBox="0 0 480 330"
       className="h-full w-full"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden
     >
       <defs>
-        <linearGradient id="cs-room" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e6f1ea" />
-          <stop offset="1" stopColor="#d3e6da" />
+        <linearGradient id="cs-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#eef6f1" />
+          <stop offset="1" stopColor="#d9e9df" />
         </linearGradient>
+        <linearGradient id="cs-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f7f1df" />
+          <stop offset="1" stopColor="#e6f0e2" />
+        </linearGradient>
+        <linearGradient id="cs-coat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#e9efeb" />
+        </linearGradient>
+        <radialGradient id="cs-light" cx="0.35" cy="0.3" r="0.7">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <rect width="400" height="300" fill="url(#cs-room)" />
-      {/* room details */}
-      <rect
-        x="36"
-        y="40"
-        width="92"
-        height="70"
-        rx="6"
-        fill="#fff"
-        opacity="0.7"
-      />
+
+      {/* room */}
+      <rect width="480" height="330" fill="url(#cs-wall)" />
+      <rect width="480" height="330" fill="url(#cs-light)" />
+      {/* window with a branch */}
+      <rect x="34" y="34" width="118" height="150" rx="8" fill="#fff" />
+      <rect x="42" y="42" width="102" height="134" rx="4" fill="url(#cs-sky)" />
+      <path d="M93 42v134M42 109h102" stroke="#fff" strokeWidth="5" />
       <path
-        d="M50 92 l18 -22 14 14 12 -10 20 18"
+        d="M44 160 C70 140 92 132 120 100"
         fill="none"
-        stroke={C.leaf}
+        stroke="#6f8f5a"
         strokeWidth="3"
-        opacity="0.6"
+        strokeLinecap="round"
       />
+      {[
+        [64, 146, -30],
+        [82, 134, 20],
+        [98, 122, -25],
+        [112, 108, 25],
+      ].map(([x, y, r]) => (
+        <ellipse
+          key={`${x}`}
+          cx={x}
+          cy={y}
+          rx="9"
+          ry="4.5"
+          fill={C.leaf}
+          opacity="0.75"
+          transform={`rotate(${r} ${x} ${y})`}
+        />
+      ))}
+      {/* shelf */}
+      <rect x="336" y="96" width="112" height="7" rx="3" fill="#c5d8cb" />
       <rect
-        x="290"
-        y="56"
-        width="70"
-        height="8"
-        rx="3"
-        fill={C.deep}
-        opacity="0.25"
-      />
-      <rect
-        x="298"
-        y="34"
+        x="346"
+        y="64"
         width="12"
-        height="22"
-        rx="2"
-        fill={C.gold}
-        opacity="0.7"
-      />
-      <rect
-        x="314"
-        y="40"
-        width="10"
-        height="16"
+        height="32"
         rx="2"
         fill={C.green}
-        opacity="0.6"
+        opacity="0.75"
       />
       <rect
-        x="328"
-        y="30"
-        width="14"
+        x="360"
+        y="70"
+        width="10"
         height="26"
         rx="2"
-        fill={C.leaf}
-        opacity="0.6"
+        fill={C.gold}
+        opacity="0.85"
       />
-      <circle cx="330" cy="150" r="22" fill={C.leaf} opacity="0.18" />
+      <rect
+        x="372"
+        y="60"
+        width="13"
+        height="36"
+        rx="2"
+        fill={C.deep}
+        opacity="0.55"
+      />
+      <path d="M410 96 h26 l-4 -18 h-18z" fill="#fff" />
+      <path
+        d="M423 78 c-10 -10 -12 -22 -4 -26 c2 8 4 14 4 26z M423 78 c8 -12 16 -16 20 -12 c-6 4 -12 8 -20 12z"
+        fill={C.leaf}
+      />
+      {/* certificate */}
+      <rect
+        x="356"
+        y="128"
+        width="64"
+        height="48"
+        rx="4"
+        fill="#fff"
+        stroke="#c5d8cb"
+      />
+      <rect x="366" y="140" width="44" height="4" rx="2" fill="#c5d8cb" />
+      <rect x="372" y="150" width="32" height="3" rx="1.5" fill="#dbe6de" />
+      <circle cx="388" cy="164" r="5" fill={C.gold} opacity="0.8" />
+
       {/* doctor */}
-      <g transform="translate(200 300)">
+      <g transform="translate(232 330)">
+        {/* shoulders + coat */}
         <path
-          d="M-120 0 C-118 -70 -80 -104 0 -108 C80 -104 118 -70 120 0 Z"
-          fill="#fff"
+          d="M-138 0 C-134 -72 -96 -108 -40 -118 L40 -118 C96 -108 134 -72 138 0 Z"
+          fill="url(#cs-coat)"
         />
-        <path d="M-34 -106 L0 -40 L34 -106 Z" fill={C.green} />
-        <path d="M-34 -106 L-12 -20 L-60 -96 Z" fill="#eef3ef" />
-        <path d="M34 -106 L12 -20 L60 -96 Z" fill="#eef3ef" />
-        <rect x="-16" y="-128" width="32" height="26" fill={C.skin2} />
+        <path d="M-40 -118 L0 -56 L40 -118 Z" fill={C.green} />
+        <path d="M-12 -98 L0 -74 L12 -98 L0 -104 Z" fill={C.deep} />
+        {/* lapels */}
+        <path
+          d="M-40 -118 L-6 -40 L-30 -22 L-66 -104 Z"
+          fill="#f4f7f5"
+          stroke="#d6e1da"
+        />
+        <path
+          d="M40 -118 L6 -40 L30 -22 L66 -104 Z"
+          fill="#f4f7f5"
+          stroke="#d6e1da"
+        />
+        {/* pocket + badge */}
+        <rect x="58" y="-64" width="34" height="5" rx="2" fill="#d6e1da" />
+        <rect
+          x="62"
+          y="-58"
+          width="26"
+          height="16"
+          rx="3"
+          fill="#fff"
+          stroke="#d6e1da"
+        />
+        <rect x="66" y="-53" width="12" height="2.5" rx="1" fill={C.green} />
+        <rect x="66" y="-48" width="18" height="2" rx="1" fill="#c5d8cb" />
         {/* stethoscope */}
         <path
-          d="M-26 -104 C-40 -70 -40 -50 -24 -40 M26 -104 C40 -70 40 -50 26 -40"
+          d="M-30 -116 C-48 -86 -46 -58 -28 -48 M30 -116 C48 -86 46 -58 28 -48"
           fill="none"
           stroke={C.night}
-          strokeWidth="4"
+          strokeWidth="4.5"
           strokeLinecap="round"
         />
         <path
-          d="M-24 -40 C-10 -30 10 -30 24 -40"
+          d="M-28 -48 C-12 -38 12 -38 28 -48"
           fill="none"
           stroke={C.night}
-          strokeWidth="4"
+          strokeWidth="4.5"
         />
         <circle
           cx="0"
-          cy="-30"
-          r="8"
+          cy="-36"
+          r="9"
           fill={C.gold}
           stroke={C.night}
-          strokeWidth="3"
+          strokeWidth="3.5"
         />
-        <rect x="50" y="-78" width="26" height="6" rx="2" fill={C.green} />
+        {/* neck */}
+        <path d="M-18 -142 h36 v28 c-6 8 -30 8 -36 0z" fill={C.skin2} />
         {/* head */}
-        <ellipse cx="0" cy="-168" rx="40" ry="46" fill={C.skin} />
+        <ellipse cx="0" cy="-184" rx="42" ry="48" fill={C.skin} />
+        <ellipse cx="-42" cy="-180" rx="7" ry="11" fill={C.skin2} />
+        <ellipse cx="42" cy="-180" rx="7" ry="11" fill={C.skin2} />
         <path
-          d="M-42 -176 C-44 -222 44 -226 42 -176 C34 -196 -6 -206 -42 -176 Z"
+          d="M-44 -190 C-48 -238 48 -246 44 -188 C40 -206 20 -218 -6 -214 C-24 -212 -38 -206 -44 -190 Z"
           fill={C.hair}
         />
-        <ellipse cx="-41" cy="-166" rx="6" ry="10" fill={C.skin2} />
-        <ellipse cx="41" cy="-166" rx="6" ry="10" fill={C.skin2} />
-        <g data-eyes>
-          <ellipse cx="-14" cy="-166" rx="3.6" ry="4.2" fill={C.hair} />
-          <ellipse cx="14" cy="-166" rx="3.6" ry="4.2" fill={C.hair} />
-        </g>
         <path
-          d="M-22 -178 q8 -5 16 0 M6 -178 q8 -5 16 0"
+          d="M-6 -214 C10 -226 34 -220 44 -200"
+          fill="none"
+          stroke="#3a2c25"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        {/* brows, glasses, eyes */}
+        <path
+          d="M-27 -197 q10 -6 19 -1 M8 -198 q10 -5 19 1"
           fill="none"
           stroke={C.hair}
-          strokeWidth="3"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <g fill="none" stroke={C.night} strokeWidth="2.4">
+          <rect x="-31" y="-192" width="25" height="18" rx="7" />
+          <rect x="6" y="-192" width="25" height="18" rx="7" />
+          <path d="M-6 -184 h12" />
+        </g>
+        <g data-eyes>
+          <ellipse cx="-18" cy="-183" rx="3.4" ry="3.8" fill={C.hair} />
+          <ellipse cx="18" cy="-183" rx="3.4" ry="3.8" fill={C.hair} />
+        </g>
+        <path
+          d="M0 -176 q-4 10 2 12"
+          fill="none"
+          stroke={C.skin2}
+          strokeWidth="2.4"
           strokeLinecap="round"
         />
         <path
           data-mouth
-          d="M-11 -140 q11 9 22 0 q-11 4 -22 0z"
+          d="M-13 -153 q13 10 26 0 q-13 5 -26 0z"
           fill="#7d3b2a"
+        />
+        <ellipse
+          cx="-26"
+          cy="-160"
+          rx="7"
+          ry="4"
+          fill="#e39a86"
+          opacity="0.35"
+        />
+        <ellipse
+          cx="26"
+          cy="-160"
+          rx="7"
+          ry="4"
+          fill="#e39a86"
+          opacity="0.35"
         />
       </g>
     </svg>
@@ -536,10 +633,10 @@ function PatientFigure() {
     >
       <rect width="90" height="120" fill="#f6efe2" />
       <rect
-        x="8"
-        y="10"
+        x="56"
+        y="12"
         width="24"
-        height="30"
+        height="18"
         rx="3"
         fill={C.gold}
         opacity="0.3"
@@ -552,7 +649,7 @@ function PatientFigure() {
         <rect x="-7" y="-56" width="14" height="12" fill={C.skin2} />
         <circle cx="0" cy="-72" r="18" fill="#d9a07c" />
         <path
-          d="M-19 -74 C-20 -96 20 -96 19 -74 C12 -86 -12 -88 -19 -74 Z"
+          d="M-20 -70 C-24 -100 24 -100 20 -70 C18 -84 8 -90 -2 -88 C-12 -86 -18 -80 -20 -70 Z"
           fill="#4a3426"
         />
         <circle cx="-6" cy="-72" r="1.8" fill={C.hair} />
@@ -589,8 +686,8 @@ export function ConsultCallVisual() {
       clock();
     })
       .set("[data-connect]", { autoAlpha: 1 })
-      .set("[data-rx]", { autoAlpha: 0, x: 30 })
-      .set("[data-pip]", { autoAlpha: 0, scale: 0.8 })
+      .set("[data-rx]", { autoAlpha: 0, x: -30 })
+      .set("[data-pip], [data-third]", { autoAlpha: 0, y: 10 })
       .fromTo(
         "[data-ring]",
         { scale: 0.6, autoAlpha: 0.9 },
@@ -600,8 +697,13 @@ export function ConsultCallVisual() {
       .call(() => (status.textContent = "Live"))
       .to(
         "[data-pip]",
-        { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)" },
+        { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(2)" },
         "<",
+      )
+      .to(
+        "[data-third]",
+        { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" },
+        "<0.15",
       )
       .to(t, { s: 272, duration: 4.2, ease: "none", onUpdate: clock }, "<")
       .to(
@@ -650,71 +752,97 @@ export function ConsultCallVisual() {
         duration: 0.5,
         ease: "back.out(1.8)",
       })
-      .to({}, { duration: 2.4 });
+      .to({}, { duration: 2.6 });
   }, 0.3);
 
   return (
     <div
       ref={root}
-      className="relative mx-auto w-full max-w-[36rem] py-6 lg:mr-0"
+      className="relative mx-auto w-full max-w-[37rem] pt-6 pb-10 lg:mr-0"
     >
-      <div className="rounded-[1.75rem] bg-brand-900 p-2 shadow-[0_40px_80px_-30px_rgba(10,43,25,0.6)]">
+      {/* soft glow + rings behind the window */}
+      <div
+        aria-hidden
+        className="absolute top-1/2 left-1/2 h-[120%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(95,160,51,0.20),rgba(95,160,51,0.06)_60%,transparent)]"
+      />
+      <div
+        aria-hidden
+        className="absolute -top-2 -right-4 h-40 w-40 rounded-full border border-dashed border-gold/50 [animation-duration:30s] motion-safe:animate-spin"
+      />
+
+      <div className="relative rounded-[2rem] bg-brand-900 p-2.5 shadow-[0_50px_90px_-35px_rgba(10,43,25,0.7)] ring-1 ring-white/10">
         {/* window bar */}
-        <div className="flex items-center justify-between gap-3 px-3 py-2 text-white">
-          <span className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          </span>
-          <span className="text-xs font-semibold text-white/70">
-            Video consultation
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[0.65rem] font-bold">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5a5a]" />
-            <span data-status aria-live="polite">
-              Live
+        <div className="flex items-center justify-between gap-3 px-3 pt-1.5 pb-3 text-white">
+          <span className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gold text-brand-900">
+              <Icon name="video" className="h-4 w-4" strokeWidth={2.2} />
             </span>
-            <span data-timer className="text-white/60 tabular-nums">
-              04:32
+            <span className="leading-tight">
+              <span className="block text-xs font-extrabold">Restore Care</span>
+              <span className="block text-[0.6rem] text-white/55">
+                Secure video consultation
+              </span>
+            </span>
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="hidden items-center gap-1 rounded-md bg-white/10 px-1.5 py-0.5 text-[0.6rem] font-extrabold text-gold sm:inline-flex">
+              HD
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[0.65rem] font-bold">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5a5a]" />
+              <span data-status aria-live="polite">
+                Live
+              </span>
+              <span data-timer className="text-white/60 tabular-nums">
+                04:32
+              </span>
             </span>
           </span>
         </div>
 
         {/* screen */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.3rem]">
+        <div className="relative aspect-[16/11] overflow-hidden rounded-[1.5rem]">
           <DoctorFigure />
-
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.65rem] font-bold text-brand-900 backdrop-blur">
-            <Icon
-              name="shield"
-              className="h-3.5 w-3.5 text-brand"
-              strokeWidth={2.4}
-            />{" "}
-            Verified doctor · General physician
-          </span>
-
-          {/* voice wave */}
-          <span className="absolute bottom-4 left-4 flex h-6 items-end gap-0.5 rounded-full bg-brand-900/70 px-2.5 py-1.5 backdrop-blur">
-            {Array.from({ length: 7 }, (_, i) => (
-              <span
-                key={i}
-                data-wave
-                className="w-1 origin-bottom rounded-full bg-gold"
-                style={{
-                  height: "100%",
-                  transform: `scaleY(${[0.4, 0.8, 0.5, 1, 0.6, 0.9, 0.4][i]})`,
-                }}
-              />
-            ))}
-          </span>
 
           {/* patient pip */}
           <span
             data-pip
-            className="absolute right-3 bottom-3 h-28 w-20 overflow-hidden rounded-xl border-2 border-white shadow-lg sm:h-32 sm:w-24"
+            className="absolute top-3 right-3 h-24 w-[4.5rem] overflow-hidden rounded-xl border-2 border-white/90 shadow-lg sm:h-28 sm:w-20"
           >
             <PatientFigure />
+            <span className="absolute bottom-1 left-1 rounded bg-black/40 px-1 text-[0.5rem] font-bold text-white">
+              You
+            </span>
           </span>
+
+          {/* lower third */}
+          <div
+            data-third
+            className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-brand-900/80 px-3.5 py-2.5 text-white backdrop-blur-md"
+          >
+            <div className="min-w-0">
+              <p className="truncate text-sm font-extrabold">
+                General physician
+              </p>
+              <p className="flex items-center gap-1 text-[0.62rem] font-semibold text-[#c7e6a4]">
+                <Icon name="shield" className="h-3 w-3" strokeWidth={2.6} />{" "}
+                Verified doctor
+              </p>
+            </div>
+            <span className="flex h-5 items-end gap-[3px]" aria-hidden>
+              {Array.from({ length: 9 }, (_, i) => (
+                <span
+                  key={i}
+                  data-wave
+                  className="w-[3px] origin-bottom rounded-full bg-gold"
+                  style={{
+                    height: "100%",
+                    transform: `scaleY(${[0.35, 0.7, 0.5, 1, 0.6, 0.85, 0.45, 0.7, 0.3][i]})`,
+                  }}
+                />
+              ))}
+            </span>
+          </div>
 
           {/* connecting overlay */}
           <span
@@ -741,36 +869,34 @@ export function ConsultCallVisual() {
         </div>
 
         {/* controls */}
-        <div className="flex items-center justify-center gap-3 py-3">
-          {["mic", "cam"].map((k) => (
-            <span
-              key={k}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white"
+        <div className="flex items-center justify-center gap-2.5 pt-3 pb-1.5">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden
             >
-              {k === "mic" ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden
-                >
-                  <rect x="9" y="3" width="6" height="11" rx="3" />
-                  <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
-                </svg>
-              ) : (
-                <Icon name="video" className="h-4 w-4" strokeWidth={2} />
-              )}
-            </span>
-          ))}
-          <span className="flex h-9 w-14 items-center justify-center rounded-full bg-[#d93a3a] text-white">
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+            </svg>
+          </span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white">
+            <Icon name="video" className="h-4 w-4" strokeWidth={2} />
+          </span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white">
+            <Icon name="file" className="h-4 w-4" strokeWidth={2} />
+          </span>
+          <span className="flex h-10 items-center gap-1.5 rounded-full bg-[#d93a3a] px-4 text-xs font-bold text-white">
             <Icon
               name="phone"
               className="h-4 w-4 rotate-[135deg]"
               strokeWidth={2.2}
-            />
+            />{" "}
+            End
           </span>
         </div>
       </div>
@@ -778,28 +904,28 @@ export function ConsultCallVisual() {
       {/* e-prescription card */}
       <div
         data-rx
-        className="absolute -right-2 bottom-24 w-52 rounded-2xl border border-line bg-surface p-3.5 shadow-xl sm:-right-6"
+        className="absolute -bottom-1 -left-2 w-56 rounded-2xl border border-line bg-surface p-3.5 shadow-xl sm:-left-8"
       >
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/10 text-brand dark:text-gold">
-            <ConsultIcon name="rx" className="h-5 w-5" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-gold">
+            <ConsultIcon name="rx" className="h-5.5 w-5.5" />
           </span>
-          <div>
-            <p className="text-xs font-extrabold text-fg">e-Prescription</p>
-            <p className="text-[0.6rem] text-muted">Sent to your phone</p>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-extrabold text-fg">
+              e-Prescription ready
+            </p>
+            <p className="text-[0.62rem] text-muted">Sent to your phone</p>
           </div>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          <span className="block h-1.5 w-full rounded bg-line" />
-          <span className="block h-1.5 w-4/5 rounded bg-line" />
-          <span className="block h-1.5 w-3/5 rounded bg-line" />
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-leaf/15 text-leaf">
+            <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} />
+          </span>
         </div>
       </div>
 
       {/* chip */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-0 -left-3 hidden sm:block lg:-left-8"
+        className="pointer-events-none absolute top-16 -left-3 hidden sm:block lg:-left-10"
       >
         <div className="care-float flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-2 shadow-xl">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gold/15 text-gold-600 dark:text-gold">

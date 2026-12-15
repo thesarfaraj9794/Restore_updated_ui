@@ -63,12 +63,12 @@ export default function DoctorConsultationPage() {
   return (
     <>
       {/* ───────────── Hero: text + video call window ───────────── */}
-      <section className="relative overflow-hidden bg-bg">
+      <section className="relative overflow-hidden bg-surface">
         <div
           aria-hidden
-          className="absolute inset-y-0 right-0 hidden w-[42%] rounded-bl-[4rem] bg-[linear-gradient(160deg,rgba(95,160,51,0.16),rgba(23,102,61,0.08))] lg:block"
+          className="absolute inset-0 bg-[radial-gradient(rgba(23,102,61,0.10)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_75%_45%,#000_10%,transparent_60%)]"
         />
-        <div className="container-x relative grid items-center gap-10 pt-10 pb-16 md:pt-12 md:pb-20 lg:grid-cols-[1fr_1.1fr]">
+        <div className="container-x relative grid items-center gap-12 pt-10 pb-16 md:pt-12 md:pb-20 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <Breadcrumb
               items={[
@@ -78,36 +78,27 @@ export default function DoctorConsultationPage() {
               ]}
             />
 
-            <p className="mt-7 inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-[0.78rem] font-bold text-fg shadow-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff5a5a] opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e23b3b]" />
+            <p className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-bg py-1 pr-3.5 pl-1 text-[0.8rem]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-900 px-2.5 py-1 font-bold text-white">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff6b6b] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff5a5a]" />
+                </span>
+                Live
               </span>
-              Doctors available 24/7
+              <span className="font-semibold text-fg">Doctors online 24/7</span>
             </p>
 
-            <h1 className="mt-5 text-[2.6rem] leading-[1.06] font-extrabold tracking-tight text-fg md:text-[3.5rem]">
-              See a doctor
+            <h1 className="mt-5 text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-fg md:text-[3.4rem]">
+              Expert doctors,
               <br />
-              <span className="text-brand dark:text-gold">
-                without the
-              </span>{" "}
-              <span className="relative inline-block text-muted">
-                waiting room.
-                <svg
-                  aria-hidden
-                  viewBox="0 0 200 20"
-                  preserveAspectRatio="none"
-                  className="absolute top-1/2 left-0 h-4 w-full -translate-y-1/2 text-[#d93a3a]"
-                >
-                  <path
-                    d="M3 12 C60 6 140 14 197 7"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <span className="text-brand dark:text-gold">one video call</span>
+              <span className="whitespace-nowrap">
+                {" "}
+                away
+                <span className="ml-3 inline-flex h-[0.95em] w-[0.95em] translate-y-[0.08em] items-center justify-center rounded-[0.28em] bg-brand align-baseline text-gold shadow-[0_10px_24px_-10px_rgba(23,102,61,0.8)]">
+                  <ConsultIcon name="video" className="h-[0.55em] w-[0.55em]" />
+                </span>
               </span>
             </h1>
 
@@ -124,31 +115,32 @@ export default function DoctorConsultationPage() {
               </Button>
             </div>
 
-            <div className="mt-9 flex items-center gap-4">
-              <span className="flex -space-x-2.5">
-                {(["stetho", "video", "rx", "shield"] as const).map((n, i) => (
-                  <span
-                    key={n}
-                    className={`flex h-10 w-10 items-center justify-center rounded-full ring-4 ring-bg ${
-                      [
-                        "bg-brand text-gold",
-                        "bg-gold text-brand-900",
-                        "bg-leaf text-white",
-                        "bg-brand-900 text-gold",
-                      ][i]
-                    }`}
-                  >
-                    <ConsultIcon name={n} className="h-5 w-5" />
+            <ul className="mt-9 grid max-w-xl grid-cols-3 overflow-hidden rounded-2xl border border-line bg-bg">
+              {(
+                [
+                  { art: "stetho", v: "20+", k: "Specialties" },
+                  { art: "moon", v: "24/7", k: "Day or night" },
+                  { art: "rx", v: "Instant", k: "e-Prescription" },
+                ] as const
+              ).map((st, i) => (
+                <li
+                  key={st.k}
+                  className={`flex items-center gap-2.5 p-3 sm:p-4 ${i > 0 ? "border-l border-line" : ""}`}
+                >
+                  <span className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand sm:flex dark:text-gold">
+                    <ConsultIcon name={st.art} className="h-5 w-5" />
                   </span>
-                ))}
-              </span>
-              <p className="text-sm leading-snug text-muted">
-                <span className="font-bold text-fg">20+ specialties</span>, HD
-                video
-                <br />
-                and e-prescriptions in one place
-              </p>
-            </div>
+                  <span className="min-w-0">
+                    <span className="block text-base leading-tight font-extrabold text-fg sm:text-lg">
+                      {st.v}
+                    </span>
+                    <span className="block text-[0.7rem] leading-snug text-muted sm:text-xs">
+                      {st.k}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <ConsultCallVisual />
