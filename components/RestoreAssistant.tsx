@@ -207,7 +207,7 @@ export default function RestoreAssistant() {
         role="dialog"
         aria-label="Restore Assistant"
         aria-hidden={!open}
-        className={`fixed right-4 bottom-[9rem] z-50 flex h-[34rem] max-h-[calc(100dvh-16rem)] w-[23rem] max-w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_30px_80px_-20px_rgba(10,43,25,0.45)] transition-all duration-300 sm:right-6 sm:bottom-[9.75rem] sm:max-h-[calc(100dvh-17.5rem)] ${
+        className={`fixed right-4 bottom-[9rem] z-50 flex h-[34rem] max-h-[calc(100dvh-19rem)] w-[23rem] max-w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_30px_80px_-20px_rgba(10,43,25,0.45)] transition-all duration-300 sm:right-6 sm:bottom-[9.75rem] sm:max-h-[calc(100dvh-21rem)] ${
           open
             ? "visible translate-y-0 scale-100 opacity-100"
             : "invisible translate-y-4 scale-95 opacity-0"
