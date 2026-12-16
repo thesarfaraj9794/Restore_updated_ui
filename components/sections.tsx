@@ -12,7 +12,6 @@ import {
   planValues,
   plans,
   stats,
-  whyChoose,
   type IconName,
   type Plan,
   planLabel,
@@ -579,28 +578,99 @@ export function WhyChoose() {
         </Reveal>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-12">
-        <div className="flex flex-col gap-4 lg:col-span-5">
-          <div className="grid grid-cols-3 gap-3">
-            {whyChoose.map((w, i) => (
-              <Reveal
-                key={w.title}
-                delay={i * 70}
-                className="card flex flex-col gap-2 p-3 sm:p-3.5"
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+        {/* tall green slider */}
+        <Reveal className="relative lg:col-span-3">
+          <WhyChooseSlides />
+        </Reveal>
+
+        {/* offer card + photo */}
+        <div className="flex flex-col gap-4 lg:col-span-3">
+          <Reveal
+            delay={80}
+            className="relative min-h-[17rem] flex-1 overflow-hidden rounded-[1.25rem] bg-[#e9f4ed] ring-1 ring-brand/10 dark:bg-brand-900/40"
+          >
+            {/* green arc + doctor photo on the right */}
+            <div
+              aria-hidden
+              className="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-brand-700"
+              style={{
+                backgroundImage:
+                  "linear-gradient(160deg,#17663d 0%,#0d4426 100%)",
+              }}
+            />
+            <div className="absolute right-0 bottom-0 h-[78%] w-[52%] [mask-image:linear-gradient(to_right,transparent,black_35%)]">
+              <Image
+                src="/media/photos/hero-doctor.webp"
+                alt="A smiling doctor with a stethoscope"
+                fill
+                sizes="(min-width:1024px) 14vw, 45vw"
+                className="object-cover"
+                style={{ objectPosition: "55% 15%" }}
+              />
+            </div>
+
+            <div className="relative m-3.5 w-[62%] rounded-xl bg-white/75 p-3.5 shadow-sm ring-1 ring-white backdrop-blur-sm dark:bg-surface/80 dark:ring-line">
+              <p className="text-[1.05rem] leading-snug text-fg">
+                <span className="text-2xl font-extrabold text-gold-600 dark:text-gold">
+                  One
+                </span>{" "}
+                plan for <b className="font-extrabold text-brand">all</b> your
+                care
+              </p>
+              <ul className="mt-2.5 space-y-1">
+                {[
+                  "Doctor consults",
+                  "Blood tests",
+                  "Medicines",
+                  "Hospicash",
+                ].map((t) => (
+                  <li
+                    key={t}
+                    className="flex items-center gap-1.5 text-[0.7rem] font-medium text-fg/80"
+                  >
+                    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gold text-brand-900">
+                      <Icon
+                        name="check"
+                        className="h-2.5 w-2.5"
+                        strokeWidth={3.5}
+                      />
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/plans"
+                className="mt-3 inline-flex items-center gap-1 rounded-lg bg-gold px-3 py-1.5 text-[0.7rem] font-extrabold tracking-wide text-brand-900 uppercase shadow-[0_8px_18px_-8px_rgba(217,167,46,0.9)] transition hover:bg-gold-600 hover:text-white"
               >
-                <IconBadge name={w.icon} className="h-9 w-9 rounded-lg" />
-                <div>
-                  <h3 className="text-sm font-bold text-fg">{w.title}</h3>
-                  <p className="text-xs text-muted">{w.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={200} className="relative min-h-72 flex-1">
-            <WhyChooseSlides />
+                See plans <Icon name="arrow" className="h-3 w-3" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal
+            delay={160}
+            className="group relative h-36 overflow-hidden rounded-[1.25rem]"
+          >
+            <Image
+              src="/media/photos/diag-3.webp"
+              alt="A bright, modern diagnostic laboratory"
+              fill
+              sizes="(min-width:1024px) 25vw, 50vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              style={{ objectPosition: "50% 55%" }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.68rem] font-bold text-brand-900 backdrop-blur">
+              <Icon name="pin" className="h-3 w-3 text-brand" /> 10,000+
+              providers
+            </span>
           </Reveal>
         </div>
-        <Reveal delay={120} className="lg:col-span-7">
+
+        {/* comparison */}
+        <Reveal delay={120} className="sm:col-span-2 lg:col-span-6">
           <CompareTable />
         </Reveal>
       </div>
