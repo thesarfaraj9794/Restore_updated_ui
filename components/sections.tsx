@@ -19,6 +19,7 @@ import {
 } from "@/lib/content";
 import Icon from "./ui/Icon";
 import CompareTable from "./CompareTable";
+import WhyChooseSlides from "./WhyChooseSlides";
 import BeforeAfterArt from "./BeforeAfterArt";
 import FaqCallArt from "./FaqCallArt";
 import StepsFlow from "./StepsFlow";
@@ -44,7 +45,12 @@ import {
  * Section label: a short gold rule and spaced caps — deliberately plain (no pill, no icon).
  * `icon` is still accepted so existing call sites keep compiling, but it is not drawn.
  */
-export function Eyebrow({ children }: { children: React.ReactNode; icon?: IconName }) {
+export function Eyebrow({
+  children,
+}: {
+  children: React.ReactNode;
+  icon?: IconName;
+}) {
   return (
     <span className="inline-flex items-center gap-3 text-[0.72rem] font-semibold tracking-[0.2em] text-gold-600 uppercase dark:text-gold">
       <span aria-hidden className="h-px w-8 bg-current opacity-70" />
@@ -69,20 +75,36 @@ export function SectionHeading({
   icon?: IconName;
 }) {
   return (
-    <div className={`mb-10 flex flex-col gap-5 md:mb-12 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
+    <div
+      className={`mb-10 flex flex-col gap-5 md:mb-12 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}
+    >
       <Reveal className={center ? "max-w-3xl" : "max-w-2xl"}>
         {eyebrow && <Eyebrow icon={icon}>{eyebrow}</Eyebrow>}
-        <h2 className="mt-4 text-3xl font-extrabold text-fg md:text-[2.6rem] md:leading-[1.1]">{title}</h2>
-        {lede && <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">{lede}</p>}
+        <h2 className="mt-4 text-3xl font-extrabold text-fg md:text-[2.6rem] md:leading-[1.1]">
+          {title}
+        </h2>
+        {lede && (
+          <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">
+            {lede}
+          </p>
+        )}
       </Reveal>
       {action && <Reveal className="shrink-0">{action}</Reveal>}
     </div>
   );
 }
 
-export function IconBadge({ name, className = "" }: { name: IconName; className?: string }) {
+export function IconBadge({
+  name,
+  className = "",
+}: {
+  name: IconName;
+  className?: string;
+}) {
   return (
-    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand dark:bg-brand/25 dark:text-gold ${className}`}>
+    <span
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand dark:bg-brand/25 dark:text-gold ${className}`}
+    >
       <Icon name={name} className="h-5 w-5" />
     </span>
   );
@@ -93,7 +115,12 @@ export function RatingBadge() {
     <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-fg shadow-sm">
       <span className="flex text-gold">
         {[0, 1, 2, 3, 4].map((i) => (
-          <Icon key={i} name="star" className="h-3.5 w-3.5 fill-current" strokeWidth={1} />
+          <Icon
+            key={i}
+            name="star"
+            className="h-3.5 w-3.5 fill-current"
+            strokeWidth={1}
+          />
         ))}
       </span>
       4.9 / 5 Rated Service
@@ -101,7 +128,11 @@ export function RatingBadge() {
   );
 }
 
-export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
+export function Breadcrumb({
+  items,
+}: {
+  items: { label: string; href?: string }[];
+}) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-1.5">
@@ -109,7 +140,10 @@ export function Breadcrumb({ items }: { items: { label: string; href?: string }[
           <li key={it.label} className="flex items-center gap-1.5">
             {i > 0 && <Icon name="chevron-right" className="h-3.5 w-3.5" />}
             {it.href ? (
-              <Link href={it.href} className="hover:text-brand dark:hover:text-gold">
+              <Link
+                href={it.href}
+                className="hover:text-brand dark:hover:text-gold"
+              >
                 {it.label}
               </Link>
             ) : (
@@ -132,11 +166,17 @@ export function Highlights() {
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {highlights.map((h, i) => (
-        <Reveal key={h.title} delay={i * 60} className="depth-card card flex flex-col gap-3 p-4 md:p-5">
+        <Reveal
+          key={h.title}
+          delay={i * 60}
+          className="depth-card card flex flex-col gap-3 p-4 md:p-5"
+        >
           {/* chip drops under the icon on phones, where two-up cards are too narrow for both side by side */}
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
             <IconBadge name={h.icon} />
-            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.62rem] font-bold tracking-wide whitespace-nowrap text-gold-600 uppercase dark:text-gold">{h.chip}</span>
+            <span className="rounded-full bg-gold/15 px-2.5 py-1 text-[0.62rem] font-bold tracking-wide whitespace-nowrap text-gold-600 uppercase dark:text-gold">
+              {h.chip}
+            </span>
           </div>
           <div>
             <h3 className="font-bold text-fg">{h.title}</h3>
@@ -176,11 +216,23 @@ export { default as ServiceTiles } from "./ServiceTiles";
 const serviceArt: Record<string, { art: React.ReactNode; tint: string }> = {
   "blood-test": { art: <LabTestArt />, tint: "from-[#e9f4ec] to-[#f6fbf7]" },
   hospicase: { art: <HospicashArt />, tint: "from-[#fbf1d9] to-[#fffaf0]" },
-  "online-medicine": { art: <PharmacyArt />, tint: "from-[#eef6e2] to-[#f8fbf3]" },
-  "online-doctor-consultation": { art: <VirtualConsultArt />, tint: "from-[#e9f4ec] to-[#f6fbf7]" },
-  "personal-accident-covered": { art: <AccidentCoverArt />, tint: "from-[#fbf1d9] to-[#fffaf0]" },
+  "online-medicine": {
+    art: <PharmacyArt />,
+    tint: "from-[#eef6e2] to-[#f8fbf3]",
+  },
+  "online-doctor-consultation": {
+    art: <VirtualConsultArt />,
+    tint: "from-[#e9f4ec] to-[#f6fbf7]",
+  },
+  "personal-accident-covered": {
+    art: <AccidentCoverArt />,
+    tint: "from-[#fbf1d9] to-[#fffaf0]",
+  },
   certificate: { art: <CertificateArt />, tint: "from-[#eef6e2] to-[#f8fbf3]" },
-  "contact-us": { art: <SupportTeamArt />, tint: "from-[#e9f4ec] to-[#f6fbf7]" },
+  "contact-us": {
+    art: <SupportTeamArt />,
+    tint: "from-[#e9f4ec] to-[#f6fbf7]",
+  },
 };
 
 /**
@@ -191,7 +243,8 @@ const serviceArt: Record<string, { art: React.ReactNode; tint: string }> = {
 export function ServiceCards({ exclude }: { exclude?: string }) {
   const list = allServiceLinks.filter((s) => s.slug !== exclude);
   const withCta = list.length % 4 === 3; // one short of a full 4-column row
-  const cols = withCta || list.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const cols =
+    withCta || list.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   return (
     <div className={`grid gap-5 sm:grid-cols-2 ${cols}`}>
       {list.map((s, i) => {
@@ -202,13 +255,25 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
               href={s.href}
               className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-surface p-2 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/25 hover:shadow-[var(--shadow-lift)]"
             >
-              <div className={`relative aspect-[16/11] overflow-hidden rounded-[1.1rem] bg-gradient-to-br ${look?.tint ?? "from-subtle to-surface"} dark:from-white/90 dark:to-white/80`}>
+              <div
+                className={`relative aspect-[16/11] overflow-hidden rounded-[1.1rem] bg-gradient-to-br ${look?.tint ?? "from-subtle to-surface"} dark:from-white/90 dark:to-white/80`}
+              >
                 {look ? (
-                  <svg viewBox="0 0 160 110" className="absolute inset-0 h-full w-full p-2 transition-transform duration-500 ease-out group-hover:scale-[1.06]" aria-hidden>
+                  <svg
+                    viewBox="0 0 160 110"
+                    className="absolute inset-0 h-full w-full p-2 transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                    aria-hidden
+                  >
                     {look.art}
                   </svg>
                 ) : (
-                  <Image src={s.cover} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
+                  <Image
+                    src={s.cover}
+                    alt=""
+                    fill
+                    sizes="(min-width:1024px) 25vw, 50vw"
+                    className="object-cover"
+                  />
                 )}
                 <span className="absolute top-3 left-3 flex h-9 w-9 items-center justify-center rounded-xl bg-surface text-brand shadow-sm ring-1 ring-line dark:text-gold">
                   <Icon name={s.icon} className="h-4.5 w-4.5" />
@@ -218,10 +283,18 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
                 </span>
               </div>
               <div className="flex flex-1 flex-col px-3 pt-4 pb-3">
-                <h3 className="text-[1.05rem] leading-snug font-extrabold text-fg group-hover:text-brand dark:group-hover:text-gold">{s.title}</h3>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{s.short}</p>
+                <h3 className="text-[1.05rem] leading-snug font-extrabold text-fg group-hover:text-brand dark:group-hover:text-gold">
+                  {s.title}
+                </h3>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">
+                  {s.short}
+                </p>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-brand dark:text-gold">
-                  Explore <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Explore{" "}
+                  <Icon
+                    name="arrow"
+                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  />
                 </span>
               </div>
             </Link>
@@ -232,14 +305,25 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
       {withCta && (
         <Reveal delay={210}>
           <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#17663d_0%,#0d4426_60%,#0a2b19_100%)] p-6 text-white shadow-[var(--shadow-lift)]">
-            <span aria-hidden className="absolute -top-16 -right-16 h-48 w-48 rounded-full border border-gold/25" />
-            <span aria-hidden className="absolute -top-4 -right-4 h-28 w-28 rounded-full border border-gold/20" />
+            <span
+              aria-hidden
+              className="absolute -top-16 -right-16 h-48 w-48 rounded-full border border-gold/25"
+            />
+            <span
+              aria-hidden
+              className="absolute -top-4 -right-4 h-28 w-28 rounded-full border border-gold/20"
+            />
             <div className="relative">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-brand-900">
                 <Icon name="headset" className="h-6 w-6" />
               </span>
-              <h3 className="mt-5 text-2xl leading-tight font-extrabold">Not sure where to start?</h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">Tell us what you need — our team will point you to the right service or plan.</p>
+              <h3 className="mt-5 text-2xl leading-tight font-extrabold">
+                Not sure where to start?
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">
+                Tell us what you need — our team will point you to the right
+                service or plan.
+              </p>
             </div>
             <div className="relative mt-6 flex flex-wrap gap-2">
               <a
@@ -250,7 +334,10 @@ export function ServiceCards({ exclude }: { exclude?: string }) {
               >
                 <Icon name="whatsapp" className="h-4 w-4" /> WhatsApp
               </a>
-              <a href={company.phoneHref} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 text-sm font-bold hover:border-gold hover:text-gold">
+              <a
+                href={company.phoneHref}
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2.5 text-sm font-bold hover:border-gold hover:text-gold"
+              >
                 <Icon name="phone" className="h-4 w-4" /> Call
               </a>
             </div>
@@ -275,13 +362,21 @@ const planIcons: Record<string, IconName> = {
 
 /** The four headline benefits shown on a plan card, from that plan's own values. */
 function planHighlights(p: Plan): { value: string; label: string }[] {
-  if (p.price === null) return planPerks.map((perk) => ({ value: "", label: perk }));
+  if (p.price === null)
+    return planPerks.map((perk) => ({ value: "", label: perk }));
   const v = planValues[planSlug(p)] ?? {};
-  const credits = (n: unknown) => `${Number(n ?? 0)} Credit${Number(n) === 1 ? "" : "s"}`;
+  const credits = (n: unknown) =>
+    `${Number(n ?? 0)} Credit${Number(n) === 1 ? "" : "s"}`;
   return [
-    { value: credits(v["Tele GM Consultation (GP + SP)"]), label: "Tele GM Consultation" },
+    {
+      value: credits(v["Tele GM Consultation (GP + SP)"]),
+      label: "Tele GM Consultation",
+    },
     { value: credits(v["CBC Test"]), label: "CBC Test + Report Review" },
-    { value: credits(v["Health Risk Assessment (Digital)"]), label: "Health Risk Assessment" },
+    {
+      value: credits(v["Health Risk Assessment (Digital)"]),
+      label: "Health Risk Assessment",
+    },
     { value: "₹5 Lacs", label: "Personal Accident Cover" },
   ];
 }
@@ -307,31 +402,47 @@ export function PlanCards() {
                   Most complete
                 </span>
               )}
-              <p className="text-[0.62rem] font-bold tracking-[0.16em] text-leaf uppercase">{p.type} plan</p>
+              <p className="text-[0.62rem] font-bold tracking-[0.16em] text-leaf uppercase">
+                {p.type} plan
+              </p>
 
               <div className="mt-3 flex items-center gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(145deg,#2f8f5b,#17663d)] text-gold shadow-[0_8px_18px_-8px_rgba(23,102,61,0.8)]">
                   <Icon name={icon} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-[1.05rem] leading-tight font-extrabold text-fg">{planLabel(p)}</h3>
+                  <h3 className="text-[1.05rem] leading-tight font-extrabold text-fg">
+                    {planLabel(p)}
+                  </h3>
                   <p className="text-xs text-muted">{p.who}</p>
                 </div>
               </div>
 
               <div className="mt-4 rounded-xl bg-[#eef6f0] px-3.5 py-3 dark:bg-brand/15">
-                <span className="block text-[1.35rem] leading-none font-extrabold whitespace-nowrap text-fg tabular-nums">{p.price === null ? "Custom" : inr(p.price)}</span>
-                <span className="mt-1 block text-[0.62rem] font-semibold text-gold-600 dark:text-gold">{p.price === null ? "Pricing on request" : "+ GST (5%) · per year"}</span>
+                <span className="block text-[1.35rem] leading-none font-extrabold whitespace-nowrap text-fg tabular-nums">
+                  {p.price === null ? "Custom" : inr(p.price)}
+                </span>
+                <span className="mt-1 block text-[0.62rem] font-semibold text-gold-600 dark:text-gold">
+                  {p.price === null
+                    ? "Pricing on request"
+                    : "+ GST (5%) · per year"}
+                </span>
               </div>
 
               <ul className="mt-4 space-y-2.5 text-[0.78rem] leading-snug">
                 {planHighlights(p).map((h) => (
                   <li key={h.label} className="flex items-start gap-2">
                     <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                      <Icon name="check" className="h-2.5 w-2.5" strokeWidth={3.4} />
+                      <Icon
+                        name="check"
+                        className="h-2.5 w-2.5"
+                        strokeWidth={3.4}
+                      />
                     </span>
                     <span className="text-muted">
-                      {h.value && <span className="font-bold text-fg">{h.value} </span>}
+                      {h.value && (
+                        <span className="font-bold text-fg">{h.value} </span>
+                      )}
                       {h.label}
                     </span>
                   </li>
@@ -352,7 +463,9 @@ export function PlanCards() {
                   <Link
                     href={`/plans/${planSlug(p)}`}
                     className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-[filter] hover:brightness-110 ${
-                      p.featured ? "bg-[linear-gradient(90deg,#b98a17,#e8c35a)] text-brand-900" : "bg-[linear-gradient(90deg,#0d4426,#5fa033)] text-white"
+                      p.featured
+                        ? "bg-[linear-gradient(90deg,#b98a17,#e8c35a)] text-brand-900"
+                        : "bg-[linear-gradient(90deg,#0d4426,#5fa033)] text-white"
                     }`}
                   >
                     View details <Icon name="arrow" className="h-4 w-4" />
@@ -364,8 +477,12 @@ export function PlanCards() {
         })}
       </div>
       <p className="mt-6 text-center text-xs text-muted md:text-sm">
-        All plans are annual memberships. Once issued, a plan cannot be cancelled or refunded after the free-look period.{" "}
-        <Link href="/cancellation-and-refund-policy" className="underline underline-offset-2 hover:text-fg">
+        All plans are annual memberships. Once issued, a plan cannot be
+        cancelled or refunded after the free-look period.{" "}
+        <Link
+          href="/cancellation-and-refund-policy"
+          className="underline underline-offset-2 hover:text-fg"
+        >
           Refund policy
         </Link>
       </p>
@@ -374,26 +491,51 @@ export function PlanCards() {
 }
 
 /** Home plans section: dark green band with the heading, cards rising over its bottom edge. */
-export function PlanShowcase({ className = "py-12 md:py-16" }: { className?: string }) {
+export function PlanShowcase({
+  className = "py-12 md:py-16",
+}: {
+  className?: string;
+}) {
   return (
     <section className={className}>
       <div className="relative">
         <div className="absolute inset-x-3 top-0 h-[19rem] overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#0d4426_0%,#0a2b19_60%,#123d24_100%)] md:inset-x-5 md:h-[21rem]">
-          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:48px_48px]" />
-          <span aria-hidden className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-leaf/25 blur-3xl" />
-          <span aria-hidden className="absolute -top-20 right-10 h-60 w-60 rounded-full bg-gold/10 blur-3xl" />
+          <span
+            aria-hidden
+            className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:48px_48px]"
+          />
+          <span
+            aria-hidden
+            className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-leaf/25 blur-3xl"
+          />
+          <span
+            aria-hidden
+            className="absolute -top-20 right-10 h-60 w-60 rounded-full bg-gold/10 blur-3xl"
+          />
         </div>
         <div className="container-x relative pt-12 md:pt-14">
           <div className="text-center text-white">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-xs font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Annual membership plans
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Annual
+              membership plans
             </span>
             <h2 className="mt-4 text-3xl leading-tight font-extrabold md:text-[2.6rem]">
               Choose the best plan for you &amp;{" "}
               <span className="relative inline-block text-gold">
                 your family
-                <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full" fill="none">
-                  <path d="M3 10C50 3 120 2 197 7" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                <svg
+                  aria-hidden
+                  viewBox="0 0 200 14"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-2 left-0 h-3 w-full"
+                  fill="none"
+                >
+                  <path
+                    d="M3 10C50 3 120 2 197 7"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>
             </h2>
@@ -424,7 +566,11 @@ export function WhyChoose() {
     <div className="grid gap-6 lg:grid-cols-12">
       <div className="flex flex-col gap-4 lg:col-span-5">
         {whyChoose.map((w, i) => (
-          <Reveal key={w.title} delay={i * 70} className="card flex items-center gap-4 p-4">
+          <Reveal
+            key={w.title}
+            delay={i * 70}
+            className="card flex items-center gap-4 p-4"
+          >
             <IconBadge name={w.icon} />
             <div>
               <h3 className="font-bold text-fg">{w.title}</h3>
@@ -432,14 +578,8 @@ export function WhyChoose() {
             </div>
           </Reveal>
         ))}
-        <Reveal delay={200} className="relative min-h-72 flex-1 overflow-hidden rounded-[1.25rem]">
-          <Image src="/media/photos/family-sunset.webp" alt="A family walking together at sunset" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-900/95 via-brand-900/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-            <span className="rounded-full border border-gold/50 px-3 py-1 text-[0.65rem] font-bold tracking-widest text-gold uppercase">Better healthcare</span>
-            <h3 className="mt-3 text-2xl font-extrabold">Healthcare designed around you.</h3>
-            <p className="mt-2 text-sm text-white/80">Connected care, transparent support and technology that puts your health first.</p>
-          </div>
+        <Reveal delay={200} className="relative min-h-72 flex-1">
+          <WhyChooseSlides />
         </Reveal>
       </div>
       <Reveal delay={120} className="lg:col-span-7">
@@ -453,7 +593,11 @@ export function WhyChoose() {
 /*  How it works                                                        */
 /* ------------------------------------------------------------------ */
 
-export function Steps({ items }: { items?: { title: string; body: string }[] }) {
+export function Steps({
+  items,
+}: {
+  items?: { title: string; body: string }[];
+}) {
   return <StepsFlow items={items} />;
 }
 
@@ -465,7 +609,10 @@ export function Partners() {
   const row = [...partners, ...partners];
   return (
     <div className="marquee relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-      <div className="marquee-track flex w-max gap-4 py-2" style={{ ["--speed" as string]: "38s" }}>
+      <div
+        className="marquee-track flex w-max gap-4 py-2"
+        style={{ ["--speed" as string]: "38s" }}
+      >
         {[...row, ...row].map((p, i) => (
           <div
             key={i}
@@ -475,15 +622,27 @@ export function Partners() {
             <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
               {p.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={p.logo} alt="" width={56} height={56} loading="lazy" className="h-full w-full object-contain" />
+                <img
+                  src={p.logo}
+                  alt=""
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
               ) : (
-                <span className="flex h-full w-full items-center justify-center text-xl font-extrabold text-white" style={{ background: p.color }}>
+                <span
+                  className="flex h-full w-full items-center justify-center text-xl font-extrabold text-white"
+                  style={{ background: p.color }}
+                >
                   {p.name.charAt(0)}
                 </span>
               )}
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-bold tracking-tight text-fg">{p.name}</span>
+              <span className="block truncate font-bold tracking-tight text-fg">
+                {p.name}
+              </span>
               <span className="block text-xs text-muted">{p.kind}</span>
             </span>
           </div>
@@ -497,7 +656,6 @@ export function Partners() {
 /*  FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 
-
 export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
@@ -510,13 +668,25 @@ export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
           Frequently asked{" "}
           <span className="relative inline-block text-brand dark:text-gold">
             questions
-            <svg aria-hidden viewBox="0 0 200 14" preserveAspectRatio="none" className="absolute -bottom-2.5 left-0 h-3 w-full">
-              <path d="M3 10 C 50 2, 140 2, 197 8" fill="none" stroke="#d9a72e" strokeWidth="4" strokeLinecap="round" />
+            <svg
+              aria-hidden
+              viewBox="0 0 200 14"
+              preserveAspectRatio="none"
+              className="absolute -bottom-2.5 left-0 h-3 w-full"
+            >
+              <path
+                d="M3 10 C 50 2, 140 2, 197 8"
+                fill="none"
+                stroke="#d9a72e"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
             </svg>
           </span>
         </h2>
         <p className="mt-5 text-[0.95rem] leading-relaxed text-muted">
-          Answers to common questions about Restore Health Services and our memberships.
+          Answers to common questions about Restore Health Services and our
+          memberships.
         </p>
 
         {/* compact help card with the illustration */}
@@ -524,9 +694,14 @@ export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
           <FaqCallArt className="h-28 w-36 shrink-0 sm:h-32 sm:w-44" />
           <div className="min-w-0">
             <p className="font-extrabold text-fg">Still have a question?</p>
-            <p className="mt-0.5 text-sm text-muted">Our care team replies quickly.</p>
+            <p className="mt-0.5 text-sm text-muted">
+              Our care team replies quickly.
+            </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href="/services/contact-us" className="rounded-full bg-brand px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-600">
+              <Link
+                href="/services/contact-us"
+                className="rounded-full bg-brand px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-600"
+              >
                 Contact us
               </Link>
               <a
@@ -553,12 +728,20 @@ export function FAQ({ items = allFaqs }: { items?: typeof allFaqs }) {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-[0.7rem] font-extrabold text-brand transition-colors duration-300 group-open:bg-brand group-open:text-gold dark:text-gold">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="min-w-0 flex-1 text-[0.95rem] font-bold text-fg">{f.q}</span>
+              <span className="min-w-0 flex-1 text-[0.95rem] font-bold text-fg">
+                {f.q}
+              </span>
               <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-brand transition-all duration-300 group-open:border-gold group-open:bg-gold group-open:text-brand-900 dark:text-gold">
-                <Icon name="x" className="h-3.5 w-3.5 rotate-45 transition-transform duration-300 group-open:rotate-0" strokeWidth={2.6} />
+                <Icon
+                  name="x"
+                  className="h-3.5 w-3.5 rotate-45 transition-transform duration-300 group-open:rotate-0"
+                  strokeWidth={2.6}
+                />
               </span>
             </summary>
-            <p className="px-4 pb-4 pl-14 text-sm leading-relaxed text-muted">{f.a}</p>
+            <p className="px-4 pb-4 pl-14 text-sm leading-relaxed text-muted">
+              {f.a}
+            </p>
           </details>
         ))}
       </Reveal>
@@ -596,13 +779,20 @@ export function CTABanner({
         aria-hidden
         className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]"
       />
-      <div aria-hidden className="absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
+      <div
+        aria-hidden
+        className="absolute -right-16 -bottom-24 h-64 w-64 rounded-full bg-gold/20 blur-3xl"
+      />
 
       <div className="relative grid items-center gap-6 px-6 py-7 md:grid-cols-[auto_minmax(0,1fr)] md:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8 lg:py-8">
         {/* small illustration */}
         <div className="relative hidden w-40 shrink-0 md:block lg:w-44">
           <div className="care-float aspect-[16/11] overflow-hidden rounded-2xl bg-gradient-to-br from-[#f3f8ec] to-[#fdf6e3] ring-4 ring-white/10">
-            <svg viewBox="0 0 160 110" className="h-full w-full p-1.5" aria-hidden>
+            <svg
+              viewBox="0 0 160 110"
+              className="h-full w-full p-1.5"
+              aria-hidden
+            >
               <SupportTeamArt />
             </svg>
           </div>
@@ -670,9 +860,13 @@ export function RefundNotice() {
       <div className="text-sm leading-relaxed">
         <p className="font-bold text-fg">Refund policy</p>
         <p className="mt-1 text-fg/75">
-          Once a policy is issued, the premium is non-refundable and the policy cannot be cancelled after the free-look period, as
-          the amount is transferred to our service partner.{" "}
-          <Link href="/cancellation-and-refund-policy" className="font-semibold text-brand underline-offset-2 hover:underline dark:text-gold">
+          Once a policy is issued, the premium is non-refundable and the policy
+          cannot be cancelled after the free-look period, as the amount is
+          transferred to our service partner.{" "}
+          <Link
+            href="/cancellation-and-refund-policy"
+            className="font-semibold text-brand underline-offset-2 hover:underline dark:text-gold"
+          >
             Read the full policy
           </Link>
         </p>
@@ -705,11 +899,21 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line bg-surface">
-      <div aria-hidden className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl" />
-      <div aria-hidden className="absolute -right-20 -bottom-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
+      <div
+        aria-hidden
+        className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-brand/10 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute -right-20 -bottom-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl"
+      />
       <div
         className={`container-x relative grid items-center gap-10 py-12 md:py-16 ${
-          image ? "lg:grid-cols-2" : aside ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14" : ""
+          image
+            ? "lg:grid-cols-2"
+            : aside
+              ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-14"
+              : ""
         }`}
       >
         <div className={image || aside ? "" : "max-w-3xl"}>
@@ -719,13 +923,26 @@ export function PageHero({
               <Eyebrow>{eyebrow}</Eyebrow>
             </div>
           )}
-          <h1 className="mt-4 text-4xl font-extrabold text-fg md:text-5xl md:leading-[1.08]">{title}</h1>
-          {lede && <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{lede}</p>}
+          <h1 className="mt-4 text-4xl font-extrabold text-fg md:text-5xl md:leading-[1.08]">
+            {title}
+          </h1>
+          {lede && (
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+              {lede}
+            </p>
+          )}
           {children}
         </div>
         {image && (
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-lift)]">
-            <Image src={image} alt="" fill loading="eager" sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+            <Image
+              src={image}
+              alt=""
+              fill
+              loading="eager"
+              sizes="(min-width:1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           </div>
         )}
         {!image && aside}
