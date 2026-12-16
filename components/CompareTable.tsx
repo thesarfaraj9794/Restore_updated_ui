@@ -113,17 +113,6 @@ export default function CompareTable() {
             "[data-cmp-mark='trad']",
             { scale: 0.4, autoAlpha: 0, duration: 0.5, stagger: 0.06 },
             0.55,
-          )
-          .from(
-            "[data-cmp-bar]",
-            {
-              scaleX: 0,
-              transformOrigin: "0% 50%",
-              duration: 1.4,
-              ease: "power3.out",
-              stagger: 0.15,
-            },
-            0.9,
           );
       });
       return () => mm.revert();
@@ -143,12 +132,12 @@ export default function CompareTable() {
       />
 
       <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-[0_30px_70px_-40px_rgba(10,43,25,0.45)]">
-        <div className="relative px-3 pt-3 pb-3 sm:px-5">
+        <div className="relative px-3 pt-2 pb-4 sm:px-5">
           {/* green RESTORE column, running the full height of the table */}
           <div
             data-cmp-strip
             aria-hidden
-            className={`absolute top-3 bottom-3 right-[calc(0.75rem+4.5rem)] rounded-2xl bg-brand-900 sm:right-[calc(1.25rem+7rem)] ${COL}`}
+            className={`absolute top-2 bottom-2 right-[calc(0.75rem+4.5rem)] rounded-2xl bg-brand-900 sm:right-[calc(1.25rem+7rem)] ${COL}`}
             style={{
               backgroundImage:
                 "linear-gradient(180deg,#17663d 0%,#0d4426 60%,#0a2b19 100%)",
@@ -158,43 +147,38 @@ export default function CompareTable() {
           </div>
 
           {/* header */}
-          <div className={`${GRID} items-end`}>
-            <div data-cmp-head className="pt-3 pb-4 pl-2 sm:pl-1">
-              <p className="text-[0.65rem] font-bold tracking-[0.18em] text-gold-600 uppercase dark:text-gold">
+          <div className={`${GRID} items-center`}>
+            <div data-cmp-head className="py-3 pl-2 sm:pl-1">
+              <p className="text-[0.6rem] font-bold tracking-[0.18em] text-gold-600 uppercase dark:text-gold">
                 Side by side
               </p>
-              <p className="mt-1 text-lg leading-tight font-extrabold text-fg sm:text-xl">
+              <p className="text-base leading-tight font-extrabold text-fg sm:text-lg">
                 What you actually get
               </p>
             </div>
             <div
               data-cmp-head
-              className="flex flex-col items-center gap-1.5 pt-4 pb-4 text-center text-white"
+              className="flex items-center justify-center gap-1.5 py-3 text-white"
             >
-              <span className="rounded-full bg-gold px-2 py-0.5 text-[0.55rem] font-extrabold tracking-wider text-brand-900 uppercase">
-                Best
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white">
                 <Image
                   src="/media/logo-mark.png"
                   alt=""
-                  width={28}
-                  height={28}
-                  className="h-6 w-6 object-contain"
+                  width={20}
+                  height={20}
+                  className="h-4 w-4 object-contain"
                 />
               </span>
-              <span className="text-[0.7rem] font-extrabold tracking-wide sm:text-xs">
+              <span className="hidden text-[0.7rem] font-extrabold tracking-wide sm:inline">
                 RESTORE
               </span>
             </div>
             <div
               data-cmp-head
-              className="flex flex-col items-center gap-1.5 pt-4 pb-4 text-center"
+              className="flex items-center justify-center gap-1.5 py-3 text-muted"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fg/[0.05] text-muted ring-1 ring-line">
-                <Icon name="file" className="h-4.5 w-4.5" />
-              </span>
-              <span className="text-[0.7rem] font-bold text-muted sm:text-xs">
+              <Icon name="file" className="h-4 w-4" />
+              <span className="text-[0.65rem] font-bold sm:text-[0.7rem]">
                 Traditional
               </span>
             </div>
@@ -208,14 +192,14 @@ export default function CompareTable() {
                 data-cmp-row
                 className={`group ${GRID} items-center border-b border-line/70 last:border-b-0`}
               >
-                <div className="flex items-center gap-3 py-3 pr-2 pl-2 transition-transform duration-300 group-hover:translate-x-1 sm:pl-1">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand/[0.07] text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                <div className="flex items-center gap-2.5 py-1.5 pr-2 pl-2 transition-transform duration-300 group-hover:translate-x-1 sm:pl-1">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/[0.07] text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     <Icon
                       name={compareIcons[i % compareIcons.length]}
-                      className="h-4 w-4"
+                      className="h-3.5 w-3.5"
                     />
                   </span>
-                  <span className="text-[0.8rem] leading-snug font-medium text-fg sm:text-sm">
+                  <span className="text-[0.78rem] leading-snug font-medium text-fg sm:text-[0.85rem]">
                     {r.label}
                   </span>
                 </div>
@@ -229,75 +213,32 @@ export default function CompareTable() {
             ))}
           </ul>
 
-          {/* score footer */}
-          <div
-            className={`${GRID} items-center border-t border-line pt-4 pb-3`}
-          >
-            <div className="space-y-2.5 pr-3 pl-2 sm:pl-1">
-              <div>
-                <div className="flex justify-between text-[0.7rem] font-semibold">
-                  <span className="text-fg">RESTORE</span>
-                  <span className="text-brand">
-                    {restoreScore}/{total}
-                  </span>
-                </div>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-fg/[0.06]">
-                  <div
-                    data-cmp-bar
-                    className="h-full rounded-full bg-gradient-to-r from-brand to-leaf"
-                    style={{ width: `${(restoreScore / total) * 100}%` }}
-                  />
-                </div>
-              </div>
-              <div>
-                <div className="flex justify-between text-[0.7rem] font-semibold">
-                  <span className="text-muted">Traditional</span>
-                  <span className="text-muted">
-                    {tradScore}/{total}
-                  </span>
-                </div>
-                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-fg/[0.06]">
-                  <div
-                    data-cmp-bar
-                    className="h-full rounded-full bg-muted/50"
-                    style={{ width: `${(tradScore / total) * 100}%` }}
-                  />
-                </div>
-              </div>
+          {/* score + link */}
+          <div className={`${GRID} items-center border-t border-line pt-2.5`}>
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pr-3 pl-2 sm:pl-1">
+              <span className="text-xs font-semibold text-muted">Score</span>
+              <Link
+                href="/plans"
+                className="group/link inline-flex items-center gap-1 text-xs font-bold text-brand hover:text-brand-700 sm:text-sm"
+              >
+                Compare plans
+                <Icon
+                  name="arrow"
+                  className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1"
+                />
+              </Link>
             </div>
-            <div className="flex flex-col items-center text-center text-white">
-              <span className="text-2xl leading-none font-extrabold text-gold">
+            <p className="text-center leading-none text-white">
+              <span className="text-lg font-extrabold text-gold">
                 {restoreScore}
               </span>
-              <span className="mt-1 text-[0.6rem] text-white/70">
-                of {total}
-              </span>
-            </div>
-            <div className="flex flex-col items-center text-center">
-              <span className="text-2xl leading-none font-extrabold text-muted">
-                {tradScore}
-              </span>
-              <span className="mt-1 text-[0.6rem] text-muted">of {total}</span>
-            </div>
+              <span className="text-[0.65rem] text-white/70">/{total}</span>
+            </p>
+            <p className="text-center leading-none text-muted">
+              <span className="text-lg font-extrabold">{tradScore}</span>
+              <span className="text-[0.65rem]">/{total}</span>
+            </p>
           </div>
-        </div>
-
-        {/* bottom bar */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-line bg-subtle/60 px-5 py-3.5">
-          <p className="flex items-center gap-2 text-xs text-muted">
-            <Icon name="shield" className="h-4 w-4 text-brand" />
-            One plan, every benefit included. No hidden extras.
-          </p>
-          <Link
-            href="/plans"
-            className="group inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-700"
-          >
-            Compare plans
-            <Icon
-              name="arrow"
-              className="h-4 w-4 transition-transform group-hover:translate-x-1"
-            />
-          </Link>
         </div>
       </div>
     </div>

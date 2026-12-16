@@ -77,7 +77,12 @@ export default function Home() {
             title="Healthcare, all in one journey."
             lede="RESTORE is designed around your complete healthcare journey — not a set of disconnected services."
             action={
-              <Button href="/services/contact-us" variant="outline" size="md" icon="none">
+              <Button
+                href="/services/contact-us"
+                variant="outline"
+                size="md"
+                icon="none"
+              >
                 Contact us ↗
               </Button>
             }
@@ -97,15 +102,8 @@ export default function Home() {
       </section>
 
       {/* ---------- Why choose + compare ---------- */}
-      <section className="py-16 md:py-20">
+      <section className="py-12 md:py-14">
         <div className="container-x">
-          <SectionHeading
-            center
-            eyebrow="Clear advantage"
-            icon="shield"
-            title="Why people choose Restore Health Services"
-            lede="A smarter, simpler approach to healthcare — more value, better support and a seamless digital experience."
-          />
           <WhyChoose />
         </div>
       </section>
@@ -113,7 +111,11 @@ export default function Home() {
       {/* ---------- How it works ---------- */}
       <section className="bg-surface py-16 md:py-20">
         <div className="container-x">
-          <SectionHeading eyebrow="Simple process" icon="clock" title="How RESTORE works" />
+          <SectionHeading
+            eyebrow="Simple process"
+            icon="clock"
+            title="How RESTORE works"
+          />
           <Steps />
         </div>
       </section>

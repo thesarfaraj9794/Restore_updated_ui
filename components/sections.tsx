@@ -563,29 +563,48 @@ export function BeforeAfter() {
 
 export function WhyChoose() {
   return (
-    <div className="grid gap-6 lg:grid-cols-12">
-      <div className="flex flex-col gap-4 lg:col-span-5">
-        {whyChoose.map((w, i) => (
-          <Reveal
-            key={w.title}
-            delay={i * 70}
-            className="card flex items-center gap-4 p-4"
-          >
-            <IconBadge name={w.icon} />
-            <div>
-              <h3 className="font-bold text-fg">{w.title}</h3>
-              <p className="text-sm text-muted">{w.body}</p>
-            </div>
-          </Reveal>
-        ))}
-        <Reveal delay={200} className="relative min-h-72 flex-1">
-          <WhyChooseSlides />
+    <>
+      <div className="mb-6 flex flex-col gap-3 md:mb-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <Reveal>
+          <Eyebrow>Clear advantage</Eyebrow>
+          <h2 className="mt-3 text-3xl font-extrabold text-fg md:text-[2.15rem] md:leading-[1.1]">
+            Why people choose <span className="text-brand">Restore Health</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={80} className="max-w-md">
+          <p className="text-[0.95rem] leading-relaxed text-muted">
+            A smarter, simpler approach to healthcare — more value, better
+            support and a seamless digital experience.
+          </p>
         </Reveal>
       </div>
-      <Reveal delay={120} className="lg:col-span-7">
-        <CompareTable />
-      </Reveal>
-    </div>
+
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 lg:col-span-5">
+          <div className="grid grid-cols-3 gap-3">
+            {whyChoose.map((w, i) => (
+              <Reveal
+                key={w.title}
+                delay={i * 70}
+                className="card flex flex-col gap-2 p-3 sm:p-3.5"
+              >
+                <IconBadge name={w.icon} className="h-9 w-9 rounded-lg" />
+                <div>
+                  <h3 className="text-sm font-bold text-fg">{w.title}</h3>
+                  <p className="text-xs text-muted">{w.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={200} className="relative min-h-72 flex-1">
+            <WhyChooseSlides />
+          </Reveal>
+        </div>
+        <Reveal delay={120} className="lg:col-span-7">
+          <CompareTable />
+        </Reveal>
+      </div>
+    </>
   );
 }
 
