@@ -611,11 +611,11 @@ export function WhyChoose() {
               width={640}
               height={811}
               sizes="(min-width:1024px) 12vw, 40vw"
-              className="absolute right-[-14%] bottom-0 h-[76%] w-auto max-w-none object-contain drop-shadow-[0_12px_20px_rgba(10,43,25,0.35)]"
+              className="absolute right-[-8%] bottom-0 h-[80%] w-auto max-w-none object-contain drop-shadow-[0_12px_20px_rgba(10,43,25,0.35)]"
             />
 
             {/* glass copy panel */}
-            <div className="relative z-10 m-2.5 w-[54%] rounded-xl bg-white/75 p-2.5 shadow-[0_10px_30px_-15px_rgba(10,43,25,0.4)] ring-1 ring-white backdrop-blur-md dark:bg-surface/80 dark:ring-line">
+            <div className="relative z-10 m-2.5 w-[58%] rounded-xl bg-gradient-to-b from-white/60 to-white/30 p-2.5 shadow-[0_10px_30px_-18px_rgba(10,43,25,0.35)] ring-1 ring-white/70 backdrop-blur-[2px] dark:from-surface/70 dark:to-surface/40 dark:ring-line">
               <p className="text-[0.95rem] leading-snug text-fg/80">
                 <span className="text-[1.7rem] leading-none font-extrabold text-gold-600 dark:text-gold">
                   Why
