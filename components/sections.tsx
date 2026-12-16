@@ -588,61 +588,67 @@ export function WhyChoose() {
         <div className="flex flex-col gap-4 lg:col-span-3">
           <Reveal
             delay={80}
-            className="relative min-h-[17rem] flex-1 overflow-hidden rounded-[1.25rem] bg-[#e9f4ed] ring-1 ring-brand/10 dark:bg-brand-900/40"
+            className="relative min-h-[18rem] flex-1 overflow-hidden rounded-[1.25rem] bg-[#e6f3ea] ring-1 ring-brand/10 dark:bg-brand-900/40"
           >
-            {/* green arc + doctor photo on the right */}
+            {/* green sweep on the right */}
             <div
               aria-hidden
-              className="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-brand-700"
+              className="absolute top-[22%] -right-[38%] h-[140%] w-[95%] rounded-[50%] bg-brand-700"
               style={{
                 backgroundImage:
-                  "linear-gradient(160deg,#17663d 0%,#0d4426 100%)",
+                  "linear-gradient(170deg,#1d7a49 0%,#17663d 45%,#0d4426 100%)",
               }}
             />
-            <div className="absolute right-0 bottom-0 h-[78%] w-[52%] [mask-image:linear-gradient(to_right,transparent,black_35%)]">
-              <Image
-                src="/media/photos/hero-doctor.webp"
-                alt="A smiling doctor with a stethoscope"
-                fill
-                sizes="(min-width:1024px) 14vw, 45vw"
-                className="object-cover"
-                style={{ objectPosition: "55% 15%" }}
-              />
-            </div>
+            <div
+              aria-hidden
+              className="absolute -top-10 -left-10 h-40 w-40 rounded-full bg-white/60 blur-2xl"
+            />
 
-            <div className="relative m-3.5 w-[62%] rounded-xl bg-white/75 p-3.5 shadow-sm ring-1 ring-white backdrop-blur-sm dark:bg-surface/80 dark:ring-line">
-              <p className="text-[1.05rem] leading-snug text-fg">
-                <span className="text-2xl font-extrabold text-gold-600 dark:text-gold">
-                  One
+            {/* person cut-out */}
+            <Image
+              src="/media/photos/offer-person.webp"
+              alt="A smiling young woman"
+              width={640}
+              height={811}
+              sizes="(min-width:1024px) 12vw, 40vw"
+              className="absolute right-[-14%] bottom-0 h-[76%] w-auto max-w-none object-contain drop-shadow-[0_12px_20px_rgba(10,43,25,0.35)]"
+            />
+
+            {/* glass copy panel */}
+            <div className="relative z-10 m-2.5 w-[54%] rounded-xl bg-white/75 p-2.5 shadow-[0_10px_30px_-15px_rgba(10,43,25,0.4)] ring-1 ring-white backdrop-blur-md dark:bg-surface/80 dark:ring-line">
+              <p className="text-[0.95rem] leading-snug text-fg/80">
+                <span className="text-[1.7rem] leading-none font-extrabold text-gold-600 dark:text-gold">
+                  Why
                 </span>{" "}
-                plan for <b className="font-extrabold text-brand">all</b> your
-                care
+                pay for every visit separately?
               </p>
-              <ul className="mt-2.5 space-y-1">
-                {[
-                  "Doctor consults",
-                  "Blood tests",
-                  "Medicines",
-                  "Hospicash",
-                ].map((t) => (
-                  <li
-                    key={t}
-                    className="flex items-center gap-1.5 text-[0.7rem] font-medium text-fg/80"
-                  >
-                    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-gold text-brand-900">
-                      <Icon
-                        name="check"
-                        className="h-2.5 w-2.5"
-                        strokeWidth={3.5}
-                      />
-                    </span>
-                    {t}
-                  </li>
-                ))}
+              <p className="relative my-2 rounded-md border-y border-brand/25 py-0.5 text-center text-lg leading-tight font-extrabold text-brand">
+                One plan
+                <br />
+                covers it all
+              </p>
+              <ul className="grid grid-cols-2 gap-x-1.5 gap-y-1">
+                {["Doctors", "Blood tests", "Medicines", "Hospicash"].map(
+                  (t) => (
+                    <li
+                      key={t}
+                      className="flex items-center gap-1 text-[0.62rem] font-semibold text-fg/75"
+                    >
+                      <span className="flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-gold text-brand-900">
+                        <Icon
+                          name="check"
+                          className="h-2 w-2"
+                          strokeWidth={4}
+                        />
+                      </span>
+                      {t}
+                    </li>
+                  ),
+                )}
               </ul>
               <Link
                 href="/plans"
-                className="mt-3 inline-flex items-center gap-1 rounded-lg bg-gold px-3 py-1.5 text-[0.7rem] font-extrabold tracking-wide text-brand-900 uppercase shadow-[0_8px_18px_-8px_rgba(217,167,46,0.9)] transition hover:bg-gold-600 hover:text-white"
+                className="mt-2.5 flex items-center justify-center gap-1 rounded-md bg-gold px-3 py-1.5 text-[0.68rem] font-extrabold tracking-wide text-white uppercase shadow-[0_8px_18px_-8px_rgba(217,167,46,0.9)] transition hover:bg-gold-600"
               >
                 See plans <Icon name="arrow" className="h-3 w-3" />
               </Link>
@@ -654,14 +660,14 @@ export function WhyChoose() {
             className="group relative h-36 overflow-hidden rounded-[1.25rem]"
           >
             <Image
-              src="/media/photos/diag-3.webp"
-              alt="A bright, modern diagnostic laboratory"
+              src="/media/photos/clinic-reception.webp"
+              alt="A bright, modern clinic reception"
               fill
               sizes="(min-width:1024px) 25vw, 50vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
-              style={{ objectPosition: "50% 55%" }}
+              style={{ objectPosition: "50% 60%" }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-900/60 via-transparent to-transparent" />
             <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.68rem] font-bold text-brand-900 backdrop-blur">
               <Icon name="pin" className="h-3 w-3 text-brand" /> 10,000+
               providers
