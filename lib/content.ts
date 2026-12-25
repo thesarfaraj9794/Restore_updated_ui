@@ -94,9 +94,9 @@ export const services: Service[] = [
     ],
     why: ["NABL certified partner laboratories", "No travel or queues — we come to you", "Easy-to-read digital reports", "Discounted pricing for members"],
     steps: [
-      { title: "Book your test", body: "Choose a test or package and pick a time." },
+      { title: "Book your test today and protect your health ", body: "Choose a test or package and pick a time." },
       { title: "Sample collected at home", body: "A phlebotomist visits with a sealed kit." },
-      { title: "Get your report", body: "Digital report on your phone within 24 hours." },
+      { title: "Get your report fast ", body: "Digital report on your phone within 24 hours." },
     ],
     ctaTitle: "Ready to book your blood test?",
   },
