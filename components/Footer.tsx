@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { allServiceLinks, company } from "@/lib/content";
+import { version } from "@/package.json";
 import Icon from "./ui/Icon";
 
 const explore = [
@@ -144,7 +145,12 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/55 lg:flex-row lg:items-center lg:justify-between">
-          <p>© 2026 {company.name}. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p>© 2026 {company.name}. All rights reserved.</p>
+            <span aria-label={`Version ${version}`} className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-semibold whitespace-nowrap text-gold">
+              v{version}
+            </span>
+          </div>
           <p>
             {company.legal.toUpperCase()} · GSTIN {company.gstin} · CIN {company.cin}
           </p>
