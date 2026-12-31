@@ -136,6 +136,12 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="container-x pb-10 md:pb-14">
+        <p className="bg-linear-to-b from-white via-[#f0e6c7] to-gold bg-clip-text py-2 text-center text-[clamp(3.5rem,18vw,15rem)] leading-[0.85] font-black tracking-[-0.065em] text-transparent">
+          RESTORE
+        </p>
+      </div>
+
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/55 lg:flex-row lg:items-center lg:justify-between">
           <p>© 2026 {company.name}. All rights reserved.</p>
